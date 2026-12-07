@@ -15,7 +15,6 @@
   --muted: #aab5a5;
   --line: #394337;
   --control-line: #62705c;
-  --grid: #232b21;
   --accent: #d7f779;
   --action: #d7f779;
   --action-ink: #172010;
@@ -27,7 +26,7 @@
   --sans: "Helvetica Neue", Arial, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --gutter: clamp(20px, 3.25vw, 48px);
-  --page: 1280px;
+  --page: 1120px;
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -39,7 +38,6 @@
   --muted: #495944;
   --line: #ccd5c4;
   --control-line: #788972;
-  --grid: #e0e7d8;
   --accent: #3b581e;
   --action: #3e581e;
   --action-ink: #f7fae6;
@@ -59,17 +57,17 @@ h3 { font-size: 1.1rem; }
 a { color: var(--accent); text-underline-offset: .24em; }
 ::selection { color: var(--action-ink); background: var(--action); }
 button, input, select { font: inherit; }
-button, .button, select {
+button, select {
   min-height: 40px;
   padding: 8px 12px;
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--control-line);
 }
-button, .button, summary { cursor: pointer; }
-button:hover, .button:hover { background: var(--raised); border-color: var(--accent); }
+button, summary { cursor: pointer; }
+button:hover { background: var(--raised); border-color: var(--accent); }
 button:disabled { opacity: .48; cursor: not-allowed; }
-button:active:not(:disabled), .button:active { background: var(--selected); }
+button:active:not(:disabled) { background: var(--selected); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 [hidden] { display: none !important; }
 [tabindex="-1"]:focus { outline: none; }
@@ -80,89 +78,52 @@ button:active:not(:disabled), .button:active { background: var(--selected); }
 #calculator, #results, #method { scroll-margin-block-start: 24px; }
 
 .site-header { border-bottom: 1px solid var(--line); }
-.status-line { border-bottom: 1px solid var(--line); color: var(--muted); font: .69rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.status-line .shell { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 34px; }
-.status-line span:first-child { display: inline-flex; gap: 9px; align-items: center; }
-.status-line span:first-child::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.navigation { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 70px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-size: 1.22rem; font-weight: 720; letter-spacing: -.035em; text-decoration: none; }
-.brand-mark { display: inline-flex; align-items: flex-end; justify-content: center; gap: 2px; width: 25px; height: 25px; padding: 4px; color: var(--accent); border: 1px solid currentColor; }
+.navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 65px; padding-block: 9px; }
+.page-title { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; overflow-wrap: anywhere; }
+.brand-mark { display: inline-flex; flex: 0 0 25px; align-items: flex-end; justify-content: center; gap: 2px; width: 25px; height: 25px; padding: 4px; color: var(--accent); border: 1px solid currentColor; }
 .brand-mark i { width: 3px; height: 50%; background: currentColor; }
 .brand-mark i:nth-child(2) { height: 74%; }
 .brand-mark i:last-child { height: 100%; }
-.navigation nav { display: flex; align-items: center; gap: clamp(15px, 2.4vw, 34px); margin-left: auto; }
-.navigation nav a { padding-block: 8px; color: var(--muted); font-size: .86rem; font-weight: 600; text-decoration: none; }
-.navigation nav a:hover { color: var(--accent); }
 .navigation-actions { display: flex; gap: 7px; }
 .navigation-actions button { background: transparent; color: var(--accent); font: .75rem/1.3 var(--mono); white-space: nowrap; }
 .navigation-actions button:hover { background: var(--raised); }
 
-.hero { position: relative; isolation: isolate; border-bottom: 1px solid var(--line); }
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: linear-gradient(90deg, transparent 8%, #000 78%);
-}
-.hero-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 5vw, 80px); padding-block: 64px; }
-.hero-copy h1 { font-size: 5rem; font-weight: 730; letter-spacing: -.04em; line-height: .98; }
-.hero-copy h1 span { display: block; color: var(--accent); }
-:lang(fi) .hero-copy h1 span { display: block; }
-.hero-copy p { margin-top: 24px; color: var(--muted); font-size: 1.08rem; max-width: 43ch; }
-.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin-top: 26px; }
-.button { display: inline-flex; align-items: center; gap: 18px; text-decoration: none; font-weight: 650; }
-.primary, .primary:hover { color: var(--action-ink); border-color: var(--action); background: var(--action); font-weight: 700; }
-.primary:hover { filter: brightness(.91); }
-.button-link { padding-block: 8px; color: var(--ink); font-size: .85rem; }
-.button-link:hover { color: var(--accent); }
-.hero-actions .primary { min-height: 46px; padding-inline: 16px; }
-.down-arrow { display: inline-block; position: relative; width: 12px; height: 13px; }
-.down-arrow::before, .down-arrow::after { content: ""; position: absolute; }
-.down-arrow::before { inset: 1px auto 2px 6px; border-left: 1px solid currentColor; }
-.down-arrow::after { width: 7px; height: 7px; left: 3px; bottom: 1px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); }
-
-.result-card { min-width: 0; border: 1px solid var(--control-line); outline: 1px solid var(--line); outline-offset: 5px; background: var(--paper); }
-.result-strip { display: flex; justify-content: space-between; gap: 12px; padding: 15px 20px; border-bottom: 1px solid var(--line); color: var(--muted); font: .72rem/1.4 var(--mono); letter-spacing: .065em; text-transform: uppercase; }
-.result-strip span:first-child { color: var(--accent); }
-.result-body { padding: 20px; }
-#result-heading { margin-bottom: 16px; font-size: 1.4rem; overflow-wrap: anywhere; }
-.net-block { padding: 14px 16px; border: 1px solid var(--line); background: var(--raised); }
+.result-card { min-width: 0; border: 1px solid var(--control-line); background: var(--paper); }
+.result-strip { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+#company-rate { color: var(--muted); font: .78rem/1.4 var(--mono); }
+.result-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px 18px; padding: 16px 18px; }
+#result-heading { font-size: 1.24rem; overflow-wrap: anywhere; }
+.net-block { min-width: 0; }
 .metric-label { color: var(--muted); font-size: .84rem; }
 #net, .result-stats strong { display: block; font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.16; }
 #net { margin-block: 3px 6px; color: var(--accent); font-size: 2.55rem; letter-spacing: -.04em; }
 #net-context, .difference, .assumption-note { color: var(--muted); font-size: .84rem; }
 .difference { margin-top: 6px; color: var(--ink); }
 .difference:empty, .assumption-note:empty, #notice:empty { display: none; }
-.result-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 13px; }
-.result-stats > div { min-width: 0; padding: 7px 10px 7px 0; }
-.result-stats > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
-.result-stats strong { margin-top: 5px; font-size: 1.25rem; }
+.result-stats { display: grid; align-content: center; gap: 9px; padding-left: 16px; border-left: 1px solid var(--line); }
+.result-stats strong { margin-top: 3px; font-size: 1.12rem; }
 #tax, #effective { color: var(--tax-fill); }
 .compare-section td:nth-child(4) { color: var(--tax-fill); }
-.payout-track { display: flex; height: 6px; margin-top: 13px; overflow: hidden; background: var(--raised); }
+.payout-track { display: flex; grid-column: 1 / -1; height: 6px; overflow: hidden; background: var(--raised); }
 .payout-track span { width: 0; transition: width 180ms ease-out; }
 #net-bar { background: var(--net-fill); }
 #tax-bar { background: var(--tax-fill); }
 .result-card .scenario-rules { padding-inline: 20px; }
 .result-card .scenario-rules p { margin-bottom: 12px; }
-.result-card .assumption-note { padding: 0 20px 14px; }
+.result-card .assumption-note:empty { display: none; }
 .scenario-note { color: var(--muted); font-size: .88rem; }
 
-.workspace { display: grid; grid-template-columns: minmax(260px, .70fr) minmax(0, 1.7fr); align-items: start; gap: clamp(24px, 3.5vw, 56px); padding-block: 52px 68px; }
+.workspace { display: grid; grid-template-columns: minmax(270px, 345px) minmax(0, 1fr); align-items: start; gap: clamp(20px, 3vw, 36px); padding-block: 24px 48px; }
 .input-panel { min-width: 0; padding: 20px; border: 1px solid var(--line); background: var(--paper); }
 .panel-heading, .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.panel-heading { flex-wrap: wrap; gap: 6px 8px; margin-bottom: 20px; }
+.panel-heading { flex-wrap: wrap; gap: 4px 8px; margin-bottom: 12px; }
 .panel-heading h2 { font-size: 1.42rem; }
 #reset { white-space: nowrap; }
 .section-heading { margin-bottom: 12px; }
 .text-button { min-height: 32px; padding: 3px 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: .24em; font-size: .75rem; }
 .text-button:hover, .text-button:active:not(:disabled) { background: none; color: var(--ink); }
-.field { margin-bottom: 17px; }
+.field { margin-bottom: 13px; }
 label { display: block; margin-bottom: 5px; color: var(--ink); font-size: .9rem; font-weight: 650; }
-.required { color: var(--accent); }
 small { display: block; margin-top: 5px; color: var(--muted); font-size: .79rem; line-height: 1.45; }
 .input-wrap { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--control-line); background: var(--input); }
 .input-wrap:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -172,8 +133,6 @@ select { width: 100%; background: var(--input); font-size: .85rem; }
 .input-wrap:has([aria-invalid="true"]), select[aria-invalid="true"] { border-color: var(--error); }
 .receipt-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-bottom: 7px; }
 .receipt-heading select { flex: 1 1 125px; width: auto; min-width: 0; }
-.limit-hint { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .79rem; }
-.limit-hint strong { text-align: right; font: .82rem/1.4 var(--mono); overflow-wrap: anywhere; }
 .math-button { min-height: 28px; margin-left: 4px; padding: 3px 7px; background: transparent; color: var(--accent); font: .69rem/1.2 var(--mono); vertical-align: middle; }
 details { border-top: 1px solid var(--line); }
 summary { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; list-style: none; padding: 12px 0; color: var(--ink); font-size: .94rem; font-weight: 650; }
@@ -183,35 +142,36 @@ summary span { color: var(--accent); font: 1rem/1 var(--mono); }
 details[open] > summary span { transform: rotate(45deg); }
 .detail-body { padding: 4px 0 1px; }
 .examples { border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: .8rem; }
-.examples > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.examples > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .examples button { min-height: 34px; padding: 5px 8px; font-size: .75rem; }
-.privacy { margin-top: 13px; color: var(--muted); font-size: .74rem; }
 .error { margin: 9px 0 14px; padding: 9px 11px; border: 1px solid var(--error); background: var(--error-bg); color: var(--error); font-size: .84rem; }
 .invalid .payout-track { opacity: .45; }
 
 .results { min-width: 0; }
 .table-wrap, .sheet-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); background: var(--paper); }
 table { width: 100%; border-collapse: collapse; }
-.compare-section table { min-width: 420px; }
-th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+.compare-section { margin-top: 21px; }
+.compare-section h2 { margin-bottom: 10px; font-size: 1.18rem; }
+.compare-section table { min-width: 380px; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; }
 th:first-child, td:first-child { text-align: left; }
 thead th { background: var(--raised); color: var(--muted); font: .72rem/1.4 var(--mono); }
 tbody td { font: .83rem/1.35 var(--mono); }
 tbody tr:last-child > * { border-bottom: 0; }
 .compare-section td:first-child { width: 35%; }
 .compare-section td:nth-child(3) { color: var(--accent); }
-.compare-section .math-button { margin-left: 0; }
 .mobile-tax-rate { display: none; }
-.estimate-link { flex-shrink: 0; font-size: .79rem; white-space: nowrap; }
-.scenario-button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; border: 0; padding: 3px 0; text-align: left; background: transparent; color: var(--ink); }
+.scenario-button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 35px; border: 0; padding: 3px 0; text-align: left; background: transparent; color: var(--ink); }
 .scenario-button:hover, .scenario-button:active:not(:disabled) { background: transparent; color: var(--accent); }
 .scenario-primary { display: block; font-family: var(--sans); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
 .scenario-button small { font-size: .73rem; }
 .radio { flex: 0 0 12px; width: 12px; height: 12px; border: 1px solid var(--control-line); border-radius: 50%; }
 .selected { background: var(--selected); }
 .selected .radio { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 2.5px, transparent 3px); }
-.section-help, .graph-description, .save-section p:not(#notice) { color: var(--muted); font-size: .88rem; max-width: 70ch; }
-.scenario-graphs { margin-top: 35px; }
+.section-help, .graph-description { color: var(--muted); font-size: .88rem; max-width: 70ch; }
+.follow-up { margin-top: 16px; }
+.follow-up > :last-child { border-bottom: 1px solid var(--line); }
+.scenario-graphs[open] { padding-bottom: 12px; }
 .graph-controls, .actions { display: flex; flex-wrap: wrap; gap: 7px; }
 .graph-controls button, .actions button { font-size: .8rem; }
 .graph-controls [aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--selected); }
@@ -243,7 +203,6 @@ tbody tr:last-child > * { border-bottom: 0; }
   .graph-value { grid-column: 2; grid-row: 1 / span 2; }
 }
 
-.breakdown { margin-top: 27px; }
 .sheet-wrap { margin-bottom: 12px; }
 .calculation-sheet { min-width: 540px; }
 .calculation-sheet caption { padding: 9px 11px; text-align: left; color: var(--ink); background: var(--raised); }
@@ -264,18 +223,12 @@ tbody tr:last-child > * { border-bottom: 0; }
 .retention-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .retention-item { min-width: 0; padding: 10px; border: 1px solid var(--line); background: var(--paper); }
 .retention-item > strong { display: block; text-align: left; margin-top: 4px; }
-.save-section { margin-top: 21px; padding-top: 15px; border-top: 1px solid var(--line); }
-.save-section h2 { font-size: 1.32rem; margin-bottom: 4px; }
-.actions { margin-top: 12px; }
+.save-section { margin-top: 13px; }
 #notice { margin-top: 8px; color: var(--accent); font-size: .83rem; }
-.method-band { border-top: 1px solid var(--line); background: var(--paper); }
-.method { display: grid; grid-template-columns: minmax(0, .73fr) minmax(0, 1.7fr); gap: 30px; padding-block: 50px 60px; }
-.method h2 { margin-bottom: 12px; }
-.method p, .method li { max-width: 72ch; color: var(--muted); font-size: .9rem; }
-.method-content p, .method li { margin-bottom: 10px; }
-.method strong { color: var(--ink); }
-.method ul { padding-left: 20px; }
-.method-content details:last-child { border-bottom: 1px solid var(--line); }
+.method-content p, .method-content li { max-width: 72ch; margin-bottom: 9px; color: var(--muted); font-size: .86rem; }
+.method-content strong { color: var(--ink); }
+.method-content ul { padding-left: 20px; }
+.scenario-explanation { margin-bottom: 10px; }
 dialog { width: min(620px, calc(100% - 32px)); max-height: 85dvh; padding: 20px; border: 1px solid var(--control-line); background: var(--paper); color: var(--ink); }
 dialog::backdrop { background: #070a07b8; }
 .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: var(--muted); font: .75rem/1.4 var(--mono); text-transform: uppercase; }
@@ -283,65 +236,40 @@ dialog::backdrop { background: #070a07b8; }
 dialog h2 { margin-bottom: 12px; }
 #math-content p { margin-bottom: 9px; }
 .math-formula { max-width: 100%; padding: 9px 11px; border: 1px solid var(--line); background: var(--raised); font: .84rem/1.6 var(--mono); overflow-wrap: anywhere; }
-#done-math { margin-top: 5px; }
+#done-math { margin-top: 5px; border-color: var(--action); background: var(--action); color: var(--action-ink); }
+#done-math:hover { filter: brightness(.91); }
 
-@media (max-width: 1050px) {
-  .hero-copy h1 { font-size: 4.25rem; }
-  .workspace { grid-template-columns: minmax(245px, .8fr) minmax(0, 1.55fr); }
-}
-@media (max-width: 800px) {
-  .hero-layout { grid-template-columns: minmax(0, 1fr); padding-block: 42px; }
-  .hero-copy h1 { font-size: 3.8rem; }
-  .hero-copy h1 span { display: inline; }
-  .hero-copy p { margin-top: 16px; }
-  .hero-actions { margin-top: 17px; }
-  .workspace, .method { grid-template-columns: minmax(0, 1fr); padding-block: 32px 42px; }
-  .workspace { gap: 33px; }
-  .method { gap: 16px; }
-  .input-panel form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 14px 30px; }
+  .input-panel form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
   #inputs > details, #inputs > .error { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
-  .navigation { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; padding-block: 10px 2px; }
-  .navigation nav { grid-row: 2; grid-column: 1 / -1; justify-self: start; margin: 0; gap: 19px; }
-  .navigation nav a { padding-block: 6px 9px; font-size: .8rem; }
+  .page-title { font-size: 1.12rem; }
+  .brand-mark { display: none; }
   .navigation-actions button { padding-inline: 8px; }
-  .hero-copy h1 { font-size: 3.4rem; }
-  .hero-copy h1 span { display: block; }
-  .hero-layout { padding-block: 32px; }
-  .hero-copy p { font-size: 1rem; }
-  .hero-actions { gap: 8px 13px; }
-  .hero-actions .primary { gap: 10px; padding-inline: 11px; font-size: .9rem; }
+  .input-panel { padding: 13px; }
+  .input-panel form > .field:nth-child(n+3) { grid-column: 1 / -1; }
   .result-strip, .result-body, .result-card .scenario-rules { padding-inline: 13px; }
-  .result-card .assumption-note { padding-left: 13px; padding-right: 13px; }
-  .net-block { padding-inline: 11px; }
-  #net { font-size: 1.9rem; }
-  .result-stats strong { font-size: 1.1rem; }
-  .result-stats > div + div { padding-left: 10px; padding-right: 0; }
-  .result-stats .metric-label { font-size: .8rem; }
-  .result-stats .math-button { margin-left: 1px; padding-inline: 4px; }
-  .input-panel form { display: block; }
-  .compare-section table { min-width: 330px; }
+  .result-body { gap: 9px 10px; }
+  #net { font-size: 1.55rem; }
+  .result-stats { padding-left: 10px; }
+  .result-stats strong { font-size: 1rem; }
+  .result-stats .metric-label { display: block; font-size: .75rem; }
+  .compare-section table { min-width: 270px; }
   .compare-section :is(th,td):nth-child(2) { display: none; }
-  .compare-section td:first-child { width: 37%; }
+  .compare-section td:first-child { width: 42%; }
   .compare-section td:nth-child(3), .compare-section td:nth-child(4) { white-space: nowrap; }
   .mobile-tax-rate { display: block; margin-top: 3px; font-size: .66rem; }
-  .compare-section .section-heading { align-items: baseline; }
-  .compare-section h2 { font-size: 1.5rem; }
-  .compare-section th, .compare-section td { padding: 6px 4px; }
+  .compare-section th, .compare-section td { padding: 6px 5px; }
   .compare-section th { font-size: .66rem; }
-  .compare-section td { font-size: .73rem; }
-  .scenario-basis { display: none; }
+  .compare-section td { font-size: .75rem; }
   .scenario-button small { font-size: .64rem; }
   .scenario-button .scenario-primary { font-size: .8rem; }
   .scenario-button { gap: 5px; }
   .compare-section .radio { flex-basis: 9px; width: 9px; height: 9px; }
-  .compare-section .math-button { padding-inline: 4px; }
 }
 @media (max-width: 360px) {
-  .hero-copy h1 { font-size: 3rem; }
-  .status-line .shell { letter-spacing: .045em; }
-  .input-panel { padding: 15px; }
   .retention-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -356,12 +284,10 @@ dialog h2 { margin-bottom: 12px; }
   }
   body { font-size: 10pt; }
   .shell { width: 100%; }
-  .site-header, .skip, .hero-actions, .hero::before, .math-button, .text-button, .estimate-link,
-  .examples, .privacy, .graph-controls, .save-section, dialog { display: none !important; }
-  .hero-layout, .workspace, .method { display: block; padding-block: 12px; }
-  .hero-copy h1 { font-size: 25pt; }
-  .hero-copy h1 span { display: inline; }
-  .hero-copy p { margin: 6px 0 12px; font-size: 10pt; }
+  .skip, .navigation-actions, .brand-mark, .math-button, .text-button,
+  .examples, .graph-controls, .save-section, dialog { display: none !important; }
+  .navigation { min-height: 0; padding-block: 0 8px; }
+  .workspace { display: block; padding-block: 12px; }
   .result-card, table tr, .graph-row { break-inside: avoid; }
   .result-card { outline: none; }
   #net { font-size: 23pt; }
@@ -372,7 +298,7 @@ dialog h2 { margin-bottom: 12px; }
   .compare-section table, .calculation-sheet { min-width: 0; }
   .mobile-tax-rate { display: none; }
   .compare-section :is(th,td):nth-child(2) { display: table-cell; }
-  .compare-section th:last-child, .compare-section td:last-child, .calculation-sheet tr > :last-child { display: none; }
+  .calculation-sheet tr > :last-child { display: none; }
   .graph-panel, .payout-track { print-color-adjust: exact; }
   .graph-row { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, .68fr); }
   .graph-row > * { grid-column: auto; grid-row: auto; }
@@ -380,13 +306,9 @@ dialog h2 { margin-bottom: 12px; }
 </style>
 </head><body>
 <a class="skip" href="#calculator">Skip to calculator</a>
-<header id="top" class="site-header">
-  <div class="status-line"><div class="shell"><span>Finland</span><span>2027 budget scenarios</span></div></div>
+<header class="site-header">
   <div class="navigation shell">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Dividend tax</a>
-    <nav aria-label="Main navigation">
-      <a href="#calculator">Calculator</a><a href="#results">Scenarios</a><a href="#method">Rules &amp; sources</a>
-    </nav>
+    <h1 class="page-title"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Dividend tax calculator</h1>
     <div class="navigation-actions">
       <button id="language-toggle" type="button" lang="fi">Suomeksi</button>
       <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
@@ -395,84 +317,62 @@ dialog h2 { margin-bottom: 12px; }
 </header>
 
 <main>
-<section class="hero" aria-labelledby="page-title">
-<div class="hero-layout shell">
-  <div class="hero-copy">
-    <h1 id="page-title" aria-label="Dividend tax calculator">Dividend tax <span>calculator</span></h1>
-    <p>Compare what you’d take home from an unlisted Finnish company under current law, the 2027 government budget and the parties’ alternatives.</p>
-    <div class="hero-actions">
-      <a href="#calculator" class="button primary">Enter your numbers <span class="down-arrow" aria-hidden="true"></span></a>
-      <a href="#results" class="button-link">Compare scenarios</a>
-    </div>
-  </div>
-  <section id="live-estimate" class="result-card" aria-labelledby="result-heading" tabindex="-1">
-    <div class="result-strip"><span>Dividend estimate</span><span id="company-rate">Company tax 18%</span></div>
-    <div class="result-body">
-      <h2 id="result-heading">Current legislation</h2>
-      <div class="net-block">
-        <span class="metric-label">You get <button type="button" class="math-button" data-explain="net" aria-label="Explain your net dividend">Math</button></span>
-        <strong id="net" aria-live="polite">—</strong>
-        <p id="net-context"></p>
-        <p id="difference" class="difference"></p>
-      </div>
-      <div class="result-stats">
-        <div><span class="metric-label">You pay <button type="button" class="math-button" data-explain="tax" aria-label="Explain your personal tax">Math</button></span><strong id="tax">—</strong></div>
-        <div><span class="metric-label">Personal tax rate <button type="button" class="math-button" data-explain="effective" aria-label="Explain your personal tax percentage">Math</button></span><strong id="effective">—</strong></div>
-      </div>
-      <div class="payout-track" aria-hidden="true"><span id="net-bar"></span><span id="tax-bar"></span></div>
-    </div>
-    <details class="scenario-rules"><summary>Scenario rules <span aria-hidden="true">+</span></summary><p id="scenario-note" class="scenario-note"></p><p><a id="scenario-source" target="_blank" rel="noopener noreferrer">Read the source ↗</a></p></details>
-    <p id="earned-note" class="assumption-note"></p>
-  </section>
-</div>
-</section>
-
 <div class="workspace shell">
 <section id="calculator" class="input-panel" aria-labelledby="inputs-title" tabindex="-1">
 <div class="panel-heading"><h2 id="inputs-title">Your numbers</h2><button id="reset" class="text-button" type="button">Reset example</button></div>
 <form id="inputs" novalidate>
-<div class="field"><label for="companyValue">Company value <span class="required">*</span></label><div class="input-wrap"><span>€</span><input id="companyValue" name="companyValue" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required aria-describedby="value-help"></div><small id="value-help">Tax value (net assets), not market value.</small></div>
-<div class="field"><label for="ownership">Your ownership <span class="required">*</span></label><div class="input-wrap"><input id="ownership" name="ownership" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="100" step="any" required><span>%</span></div></div>
-<div class="field"><label for="totalDividend">Total company dividend <span class="required">*</span></label><div class="input-wrap"><span>€</span><input id="totalDividend" name="totalDividend" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required aria-describedby="total-help"></div><small id="total-help">Annual total, before personal tax.</small></div>
-<div class="field"><label for="receipt">Your dividend <span class="required">*</span></label><div class="receipt-heading"><select id="receiptMode" name="receiptMode" aria-label="Enter your dividend as"><option value="percent">% of total dividend</option><option value="euro">Amount in euros</option></select><button id="match-share" class="text-button" type="button">Use ownership %</button></div><div class="input-wrap"><input id="receipt" name="receipt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" step="any" required aria-describedby="receipt-help"><span id="receipt-unit">%</span></div><small id="receipt-help">Enter your actual dividend entitlement.</small></div>
-<div class="limit-hint"><span>Your gross dividend <button type="button" class="math-button" data-explain="gross" aria-label="Explain your gross dividend">Math</button></span><strong id="gross-hint">—</strong></div>
-<div class="limit-hint"><span>Tax value of your shares <button type="button" class="math-button" data-explain="shares" aria-label="Explain your share value">Math</button></span><strong id="shares-hint">—</strong></div>
+<div class="field"><label for="companyValue">Company net assets</label><div class="input-wrap"><span>€</span><input id="companyValue" name="companyValue" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div></div>
+<div class="field"><label for="ownership">Your ownership</label><div class="input-wrap"><input id="ownership" name="ownership" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="100" step="any" required><span>%</span></div></div>
+<div class="field"><label for="totalDividend">Annual company dividend</label><div class="input-wrap"><span>€</span><input id="totalDividend" name="totalDividend" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div></div>
+<div class="field"><label for="receipt">Your dividend</label><div class="receipt-heading"><select id="receiptMode" name="receiptMode" aria-label="Enter your dividend as"><option value="percent">% of total dividend</option><option value="euro">Amount in euros</option></select><button id="match-share" class="text-button" type="button">Use ownership %</button></div><div class="input-wrap"><input id="receipt" name="receipt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" step="any" required><span id="receipt-unit">%</span></div></div>
 <details id="personal-settings"><summary>Personal tax settings <span aria-hidden="true">+</span></summary><div class="detail-body">
 <div class="field"><label for="earnedRate">Incremental earned-income tax rate</label><div class="input-wrap"><input id="earnedRate" name="earnedRate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="100" step="any" required><span>%</span></div><small>Average tax rate on the added taxable earned-income portion of a dividend. 40% is an example.</small></div>
 <div class="field"><label for="otherCapital">Other net taxable capital income</label><div class="input-wrap"><span>€</span><input id="otherCapital" name="otherCapital" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div><small>After deductions, excluding this dividend. Include taxable income from other dividends.</small></div>
 <div class="field"><label for="usedAllowance">Dividend allowance already used</label><div class="input-wrap"><span>€</span><input id="usedAllowance" name="usedAllowance" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div><small>Other qualifying gross dividends using the €150 000 current-law allowance. Enter their taxable income separately above.</small></div>
 <div class="field"><label for="shareAdjustment">Deductions from your share value</label><div class="input-wrap"><span>€</span><input id="shareAdjustment" name="shareAdjustment" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div><small>Holding-specific loan or housing deductions. Company value must include required share-exchange corrections.</small></div>
-<div class="field"><label for="municipalRate">Municipal income-tax rate</label><div class="input-wrap"><input id="municipalRate" name="municipalRate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="54.45" step="any" required aria-describedby="municipal-help"><span>%</span></div><small id="municipal-help">Used for Vasemmistoliitto only. The example is Helsinki’s 2027 rate of 5.30%.</small></div>
+<div class="field"><label for="municipalRate">Municipal income-tax rate</label><div class="input-wrap"><input id="municipalRate" name="municipalRate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="54.45" step="any" required aria-describedby="municipal-help"><span>%</span></div><small id="municipal-help">Vasemmistoliitto only. Default: Helsinki, 5.30%.</small></div>
 </div></details>
 <details id="company-settings"><summary>Company tax & retained profits <span aria-hidden="true">+</span></summary><div class="detail-body">
-<div class="field"><label for="corporateRate">Current-law company tax rate</label><select id="corporateRate" name="corporateRate"><option value="18">18% · 2027 law</option><option value="20">20% · 2026 law</option></select><small>This setting changes the current-law row. Each party scenario uses the general company tax rate in its 2027 budget.</small></div>
-<div class="field"><label for="retentionProfit">Additional pre-tax profit to retain</label><div class="input-wrap"><span>€</span><input id="retentionProfit" name="retentionProfit" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div><small>Separate company profit. Zero skips this comparison.</small></div>
+<div class="field"><label for="corporateRate">Current-law company tax rate</label><select id="corporateRate" name="corporateRate"><option value="18">18% · 2027 law</option><option value="20">20% · 2026 law</option></select><small>Applies to the current-law scenario.</small></div>
+<div class="field"><label for="retentionProfit">Additional pre-tax profit to retain</label><div class="input-wrap"><span>€</span><input id="retentionProfit" name="retentionProfit" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div><small>Enter 0 to skip.</small></div>
 
 </div></details>
 <p id="errors" class="error" role="alert" hidden></p>
 </form>
-<div class="examples"><span>Examples</span><div><button type="button" data-preset="standard">Within 8%</button><button type="button" data-preset="large">Over €150k</button><button type="button" data-preset="earned">Above 8%</button></div></div>
-<p class="privacy">Tab / Enter: next field · Shift+Enter: back.<br>↑ / ↓: ±1 · Shift+↑ / ↓: ±10.</p>
+<div class="examples" role="group" aria-label="Examples"><div><button type="button" data-preset="standard">Within 8%</button><button type="button" data-preset="large">Over €150k</button><button type="button" data-preset="earned">Above 8%</button></div></div>
 </section>
 <div id="results" class="results" tabindex="-1">
+<section id="live-estimate" class="result-card" aria-labelledby="result-heading" tabindex="-1">
+  <div class="result-strip"><h2 id="result-heading">Current legislation</h2><span id="company-rate">Company tax 18%</span></div>
+  <div class="result-body">
+    <div class="net-block">
+      <span class="metric-label">You get</span>
+      <strong id="net" aria-live="polite">—</strong>
+      <p id="net-context"></p>
+      <p id="difference" class="difference"></p>
+    </div>
+    <div class="result-stats">
+      <div><span class="metric-label">Tax you pay</span><strong id="tax">—</strong></div>
+      <div><span class="metric-label">Tax rate</span><strong id="effective">—</strong></div>
+    </div>
+    <div class="payout-track" aria-hidden="true"><span id="net-bar"></span><span id="tax-bar"></span></div>
+  </div>
+  <details class="scenario-rules"><summary>Scenario rules <span aria-hidden="true">+</span></summary><p id="scenario-note" class="scenario-note"></p><p id="earned-note" class="assumption-note"></p><p><a id="scenario-source" target="_blank" rel="noopener noreferrer">Read the source ↗</a></p></details>
+</section>
 <section class="compare-section" aria-labelledby="comparison-title">
-<div class="section-heading"><h2 id="comparison-title">Scenario comparison</h2><a class="estimate-link" href="#live-estimate">View estimate ↑</a></div>
+<h2 id="comparison-title">Scenario comparison</h2>
 
-<div class="table-wrap" role="region" aria-label="Scenario comparison table" tabindex="0"><table><caption class="sr-only">Personal dividend tax comparison</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Personal tax %</th><th scope="col">You get</th><th scope="col">Tax you pay</th><th scope="col">Math</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="Scenario comparison table" tabindex="0"><table><caption class="sr-only">Personal dividend tax comparison</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Personal tax %</th><th scope="col">You get</th><th scope="col">Tax you pay</th></tr></thead><tbody id="comparison"></tbody></table></div>
 
 </section>
-<section class="scenario-graphs" aria-labelledby="graphs-title"><div class="section-heading"><h2 id="graphs-title">Compare in charts</h2></div><div class="graph-controls" role="group" aria-label="Choose a comparison graph"><button type="button" data-graph="split" aria-pressed="true">Net dividend & tax</button><button type="button" data-graph="rate" aria-pressed="false">Personal tax rate</button><button type="button" data-graph="combined" aria-pressed="false">Combined tax rate</button><button type="button" data-graph="difference" aria-pressed="false">Difference vs. current</button></div><p id="graph-description" class="graph-description"></p><div id="scenario-chart"></div></section>
-<details class="breakdown" aria-labelledby="breakdown-title"><summary id="breakdown-title">Calculation details <span aria-hidden="true">+</span></summary><span id="breakdown-type" hidden></span><div id="breakdown"></div></details>
-<details class="company-section"><summary>Company tax & retained profits <span aria-hidden="true">+</span></summary><div class="section-heading"><h2>The company tax layer</h2><button type="button" class="math-button" data-explain="company" aria-label="Explain company and personal taxes">Math</button></div><p class="section-help">Illustrative profit needed to fund this dividend. Company tax is already paid before the gross dividend; it is not deducted from your payout again.</p><div id="company-breakdown"></div><div id="retention"></div></details>
-<section class="save-section"><div><h2>Export calculations</h2><p>All scenarios, formulas and assumptions.</p></div><div class="actions"><button id="excel-export" type="button" class="primary">Export Excel (.xlsx)</button><button id="export" type="button">Export JSON</button><button id="print" type="button">Print / Save PDF</button></div><p id="notice" role="status" aria-live="polite"></p></section>
-</div></div>
-<div class="method-band"><section id="method" class="method shell" tabindex="-1"><div><h2>Rules &amp; assumptions</h2><p>2027 government and alternative budgets, and current law.<br>Sources checked 7 December 2026.</p><p>The scenario rules explain which budget terms and shareholder rules are used. Earned-income tax uses the rate you enter. For estimation purposes only.</p></div><div class="method-content">
+<div class="follow-up">
+<details class="scenario-graphs"><summary>Charts <span aria-hidden="true">+</span></summary><div class="graph-controls" role="group" aria-label="Choose a comparison graph"><button type="button" data-graph="split" aria-pressed="true">Net dividend & tax</button><button type="button" data-graph="rate" aria-pressed="false">Personal tax rate</button><button type="button" data-graph="combined" aria-pressed="false">Combined tax rate</button><button type="button" data-graph="difference" aria-pressed="false">Difference vs. current</button></div><p id="graph-description" class="graph-description"></p><div id="scenario-chart"></div></details>
+<details class="breakdown" aria-labelledby="breakdown-title"><summary id="breakdown-title">Calculation details <span aria-hidden="true">+</span></summary><div id="breakdown"></div></details>
+<details class="company-section"><summary>Company tax & retained profits <span aria-hidden="true">+</span></summary><div class="section-heading"><h3>The company tax layer</h3><button type="button" class="math-button" data-explain="company" aria-label="Explain company and personal taxes">Math</button></div><div id="company-breakdown"></div><div id="retention"></div></details>
+<details id="method" class="method">
+<summary>Rules &amp; sources <span aria-hidden="true">+</span></summary><div class="method-content">
 <details><summary>How the scenarios are modelled <span aria-hidden="true">+</span></summary><ul id="scenario-methods"></ul></details>
-<details><summary>Proposals without a full formula <span aria-hidden="true">+</span></summary>
-<p>The November 2026 Finnwatch survey records the parties’ positions on reform. The government scenarios use the shared budget, while Keskusta and Liike Nyt use their general company tax proposals. The rules above identify the current shareholder rules used for these comparisons.</p>
-<p>Liberaalipuolue proposes removing the unlisted-dividend tax preference and lowering general capital-income tax. Its budget gives revenue estimates but no replacement rates or detailed dividend rules for calculating the effect on individual shareholders.</p>
-</details>
-<details><summary>Scope and inputs <span aria-hidden="true">+</span></summary><p>The calculator models one Finnish-resident individual who holds shares personally in one Finnish unlisted company. Use annual totals, the mathematical tax value of the shares and any applicable holding-specific deductions.</p><p>Other net taxable capital income fills the capital-income bands first. It and the used dividend allowance are held constant across scenarios. Enter an incremental earned-income tax rate to reflect your circumstances under the rules you want to compare. The Vasemmistoliitto calculation applies the published national scale and your municipal rate to net taxable capital income separately from earned income.</p><p>Company tax illustrates the profit needed to fund the dividend. The calculator holds the gross dividend fixed across scenarios and deducts personal tax from it. Retained profit stays in the company.</p></details>
+<details><summary>Scope and inputs <span aria-hidden="true">+</span></summary><p>Estimates for a Finnish resident holding shares directly in an unlisted Finnish company.</p><p>Use tax net assets and apply any required share-exchange corrections. Enter your other taxable capital income and used dividend allowance separately. The company tax calculation assumes the same gross dividend under each scenario.</p></details>
 <details><summary>Official sources <span aria-hidden="true">+</span></summary><ul class="source-links">
 <li><a href="https://www.vero.fi/henkiloasiakkaat/omaisuus/sijoitukset/osingot/osingot-listaamattomasta-yhtiosta/" target="_blank" rel="noopener noreferrer">Vero · Unlisted-company dividends ↗</a></li>
 <li><a href="https://vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/yhteisoveroprosentti-alenee-ja-elinkeinotoiminnan-tappioiden-vahentamisaika-pitenee/" target="_blank" rel="noopener noreferrer">Vero · Company tax rates in 2026 and 2027 ↗</a></li>
@@ -487,12 +387,16 @@ dialog h2 { margin-bottom: 12px; }
 <li><a href="https://valtioneuvosto.fi/hallitukset" target="_blank" rel="noopener noreferrer">Finnish Government · Orpo cabinet and its parties ↗</a></li>
 <li><a href="https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/a89b334b-2f1e-4b41-bd97-ff91a7449a7a/content#page=16" target="_blank" rel="noopener noreferrer">Finnish Government · Programme and dividend-relief position ↗</a></li>
 <li><a href="https://finnwatch.org/fi/tutkimukset/verokannat-valokeilaan" target="_blank" rel="noopener noreferrer">Finnwatch · November 2026 party responses, statement 6 ↗</a></li>
-<li><a href="https://www.kd.fi/app/uploads/2026/09/yrittajyysohjelma_2026.pdf#page=7" target="_blank" rel="noopener noreferrer">KD · 2026 entrepreneurship programme, p. 7 ↗</a></li>
 <li><a href="https://keskusta.fi/wp-content/uploads/2026/11/Keskustan-vaihtoehtobudjetti-2027.pdf" target="_blank" rel="noopener noreferrer">Keskusta · 2027 alternative budget ↗</a></li>
-<li><a href="https://www.liikenyt.fi/ajankohtaista/liike-nyt-julkaisi-tnn-oman-vaihtoehtobudjettinsa-ensi-vuodelle" target="_blank" rel="noopener noreferrer">Liike Nyt · 2027 alternative budget announcement ↗</a></li>
 <li><a href="https://liberaalipuolue.fi/ratkaisutrahapulaan/" target="_blank" rel="noopener noreferrer">Liberaalipuolue · Ratkaisut rahapulaan ↗</a></li>
 </ul></details>
-</div></section></div>
+</div></details>
+</div>
+<section class="save-section" aria-label="Export calculations">
+  <div class="actions"><button id="excel-export" type="button">Export Excel (.xlsx)</button><button id="export" type="button">Export JSON</button><button id="print" type="button">Print / Save PDF</button></div>
+  <p id="notice" role="status" aria-live="polite"></p>
+</section>
+</div></div>
 
 </main>
 <dialog id="math-dialog" aria-labelledby="math-title"><div class="dialog-heading"><span class="small-label">Calculation</span><button id="close-math" type="button" aria-label="Close calculation explanation">×</button></div><h2 id="math-title"></h2><div id="math-content"></div><button id="done-math" type="button" class="primary">Close</button></dialog>
@@ -588,30 +492,6 @@ dialog h2 { margin-bottom: 12px; }
       "policyBasis": "2027 government budget",
       "policySource": "https://valtioneuvosto.fi/-/orpon-hallitus-talous-kasvaa-ja-hallitus-vauhdittaa-kasvua-tasmatoimilla?languageId=fi_FI",
       "description": "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. Perussuomalaiset opposed changes that would effectively tighten business taxation in its November tax survey response."
-    },
-    {
-      "id": "rkp",
-      "title": "RKP",
-      "corporateRate": 18,
-      "policyBasis": "2027 government budget",
-      "policySource": "https://valtioneuvosto.fi/-/orpon-hallitus-talous-kasvaa-ja-hallitus-vauhdittaa-kasvua-tasmatoimilla?languageId=fi_FI",
-      "description": "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. In its November tax survey response, RKP said a reform should support growth and listings and curb artificial tax benefits. It gave no replacement formula."
-    },
-    {
-      "id": "kd",
-      "title": "KD",
-      "corporateRate": 18,
-      "policyBasis": "2027 government budget",
-      "policySource": "https://www.kd.fi/app/uploads/2026/09/yrittajyysohjelma_2026.pdf#page=7",
-      "description": "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. KD’s 2026 entrepreneurship programme supports keeping dividend taxation at its current level. It discusses applying a single rate up to an illustrative €150 000 regardless of net assets, without setting a rate or a complete formula."
-    },
-    {
-      "id": "liikeNyt",
-      "title": "Liike Nyt",
-      "corporateRate": 20,
-      "policyBasis": "2027 alternative budget",
-      "policySource": "https://www.liikenyt.fi/ajankohtaista/liike-nyt-julkaisi-tnn-oman-vaihtoehtobudjettinsa-ensi-vuodelle",
-      "description": "Liike Nyt would cancel the general company tax cut. This scenario uses the 20% general rate and current shareholder dividend rules. The budget also proposes 15% for qualifying investment and a company tax exemption for new companies’ first three financial years. Those conditional measures are outside this general-rate comparison."
     }
   ],
   "currentDividendRules": {
@@ -926,48 +806,30 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 {
  "Dividend tax calculator": "Osinkoverolaskuri",
  "Skip to calculator": "Siirry laskuriin",
- "Finland": "Suomi",
  "2027 budget scenarios": "Vuoden 2027 budjettivaihtoehdot",
  "Dividend tax": "Osinkovero",
- "Main navigation": "Päävalikko",
- "Calculator": "Laskuri",
- "Scenarios": "Vaihtoehdot",
  "Rules & sources": "Säännöt ja lähteet",
  "Dark mode": "Tumma tila",
  "Light mode": "Vaalea tila",
- "Compare what you’d take home from an unlisted Finnish company under current law, the 2027 government budget and the parties’ alternatives.": "Vertaa, paljonko suomalaisen listaamattoman yhtiön osingosta jää käteen nykyisen lain, vuoden 2027 talousarvion ja puolueiden vaihtoehtojen mukaan.",
  "Compare Finnish private-company dividend tax under current rules, the 2027 government budget and parties’ alternatives, with transparent calculations.": "Vertaa suomalaisten listaamattomien yhtiöiden osinkojen verotusta nykyisen lain, vuoden 2027 talousarvion ja puolueiden vaihtoehtojen mukaan.",
- "Enter your numbers": "Syötä luvut",
- "Compare scenarios": "Vertaa vaihtoehtoja",
- "Dividend estimate": "Arvio osinkoverosta",
  "Company tax 18%": "Yhteisövero 18 %",
  "Current legislation": "Nykyinen lainsäädäntö",
  "You get": "Käteen jää",
- "Explain your net dividend": "Näytä netto-osingon laskutapa",
  "Math": "Lasku",
- "You pay": "Maksat veroa",
- "Explain your personal tax": "Näytä henkilökohtaisen veron laskutapa",
  "Personal tax rate": "Henkilökohtainen veroprosentti",
- "Explain your personal tax percentage": "Näytä henkilökohtaisen veroprosentin laskutapa",
  "Scenario rules": "Vaihtoehdon säännöt",
  "Read the source ↗": "Lue lähde ↗",
  "Your numbers": "Syöttötiedot",
  "Reset example": "Palauta esimerkkiluvut",
  "Company value": "Yhtiön nettovarallisuus",
- "Tax value (net assets), not market value.": "Syötä verotuksessa käytettävä nettovarallisuus.",
  "Your ownership": "Omistusosuutesi",
- "Total company dividend": "Yhtiön jakama osinko yhteensä",
- "Annual total, before personal tax.": "Vuotuinen osinko ennen henkilökohtaista veroa.",
  "Your dividend": "Oma osinkosi",
  "Enter your dividend as": "Oman osingon syöttötapa",
  "% of total dividend": "Osuus kokonaisosingosta (%)",
  "Amount in euros": "Määrä euroina",
  "Use ownership %": "Käytä omistusosuutta",
- "Enter your actual dividend entitlement.": "Syötä osuus tai summa, jonka saat osinkona.",
  "Your gross dividend": "Brutto-osinkosi",
- "Explain your gross dividend": "Näytä brutto-osingon laskutapa",
  "Tax value of your shares": "Osakkeidesi matemaattinen arvo",
- "Explain your share value": "Näytä osakkeiden matemaattisen arvon laskutapa",
  "Personal tax settings": "Henkilökohtainen verotus",
  "Incremental earned-income tax rate": "Ansiotulon lisäveroprosentti",
  "Average tax rate on the added taxable earned-income portion of a dividend. 40% is an example.": "Keskimääräinen lisäveroprosentti osingon veronalaiselle ansiotulo-osuudelle. Esimerkkiprosentti on 40 %.",
@@ -978,28 +840,21 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  "Deductions from your share value": "Osakkeidesi arvosta tehtävät vähennykset",
  "Holding-specific loan or housing deductions. Company value must include required share-exchange corrections.": "Omistukseesi liittyvät osakaslaina- tai asuntovähennykset. Huomioi osakevaihdoista johtuvat oikaisut yhtiön nettovarallisuudessa.",
  "Municipal income-tax rate": "Kunnallisveroprosentti",
- "Used for Vasemmistoliitto only. The example is Helsinki’s 2027 rate of 5.30%.": "Käytössä vain Vasemmistoliiton vaihtoehdossa. Esimerkkinä Helsingin vuoden 2027 veroprosentti 5,30 %.",
  "Company tax & retained profits": "Yhteisövero ja yhtiöön jätettävä voitto",
  "Current-law company tax rate": "Lakisääteinen yhteisöverokanta",
  "18% · 2027 law": "18 % · vuoden 2027 laki",
  "20% · 2026 law": "20 % · vuoden 2026 laki",
- "This setting changes the current-law row. Each party scenario uses the general company tax rate in its 2027 budget.": "Valinta vaikuttaa nykyisen lain vertailuriviin. Puolueiden vaihtoehdoissa käytetään niiden vuoden 2027 budjettien yleisiä yhteisöverokantoja.",
  "Additional pre-tax profit to retain": "Yhtiöön jätettävä lisävoitto ennen veroja",
- "Separate company profit. Zero skips this comparison.": "Osingosta erillinen yhtiön voitto. Arvolla 0 vertailua ei näytetä.",
  "Examples": "Esimerkit",
  "Within 8%": "Enintään 8 %",
  "Over €150k": "Yli 150 000 €",
  "Above 8%": "Yli 8 %",
- "Tab / Enter: next field · Shift+Enter: back.": "Sarkain tai Enter: seuraava kenttä · Vaihto+Enter: edellinen.",
- "↑ / ↓: ±1 · Shift+↑ / ↓: ±10.": "↑ / ↓: ±1 · Vaihto+↑ / ↓: ±10.",
  "Scenario comparison": "Vaihtoehtojen vertailu",
- "View estimate ↑": "Katso arvio ↑",
  "Scenario comparison table": "Vaihtoehtojen vertailutaulukko",
  "Personal dividend tax comparison": "Osingonsaajan verotuksen vertailu",
  "Scenario": "Vaihtoehto",
  "Personal tax %": "Henkilövero %",
  "Tax you pay": "Maksat veroa",
- "Compare in charts": "Vertailukaaviot",
  "Choose a comparison graph": "Valitse vertailukaavio",
  "Net dividend & tax": "Netto-osinko ja vero",
  "Combined tax rate": "Kokonaisveroprosentti",
@@ -1007,24 +862,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  "Calculation details": "Laskelman erittely",
  "The company tax layer": "Yhteisöveron osuus",
  "Explain company and personal taxes": "Näytä yhteisöveron ja henkilökohtaisen veron laskutapa",
- "Illustrative profit needed to fund this dividend. Company tax is already paid before the gross dividend; it is not deducted from your payout again.": "Arvio osinkoon tarvittavasta voitosta. Yhteisövero maksetaan ennen osingonjakoa, joten sitä ei vähennetä brutto-osingosta uudelleen.",
  "Export calculations": "Vie laskelmat",
- "All scenarios, formulas and assumptions.": "Kaikki vaihtoehdot, kaavat ja oletukset.",
  "Export Excel (.xlsx)": "Vie Exceliin (.xlsx)",
  "Export JSON": "Vie JSON",
  "Print / Save PDF": "Tulosta tai tallenna PDF",
- "Rules & assumptions": "Säännöt ja oletukset",
- "2027 government and alternative budgets, and current law.": "Vuoden 2027 talousarvio, vaihtoehtobudjetit ja nykyinen laki.",
- "Sources checked 7 December 2026.": "Lähteet tarkistettu 7.12.2026.",
- "The scenario rules explain which budget terms and shareholder rules are used. Earned-income tax uses the rate you enter. For estimation purposes only.": "Kunkin vaihtoehdon säännöissä kerrotaan, mitä budjettiesitystä ja osingonsaajan verosääntöjä laskelma käyttää. Ansiotulon vero lasketaan syöttämälläsi prosentilla. Laskelmat ovat arvioita.",
  "How the scenarios are modelled": "Vaihtoehtojen laskentaperusteet",
- "Proposals without a full formula": "Ehdotukset ilman tarkkaa laskentamallia",
- "The November 2026 Finnwatch survey records the parties’ positions on reform. The government scenarios use the shared budget, while Keskusta and Liike Nyt use their general company tax proposals. The rules above identify the current shareholder rules used for these comparisons.": "Finnwatchin marraskuun 2026 kysely kuvaa puolueiden kantoja uudistukseen. Hallituspuolueiden vaihtoehdot perustuvat yhteiseen talousarvioon. Keskustan ja Liike Nytin laskelmissa käytetään niiden ehdottamia yleisiä yhteisöverokantoja. Vertailuissa käytetyt osingonsaajan säännöt kuvataan yllä.",
- "Liberaalipuolue proposes removing the unlisted-dividend tax preference and lowering general capital-income tax. Its budget gives revenue estimates but no replacement rates or detailed dividend rules for calculating the effect on individual shareholders.": "Liberaalipuolue poistaisi listaamattomien osinkojen veroedun ja alentaisi yleistä pääomatuloveroa. Budjetissa arvioidaan verotuottoja, mutta siinä ei määritellä uusia verokantoja tai sääntöjä, joilla vaikutuksen osingonsaajalle voisi laskea.",
  "Scope and inputs": "Rajaukset ja syöttötiedot",
- "The calculator models one Finnish-resident individual who holds shares personally in one Finnish unlisted company. Use annual totals, the mathematical tax value of the shares and any applicable holding-specific deductions.": "Laskuri on tarkoitettu Suomessa asuvalle henkilölle, joka omistaa suoraan yhden suomalaisen listaamattoman yhtiön osakkeita. Käytä vuosisummia ja osakkeiden matemaattista arvoa sekä huomioi omistukseen liittyvät vähennykset.",
- "Other net taxable capital income fills the capital-income bands first. It and the used dividend allowance are held constant across scenarios. Enter an incremental earned-income tax rate to reflect your circumstances under the rules you want to compare. The Vasemmistoliitto calculation applies the published national scale and your municipal rate to net taxable capital income separately from earned income.": "Muut verotettavat pääomatulot vähennysten jälkeen täyttävät pääomatuloveroasteikon portaat ensin. Tämä määrä ja muista osingoista käytetty euromääräinen raja pysyvät samoina eri vaihtoehdoissa. Syötä tilanteeseesi sopiva ansiotulon lisäveroprosentti. Vasemmistoliiton vaihtoehdossa pääomatulo verotetaan erillään ansiotulosta julkaistun valtion tuloveroasteikon ja syöttämäsi kunnallisveroprosentin mukaan.",
- "Company tax illustrates the profit needed to fund the dividend. The calculator holds the gross dividend fixed across scenarios and deducts personal tax from it. Retained profit stays in the company.": "Yhteisöverolaskelma havainnollistaa osingon maksamiseen tarvittavaa voittoa. Brutto-osinko on kaikissa vaihtoehdoissa sama, ja siitä vähennetään osingonsaajan vero. Jakamaton voitto jää yhtiöön.",
  "Official sources": "Lähteet",
  "Vero · Unlisted-company dividends ↗": "Verohallinto · Listaamattoman yhtiön osingot ↗",
  "Vero · Company tax rates in 2026 and 2027 ↗": "Verohallinto · Yhteisöverokannat vuosina 2026 ja 2027 ↗",
@@ -1039,9 +882,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  "Finnish Government · Orpo cabinet and its parties ↗": "Valtioneuvosto · Orpon hallitus ja hallituspuolueet ↗",
  "Finnish Government · Programme and dividend-relief position ↗": "Valtioneuvosto · Hallitusohjelma ja osinkoverohuojennus ↗",
  "Finnwatch · November 2026 party responses, statement 6 ↗": "Finnwatch · Puolueiden vastaukset marraskuussa 2026, väite 6 ↗",
- "KD · 2026 entrepreneurship programme, p. 7 ↗": "KD · Yrittäjyysohjelma 2026, s. 7 ↗",
  "Keskusta · 2027 alternative budget ↗": "Keskusta · Vaihtoehtobudjetti 2027 ↗",
- "Liike Nyt · 2027 alternative budget announcement ↗": "Liike Nyt · Vaihtoehtobudjetin 2027 tiedote ↗",
  "Calculation": "Laskutapa",
  "Close calculation explanation": "Sulje laskutavan kuvaus",
  "Close": "Sulje",
@@ -1053,9 +894,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. Kokoomus gave no replacement formula in its November tax survey response.": "Hallituksen yhteisen vuoden 2027 talousarvion yleinen yhteisöverokanta on 18 %. Laskelma käyttää osingonsaajan nykyisiä verosääntöjä. Kokoomus ei esittänyt korvaavaa laskentamallia marraskuun verokyselyssä.",
  "Keskusta would cancel the company tax cut and keep the general rate at 20%. Its budget calls for preparing broader investment incentives. This scenario uses current shareholder dividend rules because the budget does not specify a replacement formula.": "Keskusta peruisi yhteisöveron alennuksen ja pitäisi yleisen kannan 20 prosentissa. Puolue valmistelisi laajempia investointikannustimia. Laskelma käyttää osingonsaajan nykyisiä sääntöjä, sillä vaihtoehtobudjetissa ei määritellä uutta laskentamallia.",
  "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. Perussuomalaiset opposed changes that would effectively tighten business taxation in its November tax survey response.": "Hallituksen yhteisen vuoden 2027 talousarvion yleinen yhteisöverokanta on 18 %. Laskelma käyttää osingonsaajan nykyisiä verosääntöjä. Perussuomalaiset vastusti marraskuun verokyselyssä muutoksia, jotka tosiasiassa kiristäisivät yritysten verotusta.",
- "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. In its November tax survey response, RKP said a reform should support growth and listings and curb artificial tax benefits. It gave no replacement formula.": "Hallituksen yhteisen vuoden 2027 talousarvion yleinen yhteisöverokanta on 18 %. Laskelma käyttää osingonsaajan nykyisiä verosääntöjä. RKP:n mukaan mahdollisen uudistuksen tulisi tukea kasvua ja listautumista sekä ehkäistä keinotekoisia veroetuja. Puolue ei esittänyt marraskuun verokyselyssä korvaavaa laskentamallia.",
- "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. KD’s 2026 entrepreneurship programme supports keeping dividend taxation at its current level. It discusses applying a single rate up to an illustrative €150 000 regardless of net assets, without setting a rate or a complete formula.": "Hallituksen yhteisen vuoden 2027 talousarvion yleinen yhteisöverokanta on 18 %. Laskelma käyttää osingonsaajan nykyisiä verosääntöjä. KD:n vuoden 2026 yrittäjyysohjelma kannattaa osinkoverotuksen pitämistä nykyisellä tasolla. Ohjelmassa pohditaan yhtenäistä veroprosenttia esimerkiksi 150 000 euroon asti nettovarallisuudesta riippumatta, mutta siinä ei määritellä prosenttia tai tarkkaa laskentamallia.",
- "Liike Nyt would cancel the general company tax cut. This scenario uses the 20% general rate and current shareholder dividend rules. The budget also proposes 15% for qualifying investment and a company tax exemption for new companies’ first three financial years. Those conditional measures are outside this general-rate comparison.": "Liike Nyt peruisi yleisen yhteisöveron alennuksen. Laskelma käyttää 20 %:n yleistä verokantaa ja osingonsaajan nykyisiä verosääntöjä. Puolue ehdottaa lisäksi 15 %:n verokantaa ehdot täyttäville investoinneille ja yhteisöverovapautta aloittavien yritysten kolmelle ensimmäiselle tilikaudelle. Tässä vertailussa käytetään yleistä verokantaa.",
  "Enter a valid value for {field}. Percentages must be in range and amounts cannot be negative.": "Tarkista kentän ”{field}” arvo. Prosentin pitää olla sallitulla välillä, ja summan on oltava vähintään nolla.",
  "Inputs must be an object.": "Syöttötiedot on annettava objektina.",
  "Choose euros or percent for your dividend.": "Valitse osinkosi syöttötavaksi eurot tai prosentit.",
@@ -1086,15 +924,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  "Same net dividend as under current law": "Sama netto-osinko kuin nykyisen lain mukaan",
  "Company tax {rate}": "Yhteisövero {rate}",
  "{rate} company tax": "Yhteisövero {rate}",
- "{rate} asset limit": "{rate}:n tuottoraja",
- "Progressive capital tax": "Progressiivinen pääomatulovero",
  "personal tax rate": "henkilökohtainen veroprosentti",
- "From your {gross} gross annual dividend": "Vuotuisesta {gross} brutto-osingosta",
  "Municipal capital-income tax uses {rate}. You can change this in Personal tax settings.": "Pääomatulon kunnallisveroprosentti on {rate}. Voit muuttaa sitä henkilökohtaisen verotuksen asetuksissa.",
  "Earned-income tax estimate: {rate}.": "Arvio ansiotulon veroprosentista on {rate}.",
- "Same net dividend as the current-rule baseline.": "Netto-osinko on sama kuin nykyisen lain mukaan.",
- "{amount} less for you than under the current-rule baseline.": "Käteen jää {amount} vähemmän kuin nykyisen lain mukaan.",
- "{amount} more for you than under the current-rule baseline.": "Käteen jää {amount} enemmän kuin nykyisen lain mukaan.",
  "{state} national + {municipal} municipal": "{state} valtionveroa + {municipal} kunnallisveroa",
  "Calculation details table": "Laskelman erittelytaulukko",
  "A · Item": "A · Erä",
@@ -1110,13 +942,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  "Your ownership percentage allocates the company tax value to your holding. Applicable holding-specific deductions reduce it; the result cannot be negative.": "Omistusosuutesi määrää osuutesi yhtiön nettovarallisuudesta. Siitä vähennetään omistukseen liittyvät vähennykset. Arvo voi olla vähintään nolla.",
  "Use mathematical tax value, not market value. The percentage assumes the total tax value is allocable proportionately to your shares.": "Käytä verotuksessa määritettyä matemaattista arvoa. Laskelma jakaa yhtiön nettovarallisuuden osakkeille omistuksen suhteessa.",
  "{value} × {ownership} − {adjustment} deductions → {shares}": "{value} × {ownership} − {adjustment} vähennyksiä → {shares}",
- "What you get": "Käteen jäävä osinko",
- "Subtract the estimated personal tax from your gross dividend.": "Vähennä arvioitu henkilökohtainen vero brutto-osingosta.",
- "Company tax is not subtracted again. This is after estimated final tax, rather than the amount paid after withholding.": "Summa on arvio lopullisen henkilökohtaisen veron jälkeisestä osingosta. Maksuhetken ennakonpidätys voi poiketa siitä.",
- "Your personal tax percentage": "Henkilökohtainen veroprosenttisi",
- "Effective personal tax rate = tax on this dividend divided by the gross dividend.": "Henkilökohtainen efektiivinen veroprosentti saadaan jakamalla osingon vero brutto-osingolla.",
- "No dividend → €0.00 tax; the displayed rate is 0.00%.": "Kun osinkoa ei ole, vero on 0,00 € ja näytettävä veroprosentti 0,00 %.",
- "It is not the taxable fraction or your tax-card rate.": "Luku kuvaa veron osuutta koko brutto-osingosta.",
  "Total personal tax": "Henkilökohtainen vero yhteensä",
  "Capital-income tax plus estimated earned-income tax attributable to this dividend.": "Tästä osingosta maksettava pääomatulovero ja arvioitu ansiotulovero yhteensä.",
  "No asset-return limit applies.": "Tässä vaihtoehdossa ei ole tuottorajaa.",
@@ -1281,7 +1106,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  "Calculations": "Laskelmat",
  "Inputs": "Syötteet",
  "tax": "veroa",
- "calculator": "laskuri"
+ "calculator": "laskuri",
+ "Company net assets": "Nettovarallisuus",
+ "Tax rate": "Veroprosentti",
+ "Annual company dividend": "Yhtiön vuotuinen osinko",
+ "Vasemmistoliitto only. Default: Helsinki, 5.30%.": "Vain Vasemmistoliitto. Oletus on Helsingin 5,30 %.",
+ "Applies to the current-law scenario.": "Vaikuttaa nykyisen lain vertailuriviin.",
+ "Enter 0 to skip.": "Arvo 0 ohittaa vertailun.",
+ "Charts": "Kaaviot",
+ "Estimates for a Finnish resident holding shares directly in an unlisted Finnish company.": "Arviot koskevat Suomessa asuvaa henkilöä, joka omistaa suoraan listaamattoman suomalaisen yhtiön osakkeita.",
+ "Use tax net assets and apply any required share-exchange corrections. Enter your other taxable capital income and used dividend allowance separately. The company tax calculation assumes the same gross dividend under each scenario.": "Käytä verotuksessa määritettyä nettovarallisuutta ja huomioi tarvittavat osakevaihto-oikaisut. Syötä muut verotettavat pääomatulot ja käytetty osinkoraja erikseen. Brutto-osinko on yhteisöverolaskelmassa sama kaikissa vaihtoehdoissa.",
+ "Gross dividend {gross}": "Brutto-osinko {gross}",
+ "Tax formula": "Veron laskutapa"
 }
 </script>
 <script>
@@ -1337,11 +1173,10 @@ function applyLanguage() {
  metaDescription.content=t(englishDescription);
  staticText.forEach(([node,english])=>{node.data=english.replace(/\S.*\S|\S/s,key=>t(key));});
  staticLabels.forEach(([node,english])=>node.setAttribute('aria-label',t(english)));
- if(language==='fi') $('page-title').firstChild.data='Osinkovero-';
  const toggle=$('language-toggle');
  toggle.textContent=language==='fi'?'English':'Suomeksi';
  toggle.lang=language==='fi'?'en':'fi';
- toggle.setAttribute('aria-label',language==='fi'?'Switch to English':'Vaihda kieleksi suomi');
+ toggle.setAttribute('aria-label',language==='fi'?'Switch to English':'Suomeksi');
  applyTheme();
  $('scenario-methods').innerHTML=T.scenarios.map(scenario=>
   '<li><strong>'+esc(t(scenario.title))+'</strong> '+esc(t(scenario.description))+'</li>'
@@ -1414,7 +1249,7 @@ function updateUnit() {
 }
 function invalidate(message) {
  valid = false; $('errors').textContent = message; $('errors').hidden = false; $('live-estimate').classList.add('invalid');
- for (const id of ['net','tax','effective','gross-hint','shares-hint']) $(id).textContent = '—';
+ for (const id of ['net','tax','effective']) $(id).textContent = '—';
  for (const id of ['comparison','breakdown','company-breakdown','retention','scenario-chart']) $(id).replaceChildren();
  for (const id of ['scenario-note','earned-note','difference']) $(id).textContent = '';
  $('graph-description').textContent = t('Correct the inputs to view the graphs.');
@@ -1469,30 +1304,28 @@ function render() {
  explanations = {}; all = T.compare(state);
  const r = all.find(x => x.id === selected), base = all.find(x => x.id === 'current');
  renderGraphs();
- $('gross-hint').textContent = euro(r.gross); $('shares-hint').textContent = euro(r.shareValue);
  $('result-heading').textContent = t(r.title);
  $('company-rate').textContent = t('Company tax {rate}',{rate:compactPct(r.corporateRate/100)});
  $('scenario-source').href = r.policySource;
  $('net').textContent = euro(r.net); $('tax').textContent = euro(r.tax); $('effective').textContent = pct(r.effective);
- $('net-context').textContent = t('From your {gross} gross annual dividend',{gross:euro(r.gross)});
+ $('net-context').textContent = t('Gross dividend {gross}',{gross:euro(r.gross)});
  $('net-bar').style.width = (r.gross ? 100 - r.effective : 0) + '%'; $('tax-bar').style.width = r.effective + '%';
  $('scenario-note').textContent = t(r.description);
  $('earned-note').textContent = r.taxMode === 'progressiveCapital' ? t('Municipal capital-income tax uses {rate}. You can change this in Personal tax settings.',{rate:pct(state.municipalRate)}) : r.earned > 0 ? t('Earned-income tax estimate: {rate}.',{rate:pct(state.earnedRate)}) : '';
  const difference = r.net - base.net;
- $('difference').textContent = selected === 'current' ? '' : t(Math.abs(difference) < .005 ? 'Same net dividend as the current-rule baseline.' : difference>0 ? '{amount} more for you than under the current-rule baseline.' : '{amount} less for you than under the current-rule baseline.',{amount:euro(Math.abs(difference))});
+ $('difference').textContent = Math.abs(difference) < .005 ? '' : t(difference>0 ? '{amount} more than under current law' : '{amount} less than under current law',{amount:euro(Math.abs(difference))});
  $('comparison').innerHTML = all.map(x => {
-  const subtitle = x.policyBasis ? t(x.policyBasis) : x.taxMode==='progressiveCapital' ? t('Progressive capital tax') : t('{rate} asset limit',{rate:compactPct(x.yieldRate)});
-  return '<tr class="' + (x.id === selected ? 'selected' : '') + '"><td><button type="button" class="scenario-button" data-scenario="' + x.id + '" aria-pressed="' + (x.id === selected) + '"><span class="radio" aria-hidden="true"></span><span>' + scenarioLabelHtml(x) + '<small><span class="scenario-basis">' + esc(subtitle) + ' · </span>' + t('{rate} company tax',{rate:compactPct(x.corporateRate/100)}) + '</small></span></button></td><td>' + pct(x.effective) + '</td><td><strong>' + euro(x.net) + '</strong></td><td>' + euro(x.tax) + '<small class="mobile-tax-rate">' + pct(x.effective) + '<span class="sr-only"> '+t('personal tax rate')+'</span></small></td><td>' + mathButton('scenario-' + x.id,t(x.title)) + '</td></tr>';
+  return '<tr class="' + (x.id === selected ? 'selected' : '') + '"><td><button type="button" class="scenario-button" data-scenario="' + x.id + '" aria-pressed="' + (x.id === selected) + '"><span class="radio" aria-hidden="true"></span><span>' + scenarioLabelHtml(x) + '<small>' + t('{rate} company tax',{rate:compactPct(x.corporateRate/100)}) + '</small></span></button></td><td>' + pct(x.effective) + '</td><td><strong>' + euro(x.net) + '</strong></td><td>' + euro(x.tax) + '<small class="mobile-tax-rate">' + pct(x.effective) + '<span class="sr-only"> '+t('personal tax rate')+'</span></small></td></tr>';
  }).join('');
- $('breakdown-type').textContent = t(r.title);
- setExplanation('gross',t('Your gross dividend'),t('The dividend paid to you before personal tax. It is already after company tax.'),state.receiptMode === 'percent' ? t('{total} total dividend × {share} = {gross}',{total:euro(state.totalDividend),share:pct(state.receipt),gross:euro(r.gross)}) : t('Your entered dividend = {gross}',{gross:euro(r.gross)}),t('Your dividend entitlement is independent of the ownership percentage used to calculate share value.'));
- setExplanation('shares',t('Tax value of your shares'),t('Your ownership percentage allocates the company tax value to your holding. Applicable holding-specific deductions reduce it; the result cannot be negative.'),t('{value} × {ownership} − {adjustment} deductions → {shares}',{value:euro(state.companyValue),ownership:pct(state.ownership),adjustment:euro(state.shareAdjustment),shares:euro(r.shareValue)}),t('Use mathematical tax value, not market value. The percentage assumes the total tax value is allocable proportionately to your shares.'));
- setExplanation('net',t('What you get'),t('Subtract the estimated personal tax from your gross dividend.'),euro(r.gross) + ' − ' + euro(r.tax) + ' = ' + euro(r.net),t('Company tax is not subtracted again. This is after estimated final tax, rather than the amount paid after withholding.'));
- setExplanation('effective',t('Your personal tax percentage'),t('Effective personal tax rate = tax on this dividend divided by the gross dividend.'),r.gross ? euro(r.tax) + ' ÷ ' + euro(r.gross) + ' × 100 = ' + pct(r.effective) : t('No dividend → €0.00 tax; the displayed rate is 0.00%.'),t('It is not the taxable fraction or your tax-card rate.'));
+ const grossFormula = state.receiptMode === 'percent' ? t('{total} total dividend × {share} = {gross}',{total:euro(state.totalDividend),share:pct(state.receipt),gross:euro(r.gross)}) : t('Your entered dividend = {gross}',{gross:euro(r.gross)});
+ setExplanation('gross',t('Your gross dividend'),t('The dividend paid to you before personal tax. It is already after company tax.'),grossFormula,t('Your dividend entitlement is independent of the ownership percentage used to calculate share value.'));
+ const shareFormula = t('{value} × {ownership} − {adjustment} deductions → {shares}',{value:euro(state.companyValue),ownership:pct(state.ownership),adjustment:euro(state.shareAdjustment),shares:euro(r.shareValue)});
+ setExplanation('shares',t('Tax value of your shares'),t('Your ownership percentage allocates the company tax value to your holding. Applicable holding-specific deductions reduce it; the result cannot be negative.'),shareFormula,t('Use mathematical tax value, not market value. The percentage assumes the total tax value is allocable proportionately to your shares.'));
  setExplanation('tax',t('Total personal tax'),t('Capital-income tax plus estimated earned-income tax attributable to this dividend.'),euro(r.capitalTax) + ' + ' + euro(r.earnedTax) + ' = ' + euro(r.tax));
  const assetText = r.limit === null ? t('No asset-return limit applies.') : euro(r.shareValue) + ' × ' + compactPct(r.yieldRate) + ' = ' + euro(r.limit);
  setExplanation('limit',t('The asset-return limit'),t('This splits the dividend into the portion within the asset-return limit and the excess.'),assetText,t('The limit applies annually to your own shares. The dividend within it can also be subject to a separate euro allowance.'));
- let rows = '';
+ let rows = calculationRow('gross',t('Your gross dividend'),grossFormula,euro(r.gross),false) +
+  calculationRow('shares',t('Tax value of your shares'),shareFormula,euro(r.shareValue),false);
  if (r.limit !== null) rows += calculationRow('limit',t('{rate} of your shares’ tax value',{rate:compactPct(r.yieldRate)}),euro(r.shareValue) + ' × ' + compactPct(r.yieldRate),euro(r.limit),false);
  const lowTitle = r.yieldRate === null ? t('Taxable capital dividend') : (r.allowance === null ? t('Within the asset limit') : t('Within the asset limit & allowance'));
  const remaining = r.allowance === null ? t('No euro allowance cap applies.') : t('Remaining allowance: max({zero}, {allowance} − {used}) = {remaining}.',{zero:euro(0),allowance:euro(r.allowance),used:euro(state.usedAllowance),remaining:euro(r.remainingAllowance)});
@@ -1525,7 +1358,9 @@ function render() {
   rows += calculationRow('earnedTax',t('Estimated earned-income tax'),euro(r.earned) + ' × ' + t('{rate} entered rate',{rate:pct(state.earnedRate)}),euro(r.earnedTax),false);
  }
  rows += calculationRow('tax',t('Your personal tax'),t('Capital tax + estimated earned-income tax'),euro(r.tax),true);
- $('breakdown').innerHTML = calculationSheet(rows,t(r.title));
+ $('breakdown').innerHTML = '<div class="scenario-explanation">'+
+  '<button type="button" class="text-button" data-explain="scenario-'+r.id+'">'+t('Tax formula')+'</button></div>'+
+  calculationSheet(rows,t(r.title));
  setExplanation('profit',t('Profit funding your dividend'),t('Because a dividend is paid after company tax, gross up the dividend to illustrate the original taxable profit.'),euro(r.gross) + ' ÷ (1 − ' + pct(r.corporateRate) + ') = ' + euro(r.preTaxProfit),t('This is the profit slice funding your dividend, not necessarily your ownership share of company profit or the company’s historical tax bill.'));
  setExplanation('companyTax',t('Company tax behind your dividend'),t('The difference between illustrative pre-tax profit and the dividend is the company-tax layer.'),euro(r.preTaxProfit) + ' − ' + euro(r.gross) + ' = ' + euro(r.companyTax),t('Your personal net dividend does not change when this rate changes while the gross dividend is held fixed.'));
  setExplanation('combined',t('Combined company and personal burden'),t('Add company tax and personal tax, then divide by the illustrative pre-tax profit.'),euro(r.companyTax) + ' + ' + euro(r.tax) + ' = ' + euro(r.combinedTax) + '; ' + (r.preTaxProfit ? euro(r.combinedTax) + ' ÷ ' + euro(r.preTaxProfit) : t('€0 ÷ no profit → 0')) + ' = ' + pct(r.combinedRate),t('This combined percentage uses pre-tax profit as its denominator. The personal tax percentage above uses your gross dividend.'));
