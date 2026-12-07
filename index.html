@@ -21,7 +21,7 @@
   --action-ink: #172010;
   --selected: #293322;
   --net-fill: #a7c46a;
-  --tax-fill: #d4a47f;
+  --tax-fill: #ff6678;
   --error: #ffc1af;
   --error-bg: #35251f;
   --sans: "Helvetica Neue", Arial, sans-serif;
@@ -45,7 +45,7 @@
   --action-ink: #f7fae6;
   --selected: #e3ebd7;
   --net-fill: #678838;
-  --tax-fill: #9c5e40;
+  --tax-fill: #c71d38;
   --error: #872e1a;
   --error-bg: #f7e9e2;
 }
@@ -93,8 +93,9 @@ button:active:not(:disabled), .button:active { background: var(--selected); }
 .navigation nav { display: flex; align-items: center; gap: clamp(15px, 2.4vw, 34px); margin-left: auto; }
 .navigation nav a { padding-block: 8px; color: var(--muted); font-size: .86rem; font-weight: 600; text-decoration: none; }
 .navigation nav a:hover { color: var(--accent); }
-#theme-toggle { background: transparent; color: var(--accent); font: .75rem/1.3 var(--mono); white-space: nowrap; }
-#theme-toggle:hover { background: var(--raised); }
+.navigation-actions { display: flex; gap: 7px; }
+.navigation-actions button { background: transparent; color: var(--accent); font: .75rem/1.3 var(--mono); white-space: nowrap; }
+.navigation-actions button:hover { background: var(--raised); }
 
 .hero { position: relative; isolation: isolate; border-bottom: 1px solid var(--line); }
 .hero::before {
@@ -109,6 +110,7 @@ button:active:not(:disabled), .button:active { background: var(--selected); }
 .hero-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 5vw, 80px); padding-block: 64px; }
 .hero-copy h1 { font-size: 5rem; font-weight: 730; letter-spacing: -.04em; line-height: .98; }
 .hero-copy h1 span { display: block; color: var(--accent); }
+:lang(fi) .hero-copy h1 span { display: block; }
 .hero-copy p { margin-top: 24px; color: var(--muted); font-size: 1.08rem; max-width: 43ch; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin-top: 26px; }
 .button { display: inline-flex; align-items: center; gap: 18px; text-decoration: none; font-weight: 650; }
@@ -138,7 +140,8 @@ button:active:not(:disabled), .button:active { background: var(--selected); }
 .result-stats > div { min-width: 0; padding: 7px 10px 7px 0; }
 .result-stats > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
 .result-stats strong { margin-top: 5px; font-size: 1.25rem; }
-#tax { color: var(--ink); }
+#tax, #effective { color: var(--tax-fill); }
+.compare-section td:nth-child(4) { color: var(--tax-fill); }
 .payout-track { display: flex; height: 6px; margin-top: 13px; overflow: hidden; background: var(--raised); }
 .payout-track span { width: 0; transition: width 180ms ease-out; }
 #net-bar { background: var(--net-fill); }
@@ -228,7 +231,7 @@ tbody tr:last-child > * { border-bottom: 0; }
 .graph-track { display: flex; position: relative; width: 100%; height: 8px; overflow: hidden; background: var(--raised); }
 .graph-track > span { display: block; flex-shrink: 0; height: 100%; }
 .graph-net, .graph-gain, .graph-rate { background: var(--net-fill); }
-.graph-tax, .graph-loss { background: var(--tax-fill); }
+.graph-tax, .graph-loss, .graph-personal-rate { background: var(--tax-fill); }
 .graph-value { min-width: 0; text-align: right; font: .78rem/1.35 var(--mono); overflow-wrap: anywhere; }
 .graph-value small { margin-top: 3px; font-size: .71rem; }
 .graph-diverging > span { position: absolute; }
@@ -302,6 +305,7 @@ dialog h2 { margin-bottom: 12px; }
   .navigation { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; padding-block: 10px 2px; }
   .navigation nav { grid-row: 2; grid-column: 1 / -1; justify-self: start; margin: 0; gap: 19px; }
   .navigation nav a { padding-block: 6px 9px; font-size: .8rem; }
+  .navigation-actions button { padding-inline: 8px; }
   .hero-copy h1 { font-size: 3.4rem; }
   .hero-copy h1 span { display: block; }
   .hero-layout { padding-block: 32px; }
@@ -348,7 +352,7 @@ dialog h2 { margin-bottom: 12px; }
     color-scheme: light;
     --bg: #fff; --paper: #fff; --raised: #f2f2f2; --input: #fff; --ink: #171717; --muted: #444;
     --line: #bbb; --control-line: #929292; --accent: #202020; --selected: #ededed;
-    --net-fill: #657f41; --tax-fill: #a16649;
+    --net-fill: #657f41; --tax-fill: #b51d35;
   }
   body { font-size: 10pt; }
   .shell { width: 100%; }
@@ -383,7 +387,10 @@ dialog h2 { margin-bottom: 12px; }
     <nav aria-label="Main navigation">
       <a href="#calculator">Calculator</a><a href="#results">Scenarios</a><a href="#method">Rules &amp; sources</a>
     </nav>
-    <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    <div class="navigation-actions">
+      <button id="language-toggle" type="button" lang="fi">Suomeksi</button>
+      <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
   </div>
 </header>
 
@@ -391,7 +398,7 @@ dialog h2 { margin-bottom: 12px; }
 <section class="hero" aria-labelledby="page-title">
 <div class="hero-layout shell">
   <div class="hero-copy">
-    <h1 id="page-title">Dividend tax <span>calculator</span></h1>
+    <h1 id="page-title" aria-label="Dividend tax calculator">Dividend tax <span>calculator</span></h1>
     <p>Compare what you’d take home from an unlisted Finnish company under current law, the 2027 government budget and the parties’ alternatives.</p>
     <div class="hero-actions">
       <a href="#calculator" class="button primary">Enter your numbers <span class="down-arrow" aria-hidden="true"></span></a>
@@ -727,17 +734,23 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  const f=(formula,value,style=1)=>({formula,value,style});
  const n=(value,style=1)=>({value,style});
  const text=(value,style=0)=>({value,style});
- function sheet(rows,widths){
+ function sheet(rows,widths,translate){
+  function sheetReferences(formula) {
+   return formula.replace(/\b(Inputs|Calculations)!/g,(reference,name)=>{
+    const sheetName=translate(name);
+    return sheetName===name?reference:"'"+sheetName.replace(/'/g,"''")+"'!";
+   });
+  }
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:'+col(Math.max(...rows.map(r=>r.length))-1)+rows.length+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+
    rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((item,j)=>{
     if(item===null||item===undefined)return '';
     const c=typeof item==='object'?item:{value:item};
     const ref=col(j)+(i+1), attrs=' r="'+ref+'" s="'+(c.style||0)+'"';
-    if(c.formula)return '<c'+attrs+'><f>'+xml(c.formula)+'</f><v>'+c.value+'</v></c>';
-    return typeof c.value==='number'?'<c'+attrs+'><v>'+c.value+'</v></c>':'<c'+attrs+' t="inlineStr"><is><t xml:space="preserve">'+xml(c.value)+'</t></is></c>';
+    if(c.formula)return '<c'+attrs+'><f>'+xml(sheetReferences(c.formula))+'</f><v>'+c.value+'</v></c>';
+    return typeof c.value==='number'?'<c'+attrs+'><v>'+c.value+'</v></c>':'<c'+attrs+' t="inlineStr"><is><t xml:space="preserve">'+xml(translate(c.value))+'</t></is></c>';
    }).join('')+'</row>').join('')+'</sheetData><pageSetup orientation="landscape" paperSize="9"/></worksheet>';
  }
- async function build(input,outcomes,sources,rules){
+ async function build(input,outcomes,sources,rules,translate=value=>value){
   const disclaimer='Estimates based on the 2027 government and alternative budgets and the current-law comparison. Earned-income tax uses the rate you enter.';
   const fields=[
    ['Company tax value (EUR)',input.companyValue,1,'Tax net assets / total mathematical share value.'],
@@ -813,14 +826,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
    [],[text('Company tax is the illustrative company-tax layer funding your dividend. Combined tax % uses that underlying pre-tax profit as its denominator.',4)],
    [text('Retained in company is the whole-company balance from the separate additional pre-tax profit input. It is not personal take-home cash.',4)],
    [text('The Inputs sheet includes the policy sources and assumptions.',4)]];
-  const names=['Comparison','Calculations','Inputs'],sheets=[summary,calc,inputs],zip=new JSZip();
+  const names=['Comparison','Calculations','Inputs'].map(translate),sheets=[summary,calc,inputs],zip=new JSZip();
   const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
   zip.file('[Content_Types].xml','<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+names.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>');
   zip.file('_rels/.rels','<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
-  zip.file('xl/workbook.xml','<?xml version="1.0"?><workbook xmlns="'+ns+'" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+names.map((name,i)=>'<sheet name="'+name+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>');
+  zip.file('xl/workbook.xml','<?xml version="1.0"?><workbook xmlns="'+ns+'" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+names.map((name,i)=>'<sheet name="'+xml(name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>');
   zip.file('xl/_rels/workbook.xml.rels','<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+names.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
   zip.file('xl/styles.xml','<?xml version="1.0"?><styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;€&quot;#,##0.00"/><numFmt numFmtId="165" formatCode="0.00%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE6E9ED"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
-  sheets.forEach((rows,i)=>zip.file('xl/worksheets/sheet'+(i+1)+'.xml',sheet(rows,i===2?[46,100,80]:i===1?[47,...outcomes.map(()=>24)]:[35,19,22,22,24,24,23,28])));
+  sheets.forEach((rows,i)=>zip.file('xl/worksheets/sheet'+(i+1)+'.xml',sheet(rows,i===2?[46,100,80]:i===1?[47,...outcomes.map(()=>24)]:[35,19,22,22,24,24,23,28],translate)));
   return zip.generateAsync({type:'uint8array',compression:'DEFLATE'});
  }
  return {build};
@@ -829,18 +842,25 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <script>
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.NumberEntry=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
+ let decimalSeparator='.';
+ function setLocale(locale){ decimalSeparator=locale==='fi'?',':'.'; }
+ function canonical(value){
+  const raw=String(value).trim().replace(/\s/g,'');
+  if(decimalSeparator===',') return /^-?(?:\d+(?:[,.]\d*)?|[,.]\d+)$/.test(raw)?raw.replace(',','.'):null;
+  return /^-?(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/.test(raw)?raw.replace(/,/g,''):null;
+ }
  function parse(value){
-  const s=String(value).trim().replace(/\s/g,'');
-  if(s==='')return 0;
-  if(!/^-?(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/.test(s))return NaN;
-  return Number(s.replace(/,/g,''));
+  if(String(value).trim()==='') return 0;
+  const raw=canonical(value);
+  return raw===null?NaN:Number(raw);
  }
  function format(value){
-  if(!Number.isFinite(parse(value)))return String(value);
-  const raw=String(value).replace(/[\s,]/g,'');
+  if(typeof value==='number') value=value.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:20});
+  const raw=canonical(value);
+  if(raw===null)return String(value);
   const [whole,decimal]=raw.split('.');
-  const integer=(whole===''?'0':whole).replace(/^(-?)0+(?=\d)/,'$1');
-  return integer.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(decimal!==undefined?'.'+decimal:'');
+  const integer=(whole==='-'?'-0':whole||'0').replace(/^(-?)0+(?=\d)/,'$1');
+  return integer.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(decimal!==undefined?decimalSeparator+decimal:'');
  }
  const toEnd=el=>el.setSelectionRange(el.value.length,el.value.length);
  function formatWhileEditing(el){
@@ -848,11 +868,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   if(before.trim()===''){el.value='0';toEnd(el);return;}
   if(before===after)return;
   function position(oldPosition){
-   const prefix=before.slice(0,oldPosition).replace(/[\s,]/g,'');
+   const grouping=decimalSeparator===','?/\s/g:/[\s,]/g;
+   const prefix=before.slice(0,oldPosition).replace(grouping,'');
    let count=prefix.length;
-   if(before.replace(/[\s,]/g,'').startsWith('.')&&count>0)count++;
+   if(/^-?[.,]/.test(before.replace(grouping,''))&&count>0)count++;
    if(count===0)return 0;
-   for(let i=0;i<after.length;i++)if(!/[\s,]/.test(after[i])&&--count===0)return i+1;
+   for(let i=0;i<after.length;i++)if(after[i]!==' '&&--count===0)return i+1;
    return after.length;
   }
   const start=position(el.selectionStart??before.length),end=position(el.selectionEnd??before.length);
@@ -893,46 +914,477 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     e.preventDefault();
     const old=parse(el.value);if(!Number.isFinite(old))return;
     const min=el.min===''?-Infinity:Number(el.min),max=el.max===''?Infinity:Number(el.max);
-    el.value=format(String(Math.max(min,Math.min(max,+(old+(e.key==='ArrowUp'?1:-1)*(e.shiftKey?10:1)).toFixed(8)))));
+    el.value=format(Math.max(min,Math.min(max,+(old+(e.key==='ArrowUp'?1:-1)*(e.shiftKey?10:1)).toFixed(8))));
     onChange();toEnd(el);
    }
   });
  }
- return {parse,format,formatWhileEditing,attach};
+ return {parse,format,formatWhileEditing,attach,setLocale};
 });
+</script>
+<script type="application/json" id="finnish-copy">
+{
+ "Dividend tax calculator": "Osinkoverolaskuri",
+ "Skip to calculator": "Siirry laskuriin",
+ "Finland": "Suomi",
+ "2027 budget scenarios": "Vuoden 2027 budjettivaihtoehdot",
+ "Dividend tax": "Osinkovero",
+ "Main navigation": "Päävalikko",
+ "Calculator": "Laskuri",
+ "Scenarios": "Vaihtoehdot",
+ "Rules & sources": "Säännöt ja lähteet",
+ "Dark mode": "Tumma tila",
+ "Light mode": "Vaalea tila",
+ "Compare what you’d take home from an unlisted Finnish company under current law, the 2027 government budget and the parties’ alternatives.": "Vertaa, paljonko suomalaisen listaamattoman yhtiön osingosta jää käteen nykyisen lain, vuoden 2027 talousarvion ja puolueiden vaihtoehtojen mukaan.",
+ "Compare Finnish private-company dividend tax under current rules, the 2027 government budget and parties’ alternatives, with transparent calculations.": "Vertaa suomalaisten listaamattomien yhtiöiden osinkojen verotusta nykyisen lain, vuoden 2027 talousarvion ja puolueiden vaihtoehtojen mukaan.",
+ "Enter your numbers": "Syötä luvut",
+ "Compare scenarios": "Vertaa vaihtoehtoja",
+ "Dividend estimate": "Arvio osinkoverosta",
+ "Company tax 18%": "Yhteisövero 18 %",
+ "Current legislation": "Nykyinen lainsäädäntö",
+ "You get": "Käteen jää",
+ "Explain your net dividend": "Näytä netto-osingon laskutapa",
+ "Math": "Lasku",
+ "You pay": "Maksat veroa",
+ "Explain your personal tax": "Näytä henkilökohtaisen veron laskutapa",
+ "Personal tax rate": "Henkilökohtainen veroprosentti",
+ "Explain your personal tax percentage": "Näytä henkilökohtaisen veroprosentin laskutapa",
+ "Scenario rules": "Vaihtoehdon säännöt",
+ "Read the source ↗": "Lue lähde ↗",
+ "Your numbers": "Syöttötiedot",
+ "Reset example": "Palauta esimerkkiluvut",
+ "Company value": "Yhtiön nettovarallisuus",
+ "Tax value (net assets), not market value.": "Syötä verotuksessa käytettävä nettovarallisuus.",
+ "Your ownership": "Omistusosuutesi",
+ "Total company dividend": "Yhtiön jakama osinko yhteensä",
+ "Annual total, before personal tax.": "Vuotuinen osinko ennen henkilökohtaista veroa.",
+ "Your dividend": "Oma osinkosi",
+ "Enter your dividend as": "Oman osingon syöttötapa",
+ "% of total dividend": "Osuus kokonaisosingosta (%)",
+ "Amount in euros": "Määrä euroina",
+ "Use ownership %": "Käytä omistusosuutta",
+ "Enter your actual dividend entitlement.": "Syötä osuus tai summa, jonka saat osinkona.",
+ "Your gross dividend": "Brutto-osinkosi",
+ "Explain your gross dividend": "Näytä brutto-osingon laskutapa",
+ "Tax value of your shares": "Osakkeidesi matemaattinen arvo",
+ "Explain your share value": "Näytä osakkeiden matemaattisen arvon laskutapa",
+ "Personal tax settings": "Henkilökohtainen verotus",
+ "Incremental earned-income tax rate": "Ansiotulon lisäveroprosentti",
+ "Average tax rate on the added taxable earned-income portion of a dividend. 40% is an example.": "Keskimääräinen lisäveroprosentti osingon veronalaiselle ansiotulo-osuudelle. Esimerkkiprosentti on 40 %.",
+ "Other net taxable capital income": "Muut verotettavat pääomatulot vähennysten jälkeen",
+ "After deductions, excluding this dividend. Include taxable income from other dividends.": "Syötä määrä vähennysten jälkeen ilman tätä osinkoa. Laske muiden osinkojen veronalaiset osuudet mukaan.",
+ "Dividend allowance already used": "Muista osingoista käytetty euromääräinen raja",
+ "Other qualifying gross dividends using the €150 000 current-law allowance. Enter their taxable income separately above.": "Syötä muiden 150 000 euron rajaan luettavien osinkojen bruttomäärä. Merkitse niiden veronalainen osuus yllä.",
+ "Deductions from your share value": "Osakkeidesi arvosta tehtävät vähennykset",
+ "Holding-specific loan or housing deductions. Company value must include required share-exchange corrections.": "Omistukseesi liittyvät osakaslaina- tai asuntovähennykset. Huomioi osakevaihdoista johtuvat oikaisut yhtiön nettovarallisuudessa.",
+ "Municipal income-tax rate": "Kunnallisveroprosentti",
+ "Used for Vasemmistoliitto only. The example is Helsinki’s 2027 rate of 5.30%.": "Käytössä vain Vasemmistoliiton vaihtoehdossa. Esimerkkinä Helsingin vuoden 2027 veroprosentti 5,30 %.",
+ "Company tax & retained profits": "Yhteisövero ja yhtiöön jätettävä voitto",
+ "Current-law company tax rate": "Lakisääteinen yhteisöverokanta",
+ "18% · 2027 law": "18 % · vuoden 2027 laki",
+ "20% · 2026 law": "20 % · vuoden 2026 laki",
+ "This setting changes the current-law row. Each party scenario uses the general company tax rate in its 2027 budget.": "Valinta vaikuttaa nykyisen lain vertailuriviin. Puolueiden vaihtoehdoissa käytetään niiden vuoden 2027 budjettien yleisiä yhteisöverokantoja.",
+ "Additional pre-tax profit to retain": "Yhtiöön jätettävä lisävoitto ennen veroja",
+ "Separate company profit. Zero skips this comparison.": "Osingosta erillinen yhtiön voitto. Arvolla 0 vertailua ei näytetä.",
+ "Examples": "Esimerkit",
+ "Within 8%": "Enintään 8 %",
+ "Over €150k": "Yli 150 000 €",
+ "Above 8%": "Yli 8 %",
+ "Tab / Enter: next field · Shift+Enter: back.": "Sarkain tai Enter: seuraava kenttä · Vaihto+Enter: edellinen.",
+ "↑ / ↓: ±1 · Shift+↑ / ↓: ±10.": "↑ / ↓: ±1 · Vaihto+↑ / ↓: ±10.",
+ "Scenario comparison": "Vaihtoehtojen vertailu",
+ "View estimate ↑": "Katso arvio ↑",
+ "Scenario comparison table": "Vaihtoehtojen vertailutaulukko",
+ "Personal dividend tax comparison": "Osingonsaajan verotuksen vertailu",
+ "Scenario": "Vaihtoehto",
+ "Personal tax %": "Henkilövero %",
+ "Tax you pay": "Maksat veroa",
+ "Compare in charts": "Vertailukaaviot",
+ "Choose a comparison graph": "Valitse vertailukaavio",
+ "Net dividend & tax": "Netto-osinko ja vero",
+ "Combined tax rate": "Kokonaisveroprosentti",
+ "Difference vs. current": "Ero nykyiseen",
+ "Calculation details": "Laskelman erittely",
+ "The company tax layer": "Yhteisöveron osuus",
+ "Explain company and personal taxes": "Näytä yhteisöveron ja henkilökohtaisen veron laskutapa",
+ "Illustrative profit needed to fund this dividend. Company tax is already paid before the gross dividend; it is not deducted from your payout again.": "Arvio osinkoon tarvittavasta voitosta. Yhteisövero maksetaan ennen osingonjakoa, joten sitä ei vähennetä brutto-osingosta uudelleen.",
+ "Export calculations": "Vie laskelmat",
+ "All scenarios, formulas and assumptions.": "Kaikki vaihtoehdot, kaavat ja oletukset.",
+ "Export Excel (.xlsx)": "Vie Exceliin (.xlsx)",
+ "Export JSON": "Vie JSON",
+ "Print / Save PDF": "Tulosta tai tallenna PDF",
+ "Rules & assumptions": "Säännöt ja oletukset",
+ "2027 government and alternative budgets, and current law.": "Vuoden 2027 talousarvio, vaihtoehtobudjetit ja nykyinen laki.",
+ "Sources checked 7 December 2026.": "Lähteet tarkistettu 7.12.2026.",
+ "The scenario rules explain which budget terms and shareholder rules are used. Earned-income tax uses the rate you enter. For estimation purposes only.": "Kunkin vaihtoehdon säännöissä kerrotaan, mitä budjettiesitystä ja osingonsaajan verosääntöjä laskelma käyttää. Ansiotulon vero lasketaan syöttämälläsi prosentilla. Laskelmat ovat arvioita.",
+ "How the scenarios are modelled": "Vaihtoehtojen laskentaperusteet",
+ "Proposals without a full formula": "Ehdotukset ilman tarkkaa laskentamallia",
+ "The November 2026 Finnwatch survey records the parties’ positions on reform. The government scenarios use the shared budget, while Keskusta and Liike Nyt use their general company tax proposals. The rules above identify the current shareholder rules used for these comparisons.": "Finnwatchin marraskuun 2026 kysely kuvaa puolueiden kantoja uudistukseen. Hallituspuolueiden vaihtoehdot perustuvat yhteiseen talousarvioon. Keskustan ja Liike Nytin laskelmissa käytetään niiden ehdottamia yleisiä yhteisöverokantoja. Vertailuissa käytetyt osingonsaajan säännöt kuvataan yllä.",
+ "Liberaalipuolue proposes removing the unlisted-dividend tax preference and lowering general capital-income tax. Its budget gives revenue estimates but no replacement rates or detailed dividend rules for calculating the effect on individual shareholders.": "Liberaalipuolue poistaisi listaamattomien osinkojen veroedun ja alentaisi yleistä pääomatuloveroa. Budjetissa arvioidaan verotuottoja, mutta siinä ei määritellä uusia verokantoja tai sääntöjä, joilla vaikutuksen osingonsaajalle voisi laskea.",
+ "Scope and inputs": "Rajaukset ja syöttötiedot",
+ "The calculator models one Finnish-resident individual who holds shares personally in one Finnish unlisted company. Use annual totals, the mathematical tax value of the shares and any applicable holding-specific deductions.": "Laskuri on tarkoitettu Suomessa asuvalle henkilölle, joka omistaa suoraan yhden suomalaisen listaamattoman yhtiön osakkeita. Käytä vuosisummia ja osakkeiden matemaattista arvoa sekä huomioi omistukseen liittyvät vähennykset.",
+ "Other net taxable capital income fills the capital-income bands first. It and the used dividend allowance are held constant across scenarios. Enter an incremental earned-income tax rate to reflect your circumstances under the rules you want to compare. The Vasemmistoliitto calculation applies the published national scale and your municipal rate to net taxable capital income separately from earned income.": "Muut verotettavat pääomatulot vähennysten jälkeen täyttävät pääomatuloveroasteikon portaat ensin. Tämä määrä ja muista osingoista käytetty euromääräinen raja pysyvät samoina eri vaihtoehdoissa. Syötä tilanteeseesi sopiva ansiotulon lisäveroprosentti. Vasemmistoliiton vaihtoehdossa pääomatulo verotetaan erillään ansiotulosta julkaistun valtion tuloveroasteikon ja syöttämäsi kunnallisveroprosentin mukaan.",
+ "Company tax illustrates the profit needed to fund the dividend. The calculator holds the gross dividend fixed across scenarios and deducts personal tax from it. Retained profit stays in the company.": "Yhteisöverolaskelma havainnollistaa osingon maksamiseen tarvittavaa voittoa. Brutto-osinko on kaikissa vaihtoehdoissa sama, ja siitä vähennetään osingonsaajan vero. Jakamaton voitto jää yhtiöön.",
+ "Official sources": "Lähteet",
+ "Vero · Unlisted-company dividends ↗": "Verohallinto · Listaamattoman yhtiön osingot ↗",
+ "Vero · Company tax rates in 2026 and 2027 ↗": "Verohallinto · Yhteisöverokannat vuosina 2026 ja 2027 ↗",
+ "Vero · Municipal income-tax rates for 2027 ↗": "Verohallinto · Kuntien tuloveroprosentit 2027 ↗",
+ "SDP · 2027 alternative budget ↗": "SDP · Vaihtoehtobudjetti 2027 ↗",
+ "SDP · Budget calculations and dividend rules ↗": "SDP · Budjettilaskelmat ja osinkoverotus ↗",
+ "Vihreät · 2027 alternative budget ↗": "Vihreät · Vaihtoehtobudjetti 2027 ↗",
+ "Vihreät · Budget calculations and dividend rules ↗": "Vihreät · Budjettilaskelmat ja osinkoverotus ↗",
+ "Vasemmistoliitto · 2027 alternative budget ↗": "Vasemmistoliitto · Vaihtoehtobudjetti 2027 ↗",
+ "Vasemmistoliitto · Dividend rules and national scale (annex 3) ↗": "Vasemmistoliitto · Osinkoverotus ja valtion tuloveroasteikko (liite 3) ↗",
+ "Finnish Government · Shared 2027 budget ↗": "Valtioneuvosto · Hallituksen vuoden 2027 talousarvio ↗",
+ "Finnish Government · Orpo cabinet and its parties ↗": "Valtioneuvosto · Orpon hallitus ja hallituspuolueet ↗",
+ "Finnish Government · Programme and dividend-relief position ↗": "Valtioneuvosto · Hallitusohjelma ja osinkoverohuojennus ↗",
+ "Finnwatch · November 2026 party responses, statement 6 ↗": "Finnwatch · Puolueiden vastaukset marraskuussa 2026, väite 6 ↗",
+ "KD · 2026 entrepreneurship programme, p. 7 ↗": "KD · Yrittäjyysohjelma 2026, s. 7 ↗",
+ "Keskusta · 2027 alternative budget ↗": "Keskusta · Vaihtoehtobudjetti 2027 ↗",
+ "Liike Nyt · 2027 alternative budget announcement ↗": "Liike Nyt · Vaihtoehtobudjetin 2027 tiedote ↗",
+ "Calculation": "Laskutapa",
+ "Close calculation explanation": "Sulje laskutavan kuvaus",
+ "Close": "Sulje",
+ "2027 government budget": "Hallituksen talousarvio 2027",
+ "2027 alternative budget": "Vaihtoehtobudjetti 2027",
+ "Within 8% of your shares’ tax value, 25% of the dividend is taxable capital income up to the shared €150 000 annual allowance. The portion within 8% above the allowance is 85% taxable capital income. Above the 8% limit, 75% is taxable earned income. Company tax is 18% for 2027 and 20% for 2026.": "Kun osinko on enintään 8 % osakkeidesi matemaattisesta arvosta, siitä 25 % on veronalaista pääomatuloa 150 000 euron vuotuiseen yhteisrajaan asti. Tämän euromäärän ylittävästä osingosta 85 % on veronalaista pääomatuloa 8 %:n rajaan asti. Yli 8 %:n menevästä osuudesta 75 % on veronalaista ansiotuloa. Yhteisövero on 18 % vuonna 2027 ja 20 % vuonna 2026.",
+ "Up to 4% of your shares’ tax value, 40% of the dividend is taxable capital income with no euro cap. Above the 4% limit, 75% is taxable earned income. Company tax is 20%.": "Enintään 4 % osakkeidesi matemaattisesta arvosta vastaavasta osingosta 40 % on veronalaista pääomatuloa ilman euromääräistä kattoa. Ylimenevästä osasta 75 % on veronalaista ansiotuloa. Yhteisövero on 20 %.",
+ "85% of the dividend is taxable capital income, regardless of share value or dividend size. Net taxable capital income uses the proposed 2027 national progressive scale plus municipal tax, separately from earned income. Company tax is 20%.": "Osingosta 85 % on veronalaista pääomatuloa osakkeiden arvosta ja osingon määrästä riippumatta. Nettopääomatuloa verotetaan erillään ansiotulosta ehdotetun vuoden 2027 progressiivisen valtion tuloveroasteikon ja kunnallisveroprosentin perusteella. Yhteisövero on 20 %.",
+ "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. Kokoomus gave no replacement formula in its November tax survey response.": "Hallituksen yhteisen vuoden 2027 talousarvion yleinen yhteisöverokanta on 18 %. Laskelma käyttää osingonsaajan nykyisiä verosääntöjä. Kokoomus ei esittänyt korvaavaa laskentamallia marraskuun verokyselyssä.",
+ "Keskusta would cancel the company tax cut and keep the general rate at 20%. Its budget calls for preparing broader investment incentives. This scenario uses current shareholder dividend rules because the budget does not specify a replacement formula.": "Keskusta peruisi yhteisöveron alennuksen ja pitäisi yleisen kannan 20 prosentissa. Puolue valmistelisi laajempia investointikannustimia. Laskelma käyttää osingonsaajan nykyisiä sääntöjä, sillä vaihtoehtobudjetissa ei määritellä uutta laskentamallia.",
+ "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. Perussuomalaiset opposed changes that would effectively tighten business taxation in its November tax survey response.": "Hallituksen yhteisen vuoden 2027 talousarvion yleinen yhteisöverokanta on 18 %. Laskelma käyttää osingonsaajan nykyisiä verosääntöjä. Perussuomalaiset vastusti marraskuun verokyselyssä muutoksia, jotka tosiasiassa kiristäisivät yritysten verotusta.",
+ "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. In its November tax survey response, RKP said a reform should support growth and listings and curb artificial tax benefits. It gave no replacement formula.": "Hallituksen yhteisen vuoden 2027 talousarvion yleinen yhteisöverokanta on 18 %. Laskelma käyttää osingonsaajan nykyisiä verosääntöjä. RKP:n mukaan mahdollisen uudistuksen tulisi tukea kasvua ja listautumista sekä ehkäistä keinotekoisia veroetuja. Puolue ei esittänyt marraskuun verokyselyssä korvaavaa laskentamallia.",
+ "The shared 2027 government budget uses an 18% general company tax rate. This scenario uses current shareholder dividend rules. KD’s 2026 entrepreneurship programme supports keeping dividend taxation at its current level. It discusses applying a single rate up to an illustrative €150 000 regardless of net assets, without setting a rate or a complete formula.": "Hallituksen yhteisen vuoden 2027 talousarvion yleinen yhteisöverokanta on 18 %. Laskelma käyttää osingonsaajan nykyisiä verosääntöjä. KD:n vuoden 2026 yrittäjyysohjelma kannattaa osinkoverotuksen pitämistä nykyisellä tasolla. Ohjelmassa pohditaan yhtenäistä veroprosenttia esimerkiksi 150 000 euroon asti nettovarallisuudesta riippumatta, mutta siinä ei määritellä prosenttia tai tarkkaa laskentamallia.",
+ "Liike Nyt would cancel the general company tax cut. This scenario uses the 20% general rate and current shareholder dividend rules. The budget also proposes 15% for qualifying investment and a company tax exemption for new companies’ first three financial years. Those conditional measures are outside this general-rate comparison.": "Liike Nyt peruisi yleisen yhteisöveron alennuksen. Laskelma käyttää 20 %:n yleistä verokantaa ja osingonsaajan nykyisiä verosääntöjä. Puolue ehdottaa lisäksi 15 %:n verokantaa ehdot täyttäville investoinneille ja yhteisöverovapautta aloittavien yritysten kolmelle ensimmäiselle tilikaudelle. Tässä vertailussa käytetään yleistä verokantaa.",
+ "Enter a valid value for {field}. Percentages must be in range and amounts cannot be negative.": "Tarkista kentän ”{field}” arvo. Prosentin pitää olla sallitulla välillä, ja summan on oltava vähintään nolla.",
+ "Inputs must be an object.": "Syöttötiedot on annettava objektina.",
+ "Choose euros or percent for your dividend.": "Valitse osinkosi syöttötavaksi eurot tai prosentit.",
+ "Your ownership must be between 0% and 100%.": "Omistusosuuden pitää olla 0–100 %.",
+ "The earned-income tax rate must be between 0% and 100%.": "Ansiotulon lisäveroprosentin pitää olla 0–100 %.",
+ "Choose the 2026 or 2027 company tax rate.": "Valitse vuoden 2026 tai 2027 yhteisöverokanta.",
+ "The municipal rate must be between 0% and 54.45%.": "Kunnallisveroprosentin pitää olla 0–54,45 %.",
+ "Your share of the dividend must be between 0% and 100%.": "Oman osuutesi osingosta pitää olla 0–100 %.",
+ "Your dividend cannot exceed the total company dividend.": "Oma osinkosi ei voi ylittää yhtiön jakamaa kokonaisosinkoa.",
+ "Enter an ownership share above 0% to receive a dividend.": "Syötä nollaa suurempi omistusosuus, jos saat osinkoa.",
+ "Correct the inputs to view the graphs.": "Korjaa syöttötiedot, niin näet kaaviot.",
+ "Correct the input to calculate.": "Korjaa syöttötiedot laskelman näyttämiseksi.",
+ "Your gross dividend split between net income and personal tax.": "Brutto-osinko jakautuu netto-osinkoon ja henkilökohtaiseen veroon.",
+ "Personal tax as a percentage of your gross dividend.": "Henkilökohtaisen veron osuus brutto-osingostasi.",
+ "Company and personal tax as a percentage of the pre-tax profit funding the dividend.": "Yhteisöveron ja henkilökohtaisen veron osuus osingon maksamiseen tarvittavasta voitosta ennen veroja.",
+ "Net dividend compared with current legislation. Left: less for you. Right: more.": "Netto-osinko verrattuna nykyiseen lakiin. Vasemmalla käteen jää vähemmän ja oikealla enemmän.",
+ "No dividend entered; all values are zero.": "Osinkoa ei ole syötetty. Kaikki arvot ovat nollia.",
+ "Select a scenario to see its calculation.": "Valitse vaihtoehto nähdäksesi laskelman.",
+ "Net dividend": "Netto-osinko",
+ "Personal tax": "Henkilökohtainen vero",
+ "Current = {amount}": "Nykyinen = {amount}",
+ "100% of gross dividend": "100 % brutto-osingosta",
+ "{net} net, {tax} personal tax": "Netto-osinko {net}, henkilökohtainen vero {tax}",
+ "{rate} combined company and personal tax rate": "Yhteisöveron ja henkilökohtaisen veron yhteisprosentti {rate}",
+ "{rate} personal tax rate": "Henkilökohtainen veroprosentti {rate}",
+ "{amount} less than under current law": "{amount} vähemmän kuin nykyisen lain mukaan",
+ "{amount} more than under current law": "{amount} enemmän kuin nykyisen lain mukaan",
+ "Same net dividend as under current law": "Sama netto-osinko kuin nykyisen lain mukaan",
+ "Company tax {rate}": "Yhteisövero {rate}",
+ "{rate} company tax": "Yhteisövero {rate}",
+ "{rate} asset limit": "{rate}:n tuottoraja",
+ "Progressive capital tax": "Progressiivinen pääomatulovero",
+ "personal tax rate": "henkilökohtainen veroprosentti",
+ "From your {gross} gross annual dividend": "Vuotuisesta {gross} brutto-osingosta",
+ "Municipal capital-income tax uses {rate}. You can change this in Personal tax settings.": "Pääomatulon kunnallisveroprosentti on {rate}. Voit muuttaa sitä henkilökohtaisen verotuksen asetuksissa.",
+ "Earned-income tax estimate: {rate}.": "Arvio ansiotulon veroprosentista on {rate}.",
+ "Same net dividend as the current-rule baseline.": "Netto-osinko on sama kuin nykyisen lain mukaan.",
+ "{amount} less for you than under the current-rule baseline.": "Käteen jää {amount} vähemmän kuin nykyisen lain mukaan.",
+ "{amount} more for you than under the current-rule baseline.": "Käteen jää {amount} enemmän kuin nykyisen lain mukaan.",
+ "{state} national + {municipal} municipal": "{state} valtionveroa + {municipal} kunnallisveroa",
+ "Calculation details table": "Laskelman erittelytaulukko",
+ "A · Item": "A · Erä",
+ "B · Calculation": "B · Laskutapa",
+ "C · Amount": "C · Määrä",
+ "D · Help": "D · Ohje",
+ "Row": "Rivi",
+ "Explain {label}": "Näytä laskutapa — {label}",
+ "The dividend paid to you before personal tax. It is already after company tax.": "Brutto-osinko on sinulle maksettava osinko ennen henkilökohtaista veroa. Yhtiö on jo maksanut yhteisöveron.",
+ "{total} total dividend × {share} = {gross}": "{total} kokonaisosinko × {share} = {gross}",
+ "Your entered dividend = {gross}": "Syöttämäsi osinko = {gross}",
+ "Your dividend entitlement is independent of the ownership percentage used to calculate share value.": "Laskurissa voit syöttää saamasi osingon erikseen omistusosuudesta, jolla lasketaan osakkeidesi arvo.",
+ "Your ownership percentage allocates the company tax value to your holding. Applicable holding-specific deductions reduce it; the result cannot be negative.": "Omistusosuutesi määrää osuutesi yhtiön nettovarallisuudesta. Siitä vähennetään omistukseen liittyvät vähennykset. Arvo voi olla vähintään nolla.",
+ "Use mathematical tax value, not market value. The percentage assumes the total tax value is allocable proportionately to your shares.": "Käytä verotuksessa määritettyä matemaattista arvoa. Laskelma jakaa yhtiön nettovarallisuuden osakkeille omistuksen suhteessa.",
+ "{value} × {ownership} − {adjustment} deductions → {shares}": "{value} × {ownership} − {adjustment} vähennyksiä → {shares}",
+ "What you get": "Käteen jäävä osinko",
+ "Subtract the estimated personal tax from your gross dividend.": "Vähennä arvioitu henkilökohtainen vero brutto-osingosta.",
+ "Company tax is not subtracted again. This is after estimated final tax, rather than the amount paid after withholding.": "Summa on arvio lopullisen henkilökohtaisen veron jälkeisestä osingosta. Maksuhetken ennakonpidätys voi poiketa siitä.",
+ "Your personal tax percentage": "Henkilökohtainen veroprosenttisi",
+ "Effective personal tax rate = tax on this dividend divided by the gross dividend.": "Henkilökohtainen efektiivinen veroprosentti saadaan jakamalla osingon vero brutto-osingolla.",
+ "No dividend → €0.00 tax; the displayed rate is 0.00%.": "Kun osinkoa ei ole, vero on 0,00 € ja näytettävä veroprosentti 0,00 %.",
+ "It is not the taxable fraction or your tax-card rate.": "Luku kuvaa veron osuutta koko brutto-osingosta.",
+ "Total personal tax": "Henkilökohtainen vero yhteensä",
+ "Capital-income tax plus estimated earned-income tax attributable to this dividend.": "Tästä osingosta maksettava pääomatulovero ja arvioitu ansiotulovero yhteensä.",
+ "No asset-return limit applies.": "Tässä vaihtoehdossa ei ole tuottorajaa.",
+ "The asset-return limit": "Osakkeiden matemaattiseen arvoon perustuva tuottoraja",
+ "This splits the dividend into the portion within the asset-return limit and the excess.": "Tuottoraja jakaa osingon rajan alittavaan ja ylittävään osuuteen.",
+ "The limit applies annually to your own shares. The dividend within it can also be subject to a separate euro allowance.": "Vuotuinen tuottoraja lasketaan omille osakkeillesi. Tuottorajan sisällä osinkoon voi lisäksi soveltua euromääräinen raja.",
+ "{rate} of your shares’ tax value": "{rate} osakkeidesi matemaattisesta arvosta",
+ "Taxable capital dividend": "Veronalainen pääomatulo-osinko",
+ "Within the asset limit": "Tuottorajan sisällä",
+ "Within the asset limit & allowance": "Tuottorajan ja euromääräisen rajan sisällä",
+ "No euro allowance cap applies.": "Tässä vaihtoehdossa ei ole euromääräistä rajaa.",
+ "Remaining allowance: max({zero}, {allowance} − {used}) = {remaining}.": "Euromääräistä rajaa jäljellä = max({zero}; {allowance} − {used}) = {remaining}.",
+ "{gross} gross × {rate} taxable = {income}": "{gross} brutto-osinkoa × {rate} = {income} veronalaista",
+ "The capital-income tax calculation applies to this taxable amount.": "Pääomatulovero lasketaan tästä veronalaisesta määrästä.",
+ "taxable capital income": "veronalaista pääomatuloa",
+ "Above the euro allowance, within the asset limit": "Yli euromääräisen rajan, tuottorajan sisällä",
+ "Any remaining dividend within the asset-return limit, after the allowance portion, uses the higher taxable fraction.": "Euromääräisen rajan ylittävään osaan sovelletaan suurempaa veronalaista osuutta tuottorajaan asti.",
+ "This becomes capital income. It does not become earned income merely because it exceeds the euro allowance.": "Tämä osuus verotetaan pääomatulona.",
+ "Above the euro allowance": "Euromääräisen rajan ylittävä osa",
+ "Above the asset-return limit": "Tuottorajan ylittävä osa",
+ "Gross dividend minus the portion within the {rate} limit becomes the excess.": "Ylittävä osuus saadaan vähentämällä brutto-osingosta {rate}:n tuottorajan sisällä oleva osa.",
+ "taxable earned income": "veronalaista ansiotuloa",
+ "The 75% taxable earned-income treatment applies to the excess.": "Ylimenevästä osasta 75 % on veronalaista ansiotuloa.",
+ "Above the {rate} asset limit": "{rate}:n tuottorajan ylittävä osa",
+ "Tax-exempt dividend": "Verovapaa osinko",
+ "Subtract all taxable capital and earned income from the gross dividend.": "Vähennä brutto-osingosta veronalainen pääoma- ja ansiotulo.",
+ "Taxable fractions and exempt fractions always sum to the gross dividend.": "Veronalaiset ja verovapaat osuudet muodostavat yhdessä brutto-osingon.",
+ "Tax-exempt portion": "Verovapaa osuus",
+ "The parts of the dividend excluded from personal taxable income": "Osingon osuus, josta ei makseta henkilökohtaista veroa",
+ "Capital-income tax": "Pääomatulovero",
+ "{amount} at {rate}": "{amount} alkaen {rate}",
+ "The national scale applies to other net taxable capital income first. Each marginal rate starts at these amounts: {scale}.": "Muut verotettavat pääomatulot täyttävät valtion tuloveroasteikon portaat ensin. Portaat ovat {scale}.",
+ "Added national tax: {amount}": "Valtionveron lisäys on {amount}",
+ "Added municipal tax: {formula}": "Kunnallisveron lisäys = {formula}",
+ "Other net taxable capital income of {amount} fills the €30 000 band first.": "Muut verotettavat pääomatulot, {amount}, täyttävät ensin 30 000 euron veroluokkaa.",
+ "Estimated earned-income tax": "Arvioitu ansiotulovero",
+ "The taxable earned-income part is multiplied by your assumed average incremental tax rate.": "Veronalainen ansiotulo-osuus kerrotaan syöttämälläsi keskimääräisellä lisäveroprosentilla.",
+ "Actual progressive tax depends on other earnings, deductions and circumstances. Change this estimate in Personal tax settings.": "Progressiiviseen veroon vaikuttavat muut ansiotulot, vähennykset ja henkilökohtainen tilanne. Voit muuttaa arviota henkilökohtaisen verotuksen asetuksissa.",
+ "{rate} entered rate": "{rate} (syötetty veroprosentti)",
+ "Your personal tax": "Henkilökohtainen verosi",
+ "Capital tax + estimated earned-income tax": "Pääomatulovero + arvioitu ansiotulovero",
+ "Profit funding your dividend": "Osinkoosi tarvittava voitto",
+ "Because a dividend is paid after company tax, gross up the dividend to illustrate the original taxable profit.": "Osinko maksetaan yhteisöveron jälkeen. Laskelmassa arvioidaan osingon maksamiseen tarvittava voitto ennen yhteisöveroa.",
+ "This is the profit slice funding your dividend, not necessarily your ownership share of company profit or the company’s historical tax bill.": "Luku on laskennallinen osinkoosi tarvittava voitto. Se voi poiketa omistusosuutesi mukaisesta voitosta ja yhtiön toteutuneesta verosta.",
+ "Company tax behind your dividend": "Osinkoosi kohdistuva yhteisövero",
+ "The difference between illustrative pre-tax profit and the dividend is the company-tax layer.": "Yhteisöveron määrä saadaan vähentämällä laskennallisesta voitosta ennen veroja osinko.",
+ "Your personal net dividend does not change when this rate changes while the gross dividend is held fixed.": "Kun brutto-osinko pysyy samana, yhteisöverokannan muutos ei vaikuta netto-osinkoosi.",
+ "Combined company and personal burden": "Yhteisöveron ja henkilökohtaisen veron yhteisvaikutus",
+ "Add company tax and personal tax, then divide by the illustrative pre-tax profit.": "Laske yhteisövero ja henkilökohtainen vero yhteen ja jaa summa laskennallisella voitolla ennen veroja.",
+ "€0 ÷ no profit → 0": "0 € veroa, ei voittoa → 0",
+ "This combined percentage uses pre-tax profit as its denominator. The personal tax percentage above uses your gross dividend.": "Kokonaisveroprosentti lasketaan voitosta ennen veroja. Henkilökohtainen veroprosentti lasketaan brutto-osingosta.",
+ "Whole-company dividend funding": "Koko yhtiön osingon maksamiseen tarvittava voitto",
+ "Apply the company tax rate to the profit needed to fund the entire declared dividend.": "Laske yhteisövero koko ilmoitetun osingon maksamiseen tarvittavasta voitosta.",
+ "{formula} profit; less {dividend} dividend = {tax} tax": "{formula} voittoa. Kun vähennetään {dividend} osinkoa, veroa on {tax}.",
+ "This excludes any additional profit entered for retention. Actual company taxable profit can differ due to reserves, losses and credits.": "Yhtiöön jätettävä lisävoitto käsitellään erikseen. Varaukset, tappiot ja verohyvitykset voivat muuttaa yhtiön verotettavaa voittoa.",
+ "Two tax layers, counted once": "Yhteisövero ja osingonsaajan vero",
+ "Illustrative pre-tax profit at {rate} company tax": "Laskennallinen voitto ennen veroja, kun yhteisövero on {rate}",
+ "Company-level tax allocated to this dividend funding": "Tämän osingon maksamiseen liittyvä yhteisövero",
+ "Combined tax burden": "Kokonaisverorasitus",
+ "{tax} total company + personal tax / pre-tax profit": "Verot yhteensä {tax} jaettuna voitolla ennen veroja",
+ "Company tax on the total distribution": "Koko osingon maksamiseen liittyvä yhteisövero",
+ "Illustrative profit {profit} funds {dividend}": "Koko osingon {dividend} maksamiseen tarvittava voitto on {profit}",
+ "Taxable capital income: {formula}": "Veronalainen pääomatulo = {formula}",
+ "Capital tax: {formula}": "Pääomatulovero = {formula}",
+ "Earned-income tax: {formula}": "Ansiotulovero = {formula}",
+ "Personal tax: {formula}": "Henkilökohtainen vero = {formula}",
+ "You get: {formula}": "Käteen jää {formula}",
+ "Personal tax rate: {formula}": "Henkilökohtainen veroprosentti = {formula}",
+ "No dividend": "Ei osinkoa",
+ "Company tax: {company}; illustrative combined company + personal burden: {combined}. Other taxable capital income is held at {other}.": "Yhteisövero on {company}. Arvio kokonaisveroprosentista on {combined}. Muut verotettavat pääomatulot ovat {other}.",
+ "retained profit": "yhtiöön jätettävä voitto",
+ "This is additional profit kept in the company, separate from your dividend.": "Yhtiöön jätettävä lisävoitto käsitellään erikseen osingosta.",
+ "{formula} company tax; {net} retained": "{formula} yhteisöveroa. Yhtiöön jää {net}.",
+ "No personal dividend tax is triggered in this illustration because that profit is not distributed. Future distribution taxes are not modelled.": "Yhtiöön jätetystä voitosta ei synny henkilökohtaista osinkoveroa. Laskelma koskee nykyistä jakoa.",
+ "Additional profit kept in the company": "Yhtiöön jätettävä lisävoitto",
+ "Whole-company retained profit after company tax.": "Koko yhtiöön jäävä voitto yhteisöveron jälkeen.",
+ "{tax} company tax at {rate}": "Yhteisöveroa {tax}, verokanta {rate}",
+ "To compare retained profits, enter an additional profit amount under Company tax & retained profits.": "Voit vertailla yhtiöön jätettävää voittoa syöttämällä summan kohtaan Yhteisövero ja yhtiöön jätettävä voitto.",
+ "Example values restored.": "Esimerkkiluvut palautettu.",
+ "Example loaded. All numbers remain editable.": "Esimerkki ladattu. Voit muuttaa kaikkia lukuja.",
+ "Dividend tax scenario comparison": "Osinkoverotuksen vaihtoehtojen vertailu",
+ "Report downloaded with all outcomes and calculation assumptions.": "Raportti ladattu. Se sisältää tulokset ja laskennan oletukset.",
+ "Excel workbook downloaded with all scenarios, formulas and assumptions.": "Excel-tiedosto ladattu. Se sisältää kaikki vaihtoehdot, kaavat ja oletukset.",
+ "Excel export failed. Please try again.": "Excel-vienti epäonnistui. Yritä uudelleen.",
+ "Estimates based on the 2027 government and alternative budgets and the current-law comparison. Earned-income tax uses the rate you enter.": "Arviot perustuvat vuoden 2027 talousarvioon, vaihtoehtobudjetteihin ja nykyiseen lakiin. Ansiotulon vero lasketaan syöttämälläsi prosentilla.",
+ "Company tax value (EUR)": "Yhtiön nettovarallisuus (€)",
+ "Tax net assets / total mathematical share value.": "Verotuksessa käytettävä nettovarallisuus eli osakkeiden matemaattinen arvo yhteensä.",
+ "Proportion used to allocate company tax value to your holding.": "Osuus, jolla yhtiön nettovarallisuus kohdistetaan omistukseesi.",
+ "Total gross dividend (EUR)": "Brutto-osinko yhteensä (€)",
+ "After company tax, before personal tax.": "Yhteisöveron jälkeen, ennen henkilökohtaista veroa.",
+ "Receipt mode": "Osingon syöttötapa",
+ "percent or euro": "Syöttötapa: percent (prosenttiosuus) tai euro (euromäärä)",
+ "Your dividend entitlement": "Sinulle kuuluva osinko",
+ "Fraction of total dividend, or euros, according to receipt mode.": "Osuus kokonaisosingosta tai määrä euroina syöttötavan mukaan.",
+ "Share-value deductions (EUR)": "Osakkeiden arvosta tehtävät vähennykset (€)",
+ "Holding-specific deductions.": "Omistukseen liittyvät vähennykset.",
+ "Other taxable capital income (EUR)": "Muut verotettavat pääomatulot (€)",
+ "Includes taxable portions of other dividends; held constant across scenarios.": "Muiden osinkojen veronalaiset osuudet lasketaan mukaan. Määrä pysyy samana eri vaihtoehdoissa.",
+ "Dividend allowance already used (EUR)": "Muista osingoista käytetty euromääräinen raja (€)",
+ "Gross other qualifying dividends; held constant across scenarios.": "Muiden rajaan luettavien osinkojen bruttomäärä. Määrä pysyy samana eri vaihtoehdoissa.",
+ "Average additional rate on the taxable earned-income portion of a dividend.": "Keskimääräinen lisäveroprosentti osingon veronalaiselle ansiotulo-osuudelle.",
+ "18% for 2027 or 20% for 2026.": "18 % vuonna 2027 tai 20 % vuonna 2026.",
+ "Additional pre-tax profit to retain (EUR)": "Yhtiöön jätettävä lisävoitto ennen veroja (€)",
+ "Separate whole-company profit, not included in dividends.": "Koko yhtiön voitto, jota ei jaeta osinkoina.",
+ "Vasemmistoliitto only. The example uses Helsinki’s 2027 rate of 5.30%.": "Vain Vasemmistoliiton vaihtoehdossa. Esimerkkinä Helsingin vuoden 2027 veroprosentti 5,30 %.",
+ "Inputs and assumptions": "Syöttötiedot ja oletukset",
+ "Input": "Syöte",
+ "Value": "Arvo",
+ "Meaning": "Selite",
+ "Model notes": "Laskentaperusteet",
+ "Company tax is illustrative profit funding, not an extra deduction from your gross dividend. Actual tax can differ due to reserves, losses and credits.": "Yhteisöverolaskelma havainnollistaa osinkoon tarvittavaa voittoa. Todelliseen veroon voivat vaikuttaa varaukset, tappiot ja verohyvitykset.",
+ "Other income and used allowance are held constant. Recalculate them separately if another company’s hypothetical treatment changes.": "Muut tulot ja käytetty euromääräinen raja pysyvät samoina eri vaihtoehdoissa. Laske ne erikseen uudelleen, jos toisen yhtiön osinkojen verokohtelu muuttuu.",
+ "Vasemmistoliitto applies its proposed national scale and your municipal rate to net taxable capital income. The other scenarios use the current 30% and 34% capital-income bands.": "Vasemmistoliiton vaihtoehdossa nettomääräiseen verotettavaan pääomatuloon sovelletaan ehdotettua valtion tuloveroasteikkoa ja syöttämääsi kunnallisveroprosenttia. Muissa vaihtoehdoissa käytetään nykyistä 30 ja 34 %:n pääomatuloveroasteikkoa.",
+ "Change valid numeric inputs in column B and Excel recalculates the results. The workbook has no input-validation UI; use the webpage for validated entry.": "Excel laskee tulokset uudelleen, kun muutat lukuja sarakkeessa B. Verkkolaskuri tarkistaa syöttötiedot.",
+ "Official sources · checked 7 December 2026": "Lähteet · tarkistettu 7.12.2026",
+ "Asset-return limit rate": "Tuottoraja (%)",
+ "Euro allowance (blank = none)": "Euromääräinen raja (tyhjä = ei rajaa)",
+ "Taxable capital fraction within allowance": "Veronalainen pääomatulo-osuus rajan sisällä",
+ "Taxable capital fraction above allowance": "Veronalainen pääomatulo-osuus euromääräisen rajan yli",
+ "Taxable fraction above asset limit": "Veronalainen osuus tuottorajan yli",
+ "Company tax on distributed profit": "Yhteisövero jaetusta voitosta",
+ "Company tax on retained profit": "Yhteisövero yhtiöön jätettävästä voitosta",
+ "Excess is capital income (1=yes, 0=earned)": "Tuottorajan ylitys on pääomatuloa (1 = kyllä, 0 = ansiotuloa)",
+ "Capital-income tax schedule": "Pääomatulojen veroasteikko",
+ "Asset limit (whole dividend if no limit)": "Tuottoraja (koko osinko, jos rajaa ei ole)",
+ "Allowance remaining (whole dividend if uncapped)": "Euromääräistä rajaa jäljellä (koko osinko, jos rajaa ei ole)",
+ "Gross within asset limit and allowance": "Brutto-osinko tuotto- ja euromääräisen rajan sisällä",
+ "Gross above allowance, within asset limit": "Brutto-osinko yli euromääräisen rajan, tuottorajan sisällä",
+ "Gross above asset limit": "Brutto-osinko tuottorajan yli",
+ "Taxable capital income": "Veronalainen pääomatulo",
+ "Taxable earned income": "Veronalainen ansiotulo",
+ "Taxable capital at 30%": "30 %:n verokannalla verotettava pääomatulo",
+ "Taxable capital at 34%": "34 %:n verokannalla verotettava pääomatulo",
+ "Your net dividend": "Netto-osinkosi",
+ "Personal effective tax rate": "Henkilökohtainen efektiivinen veroprosentti",
+ "Pre-tax profit funding your dividend": "Osinkoosi tarvittava voitto ennen veroja",
+ "Company tax funding your dividend": "Osinkoosi kohdistuva yhteisövero",
+ "Combined company and personal tax": "Yhteisövero ja henkilökohtainen vero yhteensä",
+ "Combined effective tax rate": "Efektiivinen kokonaisveroprosentti",
+ "Tax on additional retained profit": "Yhtiöön jätettävän lisävoiton vero",
+ "Net retained in company": "Yhtiöön jäävä nettovoitto",
+ "Whole-company profit funding distribution": "Koko yhtiön osinkoon tarvittava voitto",
+ "Company tax on total distribution": "Koko osingon maksamiseen liittyvä yhteisövero",
+ "Progressive national tax on added capital income": "Valtion progressiivinen vero lisäpääomatulosta",
+ "Municipal tax on added capital income": "Kunnallisvero lisäpääomatulosta",
+ "Metric": "Tunnusluku",
+ "No asset limit": "Ei tuottorajaa",
+ "No cap": "Ei euromääräistä rajaa",
+ "National scale + municipality": "Valtion tuloveroasteikko + kunnallisvero",
+ "30% / 34%": "30 % / 34 %",
+ "Dividend tax comparison · 2027 budget scenarios": "Osinkoverovertailu · Vuoden 2027 budjettivaihtoehdot",
+ "You get (EUR)": "Käteen jää (€)",
+ "Personal tax (EUR)": "Henkilökohtainen vero (€)",
+ "Gross dividend (EUR)": "Brutto-osinko (€)",
+ "Company tax (EUR)": "Yhteisövero (€)",
+ "Combined tax %": "Kokonaisveroprosentti",
+ "Retained in company (EUR)": "Yhtiöön jää (€)",
+ "Company tax is the illustrative company-tax layer funding your dividend. Combined tax % uses that underlying pre-tax profit as its denominator.": "Yhteisövero on arvio osinkoosi kohdistuvasta yhteisöverosta. Kokonaisveroprosentti lasketaan osinkoon tarvittavasta voitosta ennen veroja.",
+ "Retained in company is the whole-company balance from the separate additional pre-tax profit input. It is not personal take-home cash.": "Yhtiöön jäävä summa on erikseen syötetty lisävoitto yhteisöveron jälkeen.",
+ "The Inputs sheet includes the policy sources and assumptions.": "Syötteet-välilehdellä ovat lähteet ja laskennan oletukset.",
+ "Comparison": "Vertailu",
+ "Calculations": "Laskelmat",
+ "Inputs": "Syötteet",
+ "tax": "veroa",
+ "calculator": "laskuri"
+}
 </script>
 <script>
 'use strict';
 const themeKey='dividend-calculator-theme-teal';
-let theme='dark';
-try { const saved=localStorage.getItem(themeKey); if(saved==='light'||saved==='dark')theme=saved; } catch {}
-function applyTheme(){ document.documentElement.dataset.theme=theme; const b=document.getElementById('theme-toggle'); b.textContent=theme==='dark'?'Light mode':'Dark mode'; b.setAttribute('aria-pressed',String(theme==='dark')); }
-applyTheme();
-document.getElementById('theme-toggle').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyTheme();try{localStorage.setItem(themeKey,theme);}catch{}});
+const languageKey='dividend-calculator-language';
+let theme='dark', language='en';
+try {
+ const savedTheme=localStorage.getItem(themeKey);
+ if(savedTheme==='light'||savedTheme==='dark') theme=savedTheme;
+ if(localStorage.getItem(languageKey)==='fi') language='fi';
+} catch {}
 const T = window.OsinkoTax;
 const $ = id => document.getElementById(id);
 const form = $('inputs');
 const N = window.NumberEntry;
-const euro = n => new Intl.NumberFormat('en-US', { style:'currency', currency:'EUR', minimumFractionDigits:2 }).format(n).replace(/[,\u00a0]/g, ' ');
-const pct = n => n.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }).replace(/,/g, ' ') + '%';
-const compactPct = n => +(n * 100).toFixed(8) + '%';
+const translations = JSON.parse($('finnish-copy').textContent);
+function translator(locale) {
+ return (key, values={}) => {
+  const pattern=locale==='fi'&&Object.hasOwn(translations,key)?translations[key]:key;
+  return pattern.replace(/\{(\w+)\}/g,(token,name)=>values[name]??token);
+ };
+}
+let t=translator(language);
+const metaDescription=document.querySelector('meta[name="description"]');
+const englishDescription=metaDescription.content;
+const englishTitle=document.title;
+// Remember the static English copy once so switching languages keeps the same controls and form state.
+const staticText=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+ acceptNode(node) {
+  return node.parentElement.closest('script')||!node.data.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;
+ }
+});
+for(let node=walker.nextNode();node;node=walker.nextNode()) staticText.push([node,node.data]);
+const staticLabels=[...document.querySelectorAll('[aria-label]')].map(node=>[node,node.getAttribute('aria-label')]);
+function applyTheme(){
+ document.documentElement.dataset.theme=theme;
+ const button=$('theme-toggle');
+ button.textContent=t(theme==='dark'?'Light mode':'Dark mode');
+ button.setAttribute('aria-pressed',String(theme==='dark'));
+}
+$('theme-toggle').addEventListener('click',()=>{
+ theme=theme==='dark'?'light':'dark';
+ applyTheme();
+ try{localStorage.setItem(themeKey,theme);}catch{}
+});
+function applyLanguage() {
+ t=translator(language);
+ N.setLocale(language);
+ document.documentElement.lang=language;
+ document.title=t(englishTitle);
+ metaDescription.content=t(englishDescription);
+ staticText.forEach(([node,english])=>{node.data=english.replace(/\S.*\S|\S/s,key=>t(key));});
+ staticLabels.forEach(([node,english])=>node.setAttribute('aria-label',t(english)));
+ if(language==='fi') $('page-title').firstChild.data='Osinkovero-';
+ const toggle=$('language-toggle');
+ toggle.textContent=language==='fi'?'English':'Suomeksi';
+ toggle.lang=language==='fi'?'en':'fi';
+ toggle.setAttribute('aria-label',language==='fi'?'Switch to English':'Vaihda kieleksi suomi');
+ applyTheme();
+ $('scenario-methods').innerHTML=T.scenarios.map(scenario=>
+  '<li><strong>'+esc(t(scenario.title))+'</strong> '+esc(t(scenario.description))+'</li>'
+ ).join('');
+}
+$('language-toggle').addEventListener('click',()=>{
+ const fields=[...form.querySelectorAll('input[inputmode="decimal"]')];
+ const values=fields.map(field=>N.parse(field.value));
+ language=language==='fi'?'en':'fi';
+ try{localStorage.setItem(languageKey,language);}catch{}
+ applyLanguage();
+ fields.forEach((field,index)=>{if(Number.isFinite(values[index]))field.value=N.format(values[index]);});
+ $('notice').textContent='';
+ readForm();
+});
+const formats=Object.fromEntries(['en','fi'].map(key=>{
+ const locale=key==='fi'?'fi-FI':'en-US';
+ return [key,{
+  currency:new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'}),
+  percent:new Intl.NumberFormat(locale,{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2}),
+  compactPercent:new Intl.NumberFormat(locale,{style:'percent',maximumFractionDigits:8})
+ }];
+}));
+const euro = n => {
+ const amount=formats[language].currency.format(n);
+ return language==='en'?amount.replaceAll(',',' '):amount;
+};
+const pct = n => formats[language].percent.format(n/100);
+const compactPct = n => formats[language].compactPercent.format(n);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const scenarioLabelHtml = x => '<strong class="scenario-primary">'+esc(x.title)+'</strong>';
+const scenarioLabelHtml = x => '<strong class="scenario-primary">'+esc(t(x.title))+'</strong>';
 let state = {...T.defaults};
 let selected = 'current', valid = true;
 let all = [], explanations = {};
 let graphMode = 'split';
-$('scenario-methods').innerHTML = T.scenarios.map(scenario =>
- '<li><strong>'+esc(scenario.title)+'</strong> '+esc(scenario.description)+'</li>'
-).join('');
 function capitalTaxFormula(result) {
  if (result.taxMode === 'progressiveCapital') {
-  return euro(result.stateCapitalTax) + ' national + ' + euro(result.municipalCapitalTax) + ' municipal';
+  return t('{state} national + {municipal} municipal',{state:euro(result.stateCapitalTax),municipal:euro(result.municipalCapitalTax)});
  }
- return euro(result.at30) + ' × 30% + ' + euro(result.at34) + ' × 34%';
+ return euro(result.at30) + ' × ' + compactPct(.30) + ' + ' + euro(result.at34) + ' × ' + compactPct(.34);
 }
 function mathButton(key, label) {
- return '<button type="button" class="math-button" data-explain="' + key + '" aria-label="Explain ' + esc(label) + '">Math</button>';
+ return '<button type="button" class="math-button" data-explain="' + key + '" aria-label="' + esc(t('Explain {label}',{label})) + '">' + t('Math') + '</button>';
 }
 function line(key, label, detail, value, total) {
  return '<div class="calc-line' + (total ? ' total' : '') + '"><div>' + label + ' ' + mathButton(key,label) + '<small>' + detail + '</small></div><strong>' + value + '</strong></div>';
@@ -943,7 +1395,7 @@ function calculationRow(key,label,detail,value,total) {
 function calculationSheet(rows,title) {
  let number=0;
  const numbered=rows.replace(/<tr([^>]*)>/g,(_,attrs)=>'<tr'+attrs+'><th scope="row" class="sheet-row">'+(++number)+'</th>');
- return '<div class="sheet-wrap" role="region" aria-label="Calculation details table" tabindex="0"><table class="calculation-sheet"><caption>'+esc(title)+'</caption><thead><tr><th class="sheet-corner" scope="col" aria-label="Row">#</th><th scope="col">A · Item</th><th scope="col">B · Calculation</th><th scope="col">C · Amount</th><th scope="col">D · Help</th></tr></thead><tbody>'+numbered+'</tbody></table></div>';
+ return '<div class="sheet-wrap" role="region" aria-label="'+esc(t('Calculation details table'))+'" tabindex="0"><table class="calculation-sheet"><caption>'+esc(title)+'</caption><thead><tr><th class="sheet-corner" scope="col" aria-label="'+esc(t('Row'))+'">#</th><th scope="col">'+t('A · Item')+'</th><th scope="col">'+t('B · Calculation')+'</th><th scope="col">'+t('C · Amount')+'</th><th scope="col">'+t('D · Help')+'</th></tr></thead><tbody>'+numbered+'</tbody></table></div>';
 }
 function paragraph(s) { return '<p>' + esc(s) + '</p>'; }
 function formula(s) { return '<p class="math-formula">' + esc(s) + '</p>'; }
@@ -965,8 +1417,8 @@ function invalidate(message) {
  for (const id of ['net','tax','effective','gross-hint','shares-hint']) $(id).textContent = '—';
  for (const id of ['comparison','breakdown','company-breakdown','retention','scenario-chart']) $(id).replaceChildren();
  for (const id of ['scenario-note','earned-note','difference']) $(id).textContent = '';
- $('graph-description').textContent = 'Correct the inputs to view the graphs.';
- $('net-context').textContent = 'Correct the input to calculate.'; $('net-bar').style.width = '0%'; $('tax-bar').style.width = '0%';
+ $('graph-description').textContent = t('Correct the inputs to view the graphs.');
+ $('net-context').textContent = t('Correct the input to calculate.'); $('net-bar').style.width = '0%'; $('tax-bar').style.width = '0%';
  $('excel-export').disabled = true; $('export').disabled = true; $('print').disabled = true;
  document.querySelectorAll('[data-explain]').forEach(b => { b.disabled = true; });
  if ($('math-dialog').open) $('math-dialog').close();
@@ -983,34 +1435,34 @@ function readForm() {
   next[key] = value; input.setAttribute('aria-invalid', String(invalid));
   if (invalid && !bad) bad = input;
  }
- if (bad) { invalidate('Enter a valid value for ' + form.querySelector('label[for="' + bad.id + '"]').textContent.replace('*','').trim() + '. Percentages must be in range and amounts cannot be negative.'); return; }
+ if (bad) { invalidate(t('Enter a valid value for {field}. Percentages must be in range and amounts cannot be negative.',{field:form.querySelector('label[for="' + bad.id + '"]').textContent.replace('*','').trim()})); return; }
  try { state = T.validate(next); } catch (error) {
   if (next.receiptMode === 'euro' && next.receipt > next.totalDividend || next.receiptMode === 'percent' && next.receipt > 100) $('receipt').setAttribute('aria-invalid','true');
   if (next.ownership === 0 && next.receipt > 0 && next.totalDividend > 0) $('ownership').setAttribute('aria-invalid','true');
-  invalidate(error.message); return;
+  invalidate(t(error.message)); return;
  }
  valid = true; $('errors').hidden = true; $('live-estimate').classList.remove('invalid'); $('excel-export').disabled = false; $('export').disabled = false; $('print').disabled = false;
  render();
 }
 function renderGraphs() {
  const base=all.find(x=>x.id==='current'),maxDelta=Math.max(...all.map(x=>Math.abs(x.net-base.net))),gross=base.gross;
- const modes={split:'Your gross dividend split between net income and personal tax.',rate:'Personal tax as a percentage of your gross dividend.',combined:'Company and personal tax as a percentage of the pre-tax profit funding the dividend.',difference:'Net dividend compared with current legislation. Left: less for you. Right: more.'};
- $('graph-description').textContent=modes[graphMode]+(gross===0?' No dividend entered; all values are zero.':'')+' Select a scenario to see its calculation.';
+ const modes={split:t('Your gross dividend split between net income and personal tax.'),rate:t('Personal tax as a percentage of your gross dividend.'),combined:t('Company and personal tax as a percentage of the pre-tax profit funding the dividend.'),difference:t('Net dividend compared with current legislation. Left: less for you. Right: more.')};
+ $('graph-description').textContent=[modes[graphMode],gross===0?t('No dividend entered; all values are zero.'):'',t('Select a scenario to see its calculation.')].filter(Boolean).join(' ');
  document.querySelectorAll('[data-graph]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.graph===graphMode)));
- const legend=graphMode==='split'?'<div class="graph-legend"><span><i class="graph-key graph-net"></i>Net dividend</span><span><i class="graph-key graph-tax"></i>Personal tax</span></div>':'';
- const axis=graphMode==='difference'?'<div class="graph-axis difference-axis"><span>−'+euro(maxDelta)+'</span><span>Current = €0.00</span><span>+'+euro(maxDelta)+'</span></div>':'<div class="graph-axis"><span>0%</span><span>100%'+(graphMode==='split'?' of gross dividend':'')+'</span></div>';
+ const legend=graphMode==='split'?'<div class="graph-legend"><span><i class="graph-key graph-net"></i>'+t('Net dividend')+'</span><span><i class="graph-key graph-tax"></i>'+t('Personal tax')+'</span></div>':'';
+ const axis=graphMode==='difference'?'<div class="graph-axis difference-axis"><span>−'+euro(maxDelta)+'</span><span>'+t('Current = {amount}',{amount:euro(0)})+'</span><span>+'+euro(maxDelta)+'</span></div>':'<div class="graph-axis"><span>'+compactPct(0)+'</span><span>'+(graphMode==='split'?t('100% of gross dividend'):compactPct(1))+'</span></div>';
  $('scenario-chart').innerHTML=legend+'<div class="graph-panel"><div class="graph-scale-row">'+axis+'</div>'+all.map(x=>{
   const delta=x.net-base.net,netWidth=gross?x.net/gross*100:0,taxWidth=gross?x.tax/gross*100:0;
   let bars='',value='',description='';
-  if(graphMode==='split'){bars='<span class="graph-track graph-stacked"><span class="graph-net" style="width:'+netWidth+'%"></span><span class="graph-tax" style="width:'+taxWidth+'%"></span></span>';value='<span class="graph-value"><strong>'+euro(x.net)+'</strong><small>'+euro(x.tax)+' tax</small></span>';description='net '+euro(x.net)+', personal tax '+euro(x.tax);}
+  if(graphMode==='split'){bars='<span class="graph-track graph-stacked"><span class="graph-net" style="width:'+netWidth+'%"></span><span class="graph-tax" style="width:'+taxWidth+'%"></span></span>';value='<span class="graph-value"><strong>'+euro(x.net)+'</strong><small>'+euro(x.tax)+' '+t('tax')+'</small></span>';description=t('{net} net, {tax} personal tax',{net:euro(x.net),tax:euro(x.tax)});}
   else if(graphMode==='rate'||graphMode==='combined'){
    const rate=graphMode==='combined'?x.combinedRate:x.effective;
-   bars='<span class="graph-track"><span class="graph-rate" style="width:'+rate+'%"></span></span>';
+   bars='<span class="graph-track"><span class="'+(graphMode==='rate'?'graph-personal-rate':'graph-rate')+'" style="width:'+rate+'%"></span></span>';
    value='<span class="graph-value"><strong>'+pct(rate)+'</strong></span>';
-   description=(graphMode==='combined'?'combined company and personal tax rate ':'personal tax rate ')+pct(rate);
+   description=t(graphMode==='combined'?'{rate} combined company and personal tax rate':'{rate} personal tax rate',{rate:pct(rate)});
   }
-  else {const width=maxDelta?Math.abs(delta)/maxDelta*50:0;bars='<span class="graph-track graph-diverging"><span class="graph-zero"></span><span class="'+(delta<0?'graph-loss':'graph-gain')+'" style="left:'+(delta<0?50-width:50)+'%;width:'+width+'%"></span></span>';value='<span class="graph-value"><strong>'+(delta>0?'+':delta<0?'−':'')+euro(Math.abs(delta))+'</strong></span>';description=(delta<0?'less ':delta>0?'more ':'same net dividend: ')+euro(Math.abs(delta))+' compared with current legislation';}
-  return '<button type="button" class="graph-row'+(x.id===selected?' graph-selected':'')+'" data-scenario="'+x.id+'" data-chart-scenario="'+x.id+'" aria-pressed="'+(x.id===selected)+'" aria-label="'+esc(x.title+': '+description)+'" title="'+esc(x.title+': '+description)+'"><span class="graph-name">'+scenarioLabelHtml(x)+'</span>'+bars+value+'</button>';
+  else {const width=maxDelta?Math.abs(delta)/maxDelta*50:0;bars='<span class="graph-track graph-diverging"><span class="graph-zero"></span><span class="'+(delta<0?'graph-loss':'graph-gain')+'" style="left:'+(delta<0?50-width:50)+'%;width:'+width+'%"></span></span>';value='<span class="graph-value"><strong>'+(delta>0?'+':delta<0?'−':'')+euro(Math.abs(delta))+'</strong></span>';description=t(delta<0?'{amount} less than under current law':delta>0?'{amount} more than under current law':'Same net dividend as under current law',{amount:euro(Math.abs(delta))});}
+  return '<button type="button" class="graph-row'+(x.id===selected?' graph-selected':'')+'" data-scenario="'+x.id+'" data-chart-scenario="'+x.id+'" aria-pressed="'+(x.id===selected)+'" aria-label="'+esc(t(x.title)+': '+description)+'" title="'+esc(t(x.title)+': '+description)+'"><span class="graph-name">'+scenarioLabelHtml(x)+'</span>'+bars+value+'</button>';
  }).join('')+'</div>';
 }
 function render() {
@@ -1018,85 +1470,85 @@ function render() {
  const r = all.find(x => x.id === selected), base = all.find(x => x.id === 'current');
  renderGraphs();
  $('gross-hint').textContent = euro(r.gross); $('shares-hint').textContent = euro(r.shareValue);
- $('result-heading').textContent = r.title;
- $('company-rate').textContent = 'Company tax ' + r.corporateRate + '%';
+ $('result-heading').textContent = t(r.title);
+ $('company-rate').textContent = t('Company tax {rate}',{rate:compactPct(r.corporateRate/100)});
  $('scenario-source').href = r.policySource;
  $('net').textContent = euro(r.net); $('tax').textContent = euro(r.tax); $('effective').textContent = pct(r.effective);
- $('net-context').textContent = 'From your ' + euro(r.gross) + ' gross annual dividend';
+ $('net-context').textContent = t('From your {gross} gross annual dividend',{gross:euro(r.gross)});
  $('net-bar').style.width = (r.gross ? 100 - r.effective : 0) + '%'; $('tax-bar').style.width = r.effective + '%';
- $('scenario-note').textContent = r.description;
- $('earned-note').textContent = r.taxMode === 'progressiveCapital' ? 'Municipal capital-income tax uses ' + pct(state.municipalRate) + '. You can change this in Personal tax settings.' : r.earned > 0 ? 'Earned-income tax estimate: ' + pct(state.earnedRate) + '.' : '';
+ $('scenario-note').textContent = t(r.description);
+ $('earned-note').textContent = r.taxMode === 'progressiveCapital' ? t('Municipal capital-income tax uses {rate}. You can change this in Personal tax settings.',{rate:pct(state.municipalRate)}) : r.earned > 0 ? t('Earned-income tax estimate: {rate}.',{rate:pct(state.earnedRate)}) : '';
  const difference = r.net - base.net;
- $('difference').textContent = selected === 'current' ? '' : (Math.abs(difference) < .005 ? 'Same net dividend as the current-rule baseline.' : euro(Math.abs(difference)) + (difference > 0 ? ' more' : ' less') + ' for you than under the current-rule baseline.');
+ $('difference').textContent = selected === 'current' ? '' : t(Math.abs(difference) < .005 ? 'Same net dividend as the current-rule baseline.' : difference>0 ? '{amount} more for you than under the current-rule baseline.' : '{amount} less for you than under the current-rule baseline.',{amount:euro(Math.abs(difference))});
  $('comparison').innerHTML = all.map(x => {
-  const subtitle = x.policyBasis ?? (x.taxMode === 'progressiveCapital' ? 'Progressive capital tax' : compactPct(x.yieldRate) + ' asset limit');
-  return '<tr class="' + (x.id === selected ? 'selected' : '') + '"><td><button type="button" class="scenario-button" data-scenario="' + x.id + '" aria-pressed="' + (x.id === selected) + '"><span class="radio" aria-hidden="true"></span><span>' + scenarioLabelHtml(x) + '<small><span class="scenario-basis">' + esc(subtitle) + ' · </span>' + x.corporateRate + '% company tax</small></span></button></td><td>' + pct(x.effective) + '</td><td><strong>' + euro(x.net) + '</strong></td><td>' + euro(x.tax) + '<small class="mobile-tax-rate">' + pct(x.effective) + '<span class="sr-only"> personal tax rate</span></small></td><td>' + mathButton('scenario-' + x.id,x.title) + '</td></tr>';
+  const subtitle = x.policyBasis ? t(x.policyBasis) : x.taxMode==='progressiveCapital' ? t('Progressive capital tax') : t('{rate} asset limit',{rate:compactPct(x.yieldRate)});
+  return '<tr class="' + (x.id === selected ? 'selected' : '') + '"><td><button type="button" class="scenario-button" data-scenario="' + x.id + '" aria-pressed="' + (x.id === selected) + '"><span class="radio" aria-hidden="true"></span><span>' + scenarioLabelHtml(x) + '<small><span class="scenario-basis">' + esc(subtitle) + ' · </span>' + t('{rate} company tax',{rate:compactPct(x.corporateRate/100)}) + '</small></span></button></td><td>' + pct(x.effective) + '</td><td><strong>' + euro(x.net) + '</strong></td><td>' + euro(x.tax) + '<small class="mobile-tax-rate">' + pct(x.effective) + '<span class="sr-only"> '+t('personal tax rate')+'</span></small></td><td>' + mathButton('scenario-' + x.id,t(x.title)) + '</td></tr>';
  }).join('');
- $('breakdown-type').textContent = r.title;
- setExplanation('gross','Your gross dividend','The dividend paid to you before personal tax. It is already after company tax.',state.receiptMode === 'percent' ? euro(state.totalDividend) + ' total dividend × ' + pct(state.receipt) + ' = ' + euro(r.gross) : 'Your entered dividend = ' + euro(r.gross),'Your dividend entitlement is independent of the ownership percentage used to calculate share value.');
- setExplanation('shares','Tax value of your shares','Your ownership percentage allocates the company tax value to your holding. Applicable holding-specific deductions reduce it; the result cannot be negative.',euro(state.companyValue) + ' × ' + pct(state.ownership) + ' − ' + euro(state.shareAdjustment) + ' deductions → ' + euro(r.shareValue),'Use mathematical tax value, not market value. The percentage assumes the total tax value is allocable proportionately to your shares.');
- setExplanation('net','What you get','Subtract the estimated personal tax from your gross dividend.',euro(r.gross) + ' − ' + euro(r.tax) + ' = ' + euro(r.net),'Company tax is not subtracted again. This is after estimated final tax, rather than the amount paid after withholding.');
- setExplanation('effective','Your personal tax percentage','Effective personal tax rate = tax on this dividend divided by the gross dividend.',r.gross ? euro(r.tax) + ' ÷ ' + euro(r.gross) + ' × 100 = ' + pct(r.effective) : 'No dividend → €0.00 tax; the displayed rate is 0.00%.','It is not the taxable fraction or your tax-card rate.');
- setExplanation('tax','Total personal tax','Capital-income tax plus estimated earned-income tax attributable to this dividend.',euro(r.capitalTax) + ' + ' + euro(r.earnedTax) + ' = ' + euro(r.tax));
- const assetText = r.limit === null ? 'No asset-return limit applies.' : euro(r.shareValue) + ' × ' + compactPct(r.yieldRate) + ' = ' + euro(r.limit);
- setExplanation('limit','The asset-return limit','This splits the dividend into the portion within the asset-return limit and the excess.',assetText,'The limit applies annually to your own shares. The dividend within it can also be subject to a separate euro allowance.');
+ $('breakdown-type').textContent = t(r.title);
+ setExplanation('gross',t('Your gross dividend'),t('The dividend paid to you before personal tax. It is already after company tax.'),state.receiptMode === 'percent' ? t('{total} total dividend × {share} = {gross}',{total:euro(state.totalDividend),share:pct(state.receipt),gross:euro(r.gross)}) : t('Your entered dividend = {gross}',{gross:euro(r.gross)}),t('Your dividend entitlement is independent of the ownership percentage used to calculate share value.'));
+ setExplanation('shares',t('Tax value of your shares'),t('Your ownership percentage allocates the company tax value to your holding. Applicable holding-specific deductions reduce it; the result cannot be negative.'),t('{value} × {ownership} − {adjustment} deductions → {shares}',{value:euro(state.companyValue),ownership:pct(state.ownership),adjustment:euro(state.shareAdjustment),shares:euro(r.shareValue)}),t('Use mathematical tax value, not market value. The percentage assumes the total tax value is allocable proportionately to your shares.'));
+ setExplanation('net',t('What you get'),t('Subtract the estimated personal tax from your gross dividend.'),euro(r.gross) + ' − ' + euro(r.tax) + ' = ' + euro(r.net),t('Company tax is not subtracted again. This is after estimated final tax, rather than the amount paid after withholding.'));
+ setExplanation('effective',t('Your personal tax percentage'),t('Effective personal tax rate = tax on this dividend divided by the gross dividend.'),r.gross ? euro(r.tax) + ' ÷ ' + euro(r.gross) + ' × 100 = ' + pct(r.effective) : t('No dividend → €0.00 tax; the displayed rate is 0.00%.'),t('It is not the taxable fraction or your tax-card rate.'));
+ setExplanation('tax',t('Total personal tax'),t('Capital-income tax plus estimated earned-income tax attributable to this dividend.'),euro(r.capitalTax) + ' + ' + euro(r.earnedTax) + ' = ' + euro(r.tax));
+ const assetText = r.limit === null ? t('No asset-return limit applies.') : euro(r.shareValue) + ' × ' + compactPct(r.yieldRate) + ' = ' + euro(r.limit);
+ setExplanation('limit',t('The asset-return limit'),t('This splits the dividend into the portion within the asset-return limit and the excess.'),assetText,t('The limit applies annually to your own shares. The dividend within it can also be subject to a separate euro allowance.'));
  let rows = '';
- if (r.limit !== null) rows += calculationRow('limit',compactPct(r.yieldRate) + ' of your shares’ tax value',euro(r.shareValue) + ' × ' + compactPct(r.yieldRate),euro(r.limit),false);
- const lowTitle = r.yieldRate === null ? 'Taxable capital dividend' : 'Within the asset limit' + (r.allowance === null ? '' : ' & allowance');
- const remaining = r.allowance === null ? 'No euro allowance cap applies.' : 'Remaining allowance: max(€0, ' + euro(r.allowance) + ' − ' + euro(state.usedAllowance) + ') = ' + euro(r.remainingAllowance) + '.';
- setExplanation('low',lowTitle,remaining,euro(r.low) + ' gross × ' + compactPct(r.taxableRate) + ' taxable = ' + euro(r.low*r.taxableRate),'The capital-income tax calculation applies to this taxable amount.');
- rows += calculationRow('low',lowTitle,euro(r.low) + ' × ' + compactPct(r.taxableRate) + ' → taxable capital income',euro(r.low*r.taxableRate),false);
+ if (r.limit !== null) rows += calculationRow('limit',t('{rate} of your shares’ tax value',{rate:compactPct(r.yieldRate)}),euro(r.shareValue) + ' × ' + compactPct(r.yieldRate),euro(r.limit),false);
+ const lowTitle = r.yieldRate === null ? t('Taxable capital dividend') : (r.allowance === null ? t('Within the asset limit') : t('Within the asset limit & allowance'));
+ const remaining = r.allowance === null ? t('No euro allowance cap applies.') : t('Remaining allowance: max({zero}, {allowance} − {used}) = {remaining}.',{zero:euro(0),allowance:euro(r.allowance),used:euro(state.usedAllowance),remaining:euro(r.remainingAllowance)});
+ setExplanation('low',lowTitle,remaining,t('{gross} gross × {rate} taxable = {income}',{gross:euro(r.low),rate:compactPct(r.taxableRate),income:euro(r.low*r.taxableRate)}),t('The capital-income tax calculation applies to this taxable amount.'));
+ rows += calculationRow('low',lowTitle,euro(r.low) + ' × ' + compactPct(r.taxableRate) + ' → ' + t('taxable capital income'),euro(r.low*r.taxableRate),false);
  if (r.allowance !== null) {
-  setExplanation('high','Above the euro allowance, within the asset limit','Any remaining dividend within the asset-return limit, after the allowance portion, uses the higher taxable fraction.',euro(r.high) + ' × ' + compactPct(r.highTaxableRate) + ' = ' + euro(r.high*r.highTaxableRate),'This becomes capital income. It does not become earned income merely because it exceeds the euro allowance.');
-  rows += calculationRow('high','Above the euro allowance',euro(r.high) + ' × ' + compactPct(r.highTaxableRate) + ' → taxable capital income',euro(r.high*r.highTaxableRate),false);
+  setExplanation('high',t('Above the euro allowance, within the asset limit'),t('Any remaining dividend within the asset-return limit, after the allowance portion, uses the higher taxable fraction.'),euro(r.high) + ' × ' + compactPct(r.highTaxableRate) + ' = ' + euro(r.high*r.highTaxableRate),t('This becomes capital income. It does not become earned income merely because it exceeds the euro allowance.'));
+  rows += calculationRow('high',t('Above the euro allowance'),euro(r.high) + ' × ' + compactPct(r.highTaxableRate) + ' → ' + t('taxable capital income'),euro(r.high*r.highTaxableRate),false);
  }
  if (r.limit !== null) {
-  setExplanation('excess','Above the asset-return limit','Gross dividend minus the portion within the ' + compactPct(r.yieldRate) + ' limit becomes the excess.',euro(r.excess) + ' × ' + compactPct(r.excessTaxableRate) + ' = ' + euro(r.excess*r.excessTaxableRate) + ' taxable ' + r.excessType + ' income','The 75% taxable earned-income treatment applies to the excess.');
-  rows += calculationRow('excess','Above the ' + compactPct(r.yieldRate) + ' asset limit',euro(r.excess) + ' × ' + compactPct(r.excessTaxableRate) + ' → taxable ' + r.excessType + ' income',euro(r.excess*r.excessTaxableRate),false);
+  setExplanation('excess',t('Above the asset-return limit'),t('Gross dividend minus the portion within the {rate} limit becomes the excess.',{rate:compactPct(r.yieldRate)}),euro(r.excess) + ' × ' + compactPct(r.excessTaxableRate) + ' = ' + euro(r.excess*r.excessTaxableRate) + ' ' + t(r.excessType==='capital'?'taxable capital income':'taxable earned income'),t('The 75% taxable earned-income treatment applies to the excess.'));
+  rows += calculationRow('excess',t('Above the {rate} asset limit',{rate:compactPct(r.yieldRate)}),euro(r.excess) + ' × ' + compactPct(r.excessTaxableRate) + ' → ' + t(r.excessType==='capital'?'taxable capital income':'taxable earned income'),euro(r.excess*r.excessTaxableRate),false);
  }
- setExplanation('exempt','Tax-exempt dividend','Subtract all taxable capital and earned income from the gross dividend.',euro(r.gross) + ' − ' + euro(r.capital) + ' − ' + euro(r.earned) + ' = ' + euro(r.exempt),'Taxable fractions and exempt fractions always sum to the gross dividend.');
- rows += calculationRow('exempt','Tax-exempt portion','The parts of the dividend excluded from personal taxable income',euro(r.exempt),false);
+ setExplanation('exempt',t('Tax-exempt dividend'),t('Subtract all taxable capital and earned income from the gross dividend.'),euro(r.gross) + ' − ' + euro(r.capital) + ' − ' + euro(r.earned) + ' = ' + euro(r.exempt),t('Taxable fractions and exempt fractions always sum to the gross dividend.'));
+ rows += calculationRow('exempt',t('Tax-exempt portion'),t('The parts of the dividend excluded from personal taxable income'),euro(r.exempt),false);
  const capitalFormula = capitalTaxFormula(r);
  if (r.taxMode === 'progressiveCapital') {
-  const scale = T.RULES.progressiveCapitalBands.map(([floor, rate]) => euro(floor) + ' at ' + compactPct(rate)).join(', ');
-  explanations.capitalTax = {title:'Capital-income tax',html:
-   paragraph('The national scale applies to other net taxable capital income first. Each marginal rate starts at these amounts: ' + scale + '.') +
-   formula('Added national tax: ' + euro(r.stateCapitalTax)) +
-   formula('Added municipal tax: ' + euro(r.capital) + ' × ' + pct(state.municipalRate) + ' = ' + euro(r.municipalCapitalTax)) +
+  const scale = T.RULES.progressiveCapitalBands.map(([floor, rate]) => t('{amount} at {rate}',{amount:euro(floor),rate:compactPct(rate)})).join(', ');
+  explanations.capitalTax = {title:t('Capital-income tax'),html:
+   paragraph(t('The national scale applies to other net taxable capital income first. Each marginal rate starts at these amounts: {scale}.',{scale})) +
+   formula(t('Added national tax: {amount}',{amount:euro(r.stateCapitalTax)})) +
+   formula(t('Added municipal tax: {formula}',{formula:euro(r.capital) + ' × ' + pct(state.municipalRate) + ' = ' + euro(r.municipalCapitalTax)})) +
    formula(capitalFormula + ' = ' + euro(r.capitalTax))};
  } else {
-  setExplanation('capitalTax','Capital-income tax','Other net taxable capital income of ' + euro(state.otherCapital) + ' fills the €30 000 band first.',capitalFormula + ' = ' + euro(r.capitalTax));
+  setExplanation('capitalTax',t('Capital-income tax'),t('Other net taxable capital income of {amount} fills the €30 000 band first.',{amount:euro(state.otherCapital)}),capitalFormula + ' = ' + euro(r.capitalTax));
  }
- rows += calculationRow('capitalTax','Capital-income tax',capitalFormula,euro(r.capitalTax),false);
+ rows += calculationRow('capitalTax',t('Capital-income tax'),capitalFormula,euro(r.capitalTax),false);
  if (r.excessType === 'earned') {
-  setExplanation('earnedTax','Estimated earned-income tax','The taxable earned-income part is multiplied by your assumed average incremental tax rate.',euro(r.earned) + ' × ' + pct(state.earnedRate) + ' = ' + euro(r.earnedTax),'Actual progressive tax depends on other earnings, deductions and circumstances. Change this estimate in Personal tax settings.');
-  rows += calculationRow('earnedTax','Estimated earned-income tax',euro(r.earned) + ' × ' + pct(state.earnedRate) + ' entered rate',euro(r.earnedTax),false);
+  setExplanation('earnedTax',t('Estimated earned-income tax'),t('The taxable earned-income part is multiplied by your assumed average incremental tax rate.'),euro(r.earned) + ' × ' + pct(state.earnedRate) + ' = ' + euro(r.earnedTax),t('Actual progressive tax depends on other earnings, deductions and circumstances. Change this estimate in Personal tax settings.'));
+  rows += calculationRow('earnedTax',t('Estimated earned-income tax'),euro(r.earned) + ' × ' + t('{rate} entered rate',{rate:pct(state.earnedRate)}),euro(r.earnedTax),false);
  }
- rows += calculationRow('tax','Your personal tax','Capital tax + estimated earned-income tax',euro(r.tax),true);
- $('breakdown').innerHTML = calculationSheet(rows,r.title);
- setExplanation('profit','Profit funding your dividend','Because a dividend is paid after company tax, gross up the dividend to illustrate the original taxable profit.',euro(r.gross) + ' ÷ (1 − ' + pct(r.corporateRate) + ') = ' + euro(r.preTaxProfit),'This is the profit slice funding your dividend, not necessarily your ownership share of company profit or the company’s historical tax bill.');
- setExplanation('companyTax','Company tax behind your dividend','The difference between illustrative pre-tax profit and the dividend is the company-tax layer.',euro(r.preTaxProfit) + ' − ' + euro(r.gross) + ' = ' + euro(r.companyTax),'Your personal net dividend does not change when this rate changes while the gross dividend is held fixed.');
- setExplanation('combined','Combined company and personal burden','Add company tax and personal tax, then divide by the illustrative pre-tax profit.',euro(r.companyTax) + ' + ' + euro(r.tax) + ' = ' + euro(r.combinedTax) + '; ' + (r.preTaxProfit ? euro(r.combinedTax) + ' ÷ ' + euro(r.preTaxProfit) : '€0 ÷ no profit → 0') + ' = ' + pct(r.combinedRate),'This combined percentage uses pre-tax profit as its denominator. The personal tax percentage above uses your gross dividend.');
- setExplanation('totalCompany','Whole-company dividend funding','Apply the company tax rate to the profit needed to fund the entire declared dividend.',euro(state.totalDividend) + ' ÷ (1 − ' + pct(r.corporateRate) + ') = ' + euro(r.totalCompanyPreTaxProfit) + ' profit; less ' + euro(state.totalDividend) + ' dividend = ' + euro(r.totalCompanyTax) + ' tax','This excludes any additional profit entered for retention. Actual company taxable profit can differ due to reserves, losses and credits.');
- explanations.company = {title:'Two tax layers, counted once',html:explanations.profit.html + explanations.companyTax.html + explanations.combined.html};
+ rows += calculationRow('tax',t('Your personal tax'),t('Capital tax + estimated earned-income tax'),euro(r.tax),true);
+ $('breakdown').innerHTML = calculationSheet(rows,t(r.title));
+ setExplanation('profit',t('Profit funding your dividend'),t('Because a dividend is paid after company tax, gross up the dividend to illustrate the original taxable profit.'),euro(r.gross) + ' ÷ (1 − ' + pct(r.corporateRate) + ') = ' + euro(r.preTaxProfit),t('This is the profit slice funding your dividend, not necessarily your ownership share of company profit or the company’s historical tax bill.'));
+ setExplanation('companyTax',t('Company tax behind your dividend'),t('The difference between illustrative pre-tax profit and the dividend is the company-tax layer.'),euro(r.preTaxProfit) + ' − ' + euro(r.gross) + ' = ' + euro(r.companyTax),t('Your personal net dividend does not change when this rate changes while the gross dividend is held fixed.'));
+ setExplanation('combined',t('Combined company and personal burden'),t('Add company tax and personal tax, then divide by the illustrative pre-tax profit.'),euro(r.companyTax) + ' + ' + euro(r.tax) + ' = ' + euro(r.combinedTax) + '; ' + (r.preTaxProfit ? euro(r.combinedTax) + ' ÷ ' + euro(r.preTaxProfit) : t('€0 ÷ no profit → 0')) + ' = ' + pct(r.combinedRate),t('This combined percentage uses pre-tax profit as its denominator. The personal tax percentage above uses your gross dividend.'));
+ setExplanation('totalCompany',t('Whole-company dividend funding'),t('Apply the company tax rate to the profit needed to fund the entire declared dividend.'),t('{formula} profit; less {dividend} dividend = {tax} tax',{formula:euro(state.totalDividend) + ' ÷ (1 − ' + pct(r.corporateRate) + ') = ' + euro(r.totalCompanyPreTaxProfit),dividend:euro(state.totalDividend),tax:euro(r.totalCompanyTax)}),t('This excludes any additional profit entered for retention. Actual company taxable profit can differ due to reserves, losses and credits.'));
+ explanations.company = {title:t('Two tax layers, counted once'),html:explanations.profit.html + explanations.companyTax.html + explanations.combined.html};
  $('company-breakdown').innerHTML = '<div class="calc-lines">' +
-  line('profit','Profit funding your dividend','Illustrative pre-tax profit at ' + pct(r.corporateRate) + ' company tax',euro(r.preTaxProfit)) +
-  line('companyTax','Company tax behind your dividend','Company-level tax allocated to this dividend funding',euro(r.companyTax)) +
-  line('combined','Combined tax burden',euro(r.combinedTax) + ' total company + personal tax / pre-tax profit',pct(r.combinedRate),true) +
-  line('totalCompany','Company tax on the total distribution','Illustrative profit ' + euro(r.totalCompanyPreTaxProfit) + ' funds ' + euro(state.totalDividend),euro(r.totalCompanyTax)) + '</div>';
+  line('profit',t('Profit funding your dividend'),t('Illustrative pre-tax profit at {rate} company tax',{rate:pct(r.corporateRate)}),euro(r.preTaxProfit)) +
+  line('companyTax',t('Company tax behind your dividend'),t('Company-level tax allocated to this dividend funding'),euro(r.companyTax)) +
+  line('combined',t('Combined tax burden'),t('{tax} total company + personal tax / pre-tax profit',{tax:euro(r.combinedTax)}),pct(r.combinedRate),true) +
+  line('totalCompany',t('Company tax on the total distribution'),t('Illustrative profit {profit} funds {dividend}',{profit:euro(r.totalCompanyPreTaxProfit),dividend:euro(state.totalDividend)}),euro(r.totalCompanyTax)) + '</div>';
  for (const x of all) {
   const capDetail = euro(x.low) + ' × ' + compactPct(x.taxableRate) + ' + ' + euro(x.high) + ' × ' + compactPct(x.highTaxableRate) + (x.excessType === 'capital' ? ' + ' + euro(x.excess) + ' × ' + compactPct(x.excessTaxableRate) : '') + ' = ' + euro(x.capital);
-  explanations['scenario-'+x.id] = {title:x.title,html:paragraph(x.description) +
-   formula('Taxable capital income: ' + capDetail) +
-   formula('Capital tax: ' + capitalTaxFormula(x) + ' = ' + euro(x.capitalTax)) +
-   formula('Earned-income tax: ' + euro(x.earned) + ' × ' + pct(state.earnedRate) + ' = ' + euro(x.earnedTax)) +
-   formula('Personal tax: ' + euro(x.capitalTax) + ' + ' + euro(x.earnedTax) + ' = ' + euro(x.tax)) +
-   formula('You get: ' + euro(x.gross) + ' − ' + euro(x.tax) + ' = ' + euro(x.net)) +
-   formula('Personal tax rate: ' + (x.gross ? euro(x.tax) + ' ÷ ' + euro(x.gross) + ' × 100' : 'No dividend') + ' = ' + pct(x.effective)) +
-   paragraph('Company tax: ' + pct(x.corporateRate) + '; illustrative combined company + personal burden: ' + pct(x.combinedRate) + '. Other taxable capital income is held at ' + euro(state.otherCapital) + '.')};
-  setExplanation('retention-'+x.id,x.title + ' · retained profit','This is additional profit kept in the company, separate from your dividend.',euro(state.retentionProfit) + ' × ' + pct(x.retainedCorporateRate) + ' = ' + euro(x.retentionTax) + ' company tax; ' + euro(state.retentionProfit) + ' − ' + euro(x.retentionTax) + ' = ' + euro(x.retentionNet) + ' retained','No personal dividend tax is triggered in this illustration because that profit is not distributed. Future distribution taxes are not modelled.');
+  explanations['scenario-'+x.id] = {title:t(x.title),html:paragraph(t(x.description)) +
+   formula(t('Taxable capital income: {formula}',{formula:capDetail})) +
+   formula(t('Capital tax: {formula}',{formula:capitalTaxFormula(x) + ' = ' + euro(x.capitalTax)})) +
+   formula(t('Earned-income tax: {formula}',{formula:euro(x.earned) + ' × ' + pct(state.earnedRate) + ' = ' + euro(x.earnedTax)})) +
+   formula(t('Personal tax: {formula}',{formula:euro(x.capitalTax) + ' + ' + euro(x.earnedTax) + ' = ' + euro(x.tax)})) +
+   formula(t('You get: {formula}',{formula:euro(x.gross) + ' − ' + euro(x.tax) + ' = ' + euro(x.net)})) +
+   formula(t('Personal tax rate: {formula}',{formula:(x.gross ? euro(x.tax) + ' ÷ ' + euro(x.gross) + ' × 100' : t('No dividend')) + ' = ' + pct(x.effective)})) +
+   paragraph(t('Company tax: {company}; illustrative combined company + personal burden: {combined}. Other taxable capital income is held at {other}.',{company:pct(x.corporateRate),combined:pct(x.combinedRate),other:euro(state.otherCapital)}))};
+  setExplanation('retention-'+x.id,t(x.title) + ' · ' + t('retained profit'),t('This is additional profit kept in the company, separate from your dividend.'),t('{formula} company tax; {net} retained',{formula:euro(state.retentionProfit) + ' × ' + pct(x.retainedCorporateRate) + ' = ' + euro(x.retentionTax),net:euro(state.retentionProfit) + ' − ' + euro(x.retentionTax) + ' = ' + euro(x.retentionNet)}),t('No personal dividend tax is triggered in this illustration because that profit is not distributed. Future distribution taxes are not modelled.'));
  }
- $('retention').innerHTML = state.retentionProfit > 0 ? '<div class="cashflow"><h3>Additional profit kept in the company</h3><p>Whole-company retained profit after company tax.</p><div class="retention-grid">' + all.map(x => '<div class="retention-item"><span>' + scenarioLabelHtml(x) + ' ' + mathButton('retention-'+x.id,x.title+' retained profit') + '</span><strong>' + euro(x.retentionNet) + '</strong><small>' + euro(x.retentionTax) + ' company tax at ' + pct(x.retainedCorporateRate) + '</small></div>').join('') + '</div></div>' : '<p class="section-help">To compare retained profits, enter an additional profit amount under Company tax & retained profits.</p>';
+ $('retention').innerHTML = state.retentionProfit > 0 ? '<div class="cashflow"><h3>'+t('Additional profit kept in the company')+'</h3><p>'+t('Whole-company retained profit after company tax.')+'</p><div class="retention-grid">' + all.map(x => '<div class="retention-item"><span>' + scenarioLabelHtml(x) + ' ' + mathButton('retention-'+x.id,t(x.title)+' · '+t('retained profit')) + '</span><strong>' + euro(x.retentionNet) + '</strong><small>' + t('{tax} company tax at {rate}',{tax:euro(x.retentionTax),rate:pct(x.retainedCorporateRate)}) + '</small></div>').join('') + '</div></div>' : '<p class="section-help">'+t('To compare retained profits, enter an additional profit amount under Company tax & retained profits.')+'</p>';
  document.querySelectorAll('[data-explain]').forEach(b => { b.disabled = false; });
 }
 function showExplanation(key) {
@@ -1128,26 +1580,26 @@ document.addEventListener('click',e => {
 $('close-math').addEventListener('click',() => $('math-dialog').close());
 $('done-math').addEventListener('click',() => $('math-dialog').close());
 $('math-dialog').addEventListener('click',e => { if (e.target === $('math-dialog')) { const r=e.target.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) e.target.close(); } });
-$('reset').addEventListener('click',() => { state={...T.defaults}; selected='current'; fillForm(); render(); $('notice').textContent='Example values restored.'; });
+$('reset').addEventListener('click',() => { state={...T.defaults}; selected='current'; fillForm(); render(); $('notice').textContent=t('Example values restored.'); });
 const presets = {
  standard:{companyValue:1500000,ownership:100,totalDividend:80000,receiptMode:'euro',receipt:80000},
  large:{companyValue:2500000,ownership:100,totalDividend:170000,receiptMode:'euro',receipt:170000},
  earned:{companyValue:50000,ownership:100,totalDividend:25000,receiptMode:'euro',receipt:25000,earnedRate:37}
 };
-document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click',() => { state={...T.defaults,...presets[b.dataset.preset]}; selected='current'; fillForm(); render(); $('notice').textContent='Example loaded. All numbers remain editable.'; }));
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click',() => { state={...T.defaults,...presets[b.dataset.preset]}; selected='current'; fillForm(); render(); $('notice').textContent=t('Example loaded. All numbers remain editable.'); }));
 $('export').addEventListener('click',() => {
  if (!valid) return;
- const report = {title:'Dividend tax scenario comparison',exportedAt:new Date().toISOString(),rules:T.RULES,selectedScenario:selected,inputs:state,outcomes:all,notes:[...document.querySelectorAll('.method-content p')].map(n=>n.textContent.trim()),sources:[...document.querySelectorAll('.source-links a')].map(a=>({title:a.textContent,url:a.href}))};
+ const report = {title:t('Dividend tax scenario comparison'),exportedAt:new Date().toISOString(),rules:T.RULES,selectedScenario:selected,inputs:state,outcomes:all.map(row=>({...row,title:t(row.title),description:t(row.description),...(row.policyBasis?{policyBasis:t(row.policyBasis)}:{})})),language,notes:[...document.querySelectorAll('.method-content p')].map(n=>n.textContent.trim()),sources:[...document.querySelectorAll('.source-links a')].map(a=>({title:a.textContent,url:a.href}))};
  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
  const a=document.createElement('a'); a.href=url; a.download='osinko-dividend-comparison.json'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
- $('notice').textContent='Report downloaded with all outcomes and calculation assumptions.';
+ $('notice').textContent=t('Report downloaded with all outcomes and calculation assumptions.');
 });
 let detailStates=[];
 window.addEventListener('beforeprint',() => { detailStates=[...document.querySelectorAll('details')].map(d=>[d,d.open]); detailStates.forEach(([d])=>{d.open=true;}); });
 window.addEventListener('afterprint',() => detailStates.forEach(([d,open])=>{d.open=open;}));
 $('print').addEventListener('click',() => { if (valid) window.print(); });
 N.attach(form,readForm);
-fillForm(); render();
+applyLanguage(); fillForm(); render();
 
 
 $('excel-export').addEventListener('click',async()=>{
@@ -1156,11 +1608,11 @@ $('excel-export').addEventListener('click',async()=>{
  try{
  const inputs={...state};
  const sources=[...document.querySelectorAll('.source-links a')].map(a=>({title:a.textContent,url:a.href}));
- const bytes=await window.OsinkoExcel.build(inputs,T.compare(inputs),sources,T.RULES);
+ const bytes=await window.OsinkoExcel.build(inputs,T.compare(inputs),sources,T.RULES,t);
  const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
  const a=document.createElement('a');a.href=url;a.download='dividend-tax-scenarios.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
- $('notice').textContent='Excel workbook downloaded with all scenarios, formulas and assumptions.';
- }catch(error){$('notice').textContent='Excel export failed. Please try again. '+error.message;}finally{button.disabled=!valid;}
+ $('notice').textContent=t('Excel workbook downloaded with all scenarios, formulas and assumptions.');
+ }catch{$('notice').textContent=t('Excel export failed. Please try again.');}finally{button.disabled=!valid;}
 });
 </script>
 </body></html>

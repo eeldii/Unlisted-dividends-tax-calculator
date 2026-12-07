@@ -4,7 +4,7 @@ A browser-based calculator comparing Finnish unlisted-company dividend taxation 
 
 ## Open locally
 
-Open `index.html` in your browser. The single HTML file includes the calculator, styles and scenario data. No installation, build step, server or API key is required.
+Open `index.html` in your browser. The single HTML file includes the calculator, styles and scenario data. No installation, build step, server or API key is required. Select **Suomeksi** or **English** in the header to change the language of the calculator and exports.
 
 ## Scenarios
 
@@ -33,4 +33,4 @@ The same gross dividend is used for each scenario. The company tax calculation i
 
 ## Data and privacy
 
-Calculations and exports run in your browser. The light/dark theme preference is stored locally. JSZip’s license and attribution are in `JSZip-LICENSE.md` and `THIRD_PARTY_NOTICES.md`.
+Calculations and exports run in your browser. Language and light/dark theme preferences are stored locally. JSZip’s license and attribution are in `JSZip-LICENSE.md` and `THIRD_PARTY_NOTICES.md`.
