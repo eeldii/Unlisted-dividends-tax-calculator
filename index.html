@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare Finnish private-company dividend tax under current rules and six political scenarios, with transparent calculations.">
+<meta name="description" content="Compare Finnish private-company dividend tax under current rules and parties’ 2027 alternative budgets, with transparent calculations.">
 <title>Dividend tax calculator</title>
 <style>
 :root{color-scheme:light;--bg:#f5f6f7;--paper:#fff;--ink:#20252b;--muted:#56616d;--line:#cdd3da;--soft:#edf0f3;--accent:#245b91;--selected:#e9f1fa;--error:#8c2525;--errorbg:#fff1f1}
@@ -40,7 +40,6 @@ h1{font-size:34px;line-height:1.2;letter-spacing:-.7px}h2{font-size:21px;line-he
 .calculation-sheet .sheet-total .sheet-value{font-size:17px}
 @media print{.sheet-wrap{overflow:visible;break-inside:auto;border-radius:0}.calculation-sheet{min-width:0;table-layout:auto;font-size:10px}.calculation-sheet th,.calculation-sheet td{padding:7px 5px}.calculation-sheet .sheet-formula{font-size:10px}.calculation-sheet .sheet-value{font-size:11px}.calculation-sheet .sheet-total .sheet-value{font-size:12px}.calculation-sheet thead th:nth-child(n){width:auto}.calculation-sheet tr>*:last-child{display:none}.calculation-sheet .sheet-row,.calculation-sheet thead th:first-child{min-width:22px}}
 
-.scenario-ai-note{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px}
 .scenario-code{display:block;font-family:Consolas,"Courier New",monospace;font-size:12px;font-weight:500;line-height:1.5;letter-spacing:.2px;color:var(--muted);margin:4px 0 0}#scenario-code{font-size:14px;margin-top:6px}
 
 .political-warning{margin:0 0 22px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-left:4px solid #aa6712;border-radius:12px;color:var(--ink)}.political-warning h2{font-size:16px;margin:0 0 9px}.political-warning p{font-size:13px;line-height:1.6;margin:0 0 10px}.political-warning p:last-child{margin-bottom:0}.political-warning .warning-footnote{font-size:12px;color:var(--muted)}:root[data-theme=dark] .political-warning{border-left-color:#f3c35b}@media print{.political-warning{break-inside:avoid;border-left-color:#444!important}.political-warning p{font-size:10px}}
@@ -239,7 +238,7 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
  th{font-size:13px;line-height:1.5}
  td{font-size:15px}td strong{font-size:17px}
  .scenario-button{font-size:15px}
- .difference,.scenario-note,.scenario-ai-note,.assumption-note,.section-help,.save-section p{font-size:14px;line-height:1.7}
+ .difference,.scenario-note,.assumption-note,.section-help,.save-section p{font-size:14px;line-height:1.7}
  .graph-controls button{font-size:14px;padding:10px 13px}
  .graph-description,.graph-legend{font-size:14px}
  .graph-name{font-size:14px}
@@ -288,17 +287,10 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
 }
 
 
-/* Numeric model names are primary; quoted political labels are secondary. */
-.scenario-primary{display:block;font-family:Consolas,"Courier New",monospace;font-size:16px;font-weight:650;line-height:1.5;letter-spacing:0;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
-.scenario-party{display:block;font-family:"Segoe UI",Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:0;color:var(--muted);margin:3px 0 0;white-space:normal;overflow-wrap:anywhere}
-.result-card #result-heading{font-family:Consolas,"Courier New",monospace;font-size:clamp(21px,2.4vw,30px);font-weight:600;line-height:1.5;letter-spacing:0;color:var(--accent)}
-#scenario-party{font-size:15px;margin:5px 0 0}
-.graph-name .scenario-primary{font-size:14px}.graph-name .scenario-party{font-size:11px}
+/* Scenario names are used consistently in the comparison and graphs. */
+.scenario-primary{display:block;color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+.result-card #result-heading{font-size:clamp(21px,2.4vw,30px);color:var(--accent)}
 .graph-selected .scenario-primary{color:var(--accent)}
-.retention-item .scenario-primary{font-size:15px}.retention-item .scenario-party{font-size:12px}
-.method .scenario-party{margin-bottom:7px}
-@media print{.scenario-primary{font-size:12px}.scenario-party,#scenario-party{font-size:10px}.result-card #result-heading{font-size:20px}.graph-name .scenario-primary{font-size:11px}.graph-name .scenario-party{font-size:9px}}
-
 
 .net-block #difference{font-size:15px;line-height:1.6;color:var(--ink);margin:9px 0 6px}.net-block #difference:empty{display:none}@media print{.net-block #difference{font-size:11px}}
 
@@ -306,14 +298,14 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
 @media screen and (max-width:760px){.tool-heading h1{font-size:clamp(20px,5.8vw,44px)}}
 
 
-.party-estimates-toggle{margin-bottom:20px}.party-estimates-toggle label{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px}.party-estimates-toggle input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:var(--accent)}.party-estimates-toggle small{margin:6px 0 0 28px;font-size:12px}:root:not([data-party-estimates="shown"]) .estimated-party-label{display:none}@media print{.party-estimates-toggle{display:none}}
+
 </style>
 </head><body>
 <a class="skip" href="#results">Skip to results</a>
 
 <main>
-<header class="tool-heading"><div><p class="tool-kicker">FINLAND / DIVIDEND SCENARIOS</p><h1>Dividend tax calculator</h1><p>Finland · 2026 rules & hypothetical scenarios</p></div><button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button></header>
-<aside id="political-warning" class="political-warning" aria-labelledby="political-warning-title"><h2 id="political-warning-title">Political scenario warning</h2><p>Political scenarios are rough estimates based on parties’ plans and leaders’ statements. Coalition (party-mix) estimates are generated by AI, not confirmed agreements.</p><p>These scenarios may contain unintentional errors or misinformation. Use them for informal comparison only, and do not treat them as the parties’ official proposals or reliable predictions. Verify the original party sources before drawing conclusions.</p><p class="warning-footnote">For estimation purposes only, not tax advice.</p></aside>
+<header class="tool-heading"><div><p class="tool-kicker">FINLAND / DIVIDEND SCENARIOS</p><h1>Dividend tax calculator</h1><p>Finland · 2027 alternative budgets</p></div><button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button></header>
+<aside id="political-warning" class="political-warning" aria-labelledby="political-warning-title"><h2 id="political-warning-title">Budget proposals</h2><p>The party scenarios estimate the dividend and company tax changes proposed in the 2027 alternative budgets. Earned-income tax uses the rate you enter. For estimation purposes only.</p></aside>
 
 <div class="workspace">
 <aside class="input-panel">
@@ -326,15 +318,16 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
 <div class="limit-hint"><span>Your gross dividend <button type="button" class="math-button" data-explain="gross" aria-label="Explain your gross dividend">Math</button></span><strong id="gross-hint">—</strong></div>
 <div class="limit-hint"><span>Tax value of your shares <button type="button" class="math-button" data-explain="shares" aria-label="Explain your share value">Math</button></span><strong id="shares-hint">—</strong></div>
 <details id="personal-settings"><summary>Personal tax settings <span>+</span></summary><div class="detail-body">
-<div class="field"><label for="earnedRate">Incremental income-tax rate</label><div class="input-wrap"><input id="earnedRate" name="earnedRate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="100" step="any" required><span>%</span></div><small>Rate on added taxable earnings. Also estimates the shared progressive scale for <span data-scenario-reference="left">0/0/85/85/85</span>: choose a rate reflecting combined earned and capital income. 40% is a sample.</small></div>
+<div class="field"><label for="earnedRate">Incremental earned-income tax rate</label><div class="input-wrap"><input id="earnedRate" name="earnedRate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="100" step="any" required><span>%</span></div><small>Average tax rate on the added taxable earned-income portion of a dividend. 40% is an example.</small></div>
 <div class="field"><label for="otherCapital">Other net taxable capital income</label><div class="input-wrap"><span>€</span><input id="otherCapital" name="otherCapital" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div><small>After deductions, excluding this dividend. Include taxable income from other dividends.</small></div>
-<div class="field"><label for="usedAllowance">Dividend allowance already used</label><div class="input-wrap"><span>€</span><input id="usedAllowance" name="usedAllowance" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div><small>Other qualifying gross dividends using the €150 000 / €50 000 allowance. Enter their taxable income separately above.</small></div>
+<div class="field"><label for="usedAllowance">Dividend allowance already used</label><div class="input-wrap"><span>€</span><input id="usedAllowance" name="usedAllowance" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div><small>Other qualifying gross dividends using the €150 000 current-law allowance. Enter their taxable income separately above.</small></div>
 <div class="field"><label for="shareAdjustment">Deductions from your share value</label><div class="input-wrap"><span>€</span><input id="shareAdjustment" name="shareAdjustment" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div><small>Holding-specific loan or housing deductions. Company value must include required share-exchange corrections.</small></div>
+<div class="field"><label for="municipalRate">Municipal income-tax rate</label><div class="input-wrap"><input id="municipalRate" name="municipalRate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="54.45" step="any" required aria-describedby="municipal-help"><span>%</span></div><small id="municipal-help">Used for Vasemmistoliitto only. The example is Helsinki’s 2027 rate of 5.30%.</small></div>
 </div></details>
 <details id="company-settings"><summary>Company tax & retained profits <span>+</span></summary><div class="detail-body">
-<div class="field"><label for="corporateRate">Current-rule company tax comparison</label><select id="corporateRate" name="corporateRate"><option value="20">20% · 2026 current law</option><option value="18">18% · proposed 2027 comparison</option></select><small><span data-scenario-reference="left">0/0/85/85/85</span> uses 21%; other political rows use 20%. This changes the company-tax layer.</small></div>
+<div class="field"><label for="corporateRate">Current-law company tax rate</label><select id="corporateRate" name="corporateRate"><option value="18">18% · 2027 law</option><option value="20">20% · 2026 law</option></select><small>SDP, Vihreät and Vasemmistoliitto model a 20% company tax rate in their alternative budgets.</small></div>
 <div class="field"><label for="retentionProfit">Additional pre-tax profit to retain</label><div class="input-wrap"><span>€</span><input id="retentionProfit" name="retentionProfit" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="1000000000000" step="any" required></div><small>Separate company profit. Zero skips this comparison.</small></div>
-<div class="field"><label for="retainedRate"><span data-scenario-reference="sdpCentre">8/50/50/85/75</span> retained-profit tax</label><div class="input-wrap"><input id="retainedRate" name="retainedRate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0" max="19.999999" step="any" required><span>%</span></div><small>Illustrative assumption; enter a rate below 20%.</small></div>
+
 </div></details>
 <p id="errors" class="error" role="alert" hidden></p>
 </form>
@@ -342,19 +335,19 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
 <p class="privacy">Tab / Enter: next field · Shift+Enter: back.<br>↑ / ↓: ±1 · Shift+↑ / ↓: ±10.</p>
 </aside>
 <div id="results" class="results" tabindex="-1">
-<div class="party-estimates-toggle"><label for="show-party-estimates"><input id="show-party-estimates" type="checkbox" aria-describedby="party-estimates-help"> Show AI party estimates</label><small id="party-estimates-help">Show estimated party labels beside the numeric scenarios. These are not confirmed party or coalition agreements.</small></div>
+
 <section class="result-card" aria-labelledby="result-heading">
 
-<h2 id="result-heading" class="scenario-primary">8/150/25/85/75</h2><p id="scenario-party" class="scenario-party" aria-label="Illustrative party label"></p>
+<h2 id="result-heading" class="scenario-primary">Current legislation</h2>
 <div class="net-block"><span>You get <button type="button" class="math-button" data-explain="net" aria-label="Explain your net dividend">Math</button></span><strong id="net">—</strong><p id="difference" class="difference"></p><p id="net-context"></p></div>
 <div class="result-stats"><div><span>You pay <button type="button" class="math-button" data-explain="tax" aria-label="Explain your personal tax">Math</button></span><strong id="tax">—</strong></div><div><span>Personal tax rate <button type="button" class="math-button" data-explain="effective" aria-label="Explain your personal tax percentage">Math</button></span><strong id="effective">—</strong></div></div>
 <div hidden><span id="net-bar"></span><span id="tax-bar"></span></div>
 </section>
-<details class="scenario-rules"><summary>Scenario rules <span>+</span></summary><p class="scenario-ai-note">Number name: asset limit (%) / allowance (€1 000) / taxable % within both limits / taxable % above allowance / taxable % above asset limit. Zero means no limit. Codes describe taxable fractions, not tax brackets or company-tax rates.</p><p class="scenario-ai-note">Coalition (party-mix) estimates are generated by AI from party plans and leaders’ statements, with modelling assumptions. They are not confirmed coalition agreements.</p><p id="scenario-note" class="scenario-note"></p></details><p id="earned-note" class="assumption-note"></p>
+<details class="scenario-rules"><summary>Scenario rules <span>+</span></summary><p id="scenario-note" class="scenario-note"></p><p><a id="scenario-source" target="_blank" rel="noopener noreferrer">Read the source ↗</a></p></details><p id="earned-note" class="assumption-note"></p>
 <section class="compare-section" aria-labelledby="comparison-title">
 <div class="section-heading"><h2 id="comparison-title">Scenario comparison</h2></div>
 
-<div class="table-wrap"><table><caption class="sr-only">Personal dividend tax comparison across all seven scenarios</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Personal tax %</th><th scope="col">You get</th><th scope="col">Tax you pay</th><th scope="col">Math</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<div class="table-wrap"><table><caption class="sr-only">Personal dividend tax comparison</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Personal tax %</th><th scope="col">You get</th><th scope="col">Tax you pay</th><th scope="col">Math</th></tr></thead><tbody id="comparison"></tbody></table></div>
 
 </section>
 <section class="scenario-graphs" aria-labelledby="graphs-title"><div class="section-heading"><h2 id="graphs-title">Graphs</h2></div><div class="graph-controls" role="group" aria-label="Choose a comparison graph"><button type="button" data-graph="split" aria-pressed="true">Net dividend & tax</button><button type="button" data-graph="rate" aria-pressed="false">Tax rate</button><button type="button" data-graph="difference" aria-pressed="false">Difference vs. current</button></div><p id="graph-description" class="graph-description"></p><div id="scenario-chart"></div></section>
@@ -362,26 +355,26 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
 <details class="company-section"><summary>Company tax & retained profits <span>+</span></summary><div class="section-heading"><h2>The company tax layer</h2><button type="button" class="math-button" data-explain="company" aria-label="Explain company and personal taxes">Math</button></div><p class="section-help">Illustrative profit needed to fund this dividend. Company tax is already paid before the gross dividend; it is not deducted from your payout again.</p><div id="company-breakdown"></div><div id="retention"></div></details>
 <section class="save-section"><div><h2>Export calculations</h2><p>All scenarios, formulas and assumptions.</p></div><div class="actions"><button id="excel-export" type="button" class="primary">Export Excel (.xlsx)</button><button id="export" type="button">Export JSON</button><button id="print" type="button">Print / Save PDF</button></div><p id="notice" role="status" aria-live="polite"></p></section>
 </div></div>
-<section id="method" class="method"><div><h2>Rules & assumptions</h2><p>2026 current-law baseline.<br>Baseline checked 9 November 2026.<br>Vasemmistoliitto sources checked 11 November 2026.<br>Political scenarios reflect the supplied brief and agreed modelling assumptions.</p></div><div class="method-content"><details><summary>Scenario data source <span>+</span></summary><p>Scenario parameters and number names come from DividendCaluclations.xlsx, Sheet1 (11 November 2026), except &quot;Vasemmistoliitto&quot;: its company tax and personal-tax method are updated from the party’s published plans. Its 85% taxable split remains an explicit assumption. The annual allowance in row 4 applies to each scenario, including the €50 000 cases. Zero denotes no limit. Capital-versus-earned income treatment follows the scenario assumptions below.</p></details>
-<details><summary>How the seven scenarios are modelled <span>+</span></summary><p>Coalition (party-mix) estimates are generated by AI from party plans and leaders’ statements, with modelling assumptions. They are not confirmed coalition agreements.</p><ul><li><strong><code>8/150/25/85/75</code></strong><span class="scenario-party">Current legislation</span><ul><li><strong>Within 8%, up to €150 000 per shareholder per year:</strong> 25% is taxable capital income; 75% is tax-exempt.</li><li><strong>Within 8%, above €150 000:</strong> 85% is taxable capital income; 15% is tax-exempt.</li><li><strong>Above 8%:</strong> 75% is taxable earned income; 25% is tax-exempt. Earned income is taxed progressively.</li></ul><p>The €150 000 limit is shared across all unlisted companies in that tax year, not just one company. Company tax is 20% in 2026; 18% is a proposed 2027 comparison.</p></li>
-<li><strong><code>4/0/75/75/75</code></strong><span class="scenario-party estimated-party-label">&quot;SDP&quot;</span> 4% asset limit, 75% taxable capital income within it, no euro allowance cap, 20% company tax. Above 4%, existing 75% taxable earned-income treatment is retained.</li>
-<li><strong><code>0/0/85/85/85</code></strong><span class="scenario-party estimated-party-label">&quot;Vasemmistoliitto&quot;</span> Published direction: remove unlisted-dividend relief, align listed and unlisted dividends, tax earned and capital income on a shared progressive scale, and raise company tax to 21%. No asset limit or euro allowance. Modelling assumptions: retain the current listed-dividend split (85% taxable, 15% exempt) and estimate the shared scale using your entered incremental income-tax rate. The 40% sample is not a party rate. Choose the rate for your combined earned and capital income; the calculator does not determine future brackets, deductions or contributions.</li>
-<li><strong><code>4/150/85/100/75</code></strong><span class="scenario-party estimated-party-label">&quot;Vasemmistoliitto + SDP&quot;</span> 4% asset limit. Within 4%, up to the shared €150 000 annual allowance, 85% is taxable capital income and 15% is tax-exempt. Above €150 000, the portion within 4% is fully taxable capital income. Assumption: above 4%, 75% is taxable earned income and 25% is tax-exempt. Company tax assumed at 20%.</li>
-<li><strong><code>8/50/50/85/75</code></strong><span class="scenario-party estimated-party-label">&quot;SDP + Keskusta&quot;</span> 8% asset limit, 50% taxable capital income up to a shared €50 000 allowance, then 85% taxable capital income within the asset limit. Above 8%, 75% is taxable earned income. Distributed profits use 20% company tax; additional retained profit uses your entered lower rate.</li>
-<li><strong><code>4/50/50/85/75</code></strong><span class="scenario-party estimated-party-label">&quot;SDP + Keskusta + Vasemmistoliitto&quot;</span> 4% asset limit, 50% taxable capital income up to a shared €50 000 allowance, then 85% taxable capital income within the asset limit. Above 4%, 75% is taxable earned income. Company tax 20%.</li>
-<li><strong><code>4/0/50/50/100</code></strong><span class="scenario-party estimated-party-label">&quot;SDP + Vihreät&quot;</span> within 4%, 50% is taxable capital income with no euro cap. Beyond 4%, 100% is taxable capital income (pääomatulovero). Company tax 20%.</li>
-</ul><p>Where the brief leaves a rule unspecified, the existing rule is retained as described above. These are explicit comparison assumptions, not forecasts or verified party manifestos.</p></details>
-<details><summary>Personal and company tax are separate <span>+</span></summary><p>Except for the &quot;Vasemmistoliitto&quot; shared-scale estimate, capital income is taxed at 30% up to €30 000 and 34% above it. Only the added tax attributable to this dividend is charged, with other net taxable capital income filling the bands first. The dividend allowance is per individual, across companies.</p><p>Earned-income taxation is progressive and depends on your income and circumstances. The entered average incremental rate is an estimate; 40% is a sample. Personal tax % means estimated final tax divided by gross dividend, not a tax-card or withholding rate.</p><p>Illustrative taxable company profit = dividend ÷ (1 − company tax rate). Actual dividends may come from past reserves; losses and credits affect company tax. This is an underlying profit illustration, not an assessment of the company's tax bill. Retained money stays in the company and is not personal take-home cash; future distribution taxes are not modelled.</p></details>
-<details><summary>Scope and inputs <span>+</span></summary><p>One Finnish-resident individual holding shares personally in one Finnish unlisted company. Use annual totals on an unchanged holding and the legally correct mathematical value. Company value × ownership assumes the tax value is allocable proportionately to your shares. Apply any necessary holding-specific deductions.</p><p>The four main fields alone cannot establish an exact tax bill. Other capital income, used dividend allowance and the incremental income-tax rate must match your circumstances. For &quot;Vasemmistoliitto&quot;, the entered rate approximates the added tax on the taxable dividend under a shared progressive scale. Other capital income does not automatically update that rate. Other income and used allowance are held constant across scenarios: recalculate them separately if another company's treatment changes. Foreign taxes, loss/deficit relief, payroll contributions, work-based or disguised dividends, and capital returns are outside this model. Calculations use full precision and display cents; tax assessments may aggregate or round differently.</p></details>
+<section id="method" class="method"><div><h2>Rules &amp; assumptions</h2><p>2027 alternative budgets and current law.<br>Sources checked 7 December 2026.</p></div><div class="method-content">
+<details><summary>How the scenarios are modelled <span>+</span></summary><ul id="scenario-methods"></ul></details>
+<details><summary>Other alternative budgets <span>+</span></summary>
+<p>Keskusta and Liike Nyt proposed changes to company taxation. Their published materials reviewed here give no new shareholder-level formula for unlisted dividends.</p>
+<p>Liberaalipuolue proposes removing the unlisted-dividend tax preference and lowering general capital-income tax. Its budget gives revenue estimates but no replacement rates or detailed dividend rules for calculating the effect on individual shareholders.</p>
+</details>
+<details><summary>Scope and inputs <span>+</span></summary><p>The calculator models one Finnish-resident individual who holds shares personally in one Finnish unlisted company. Use annual totals, the mathematical tax value of the shares and any applicable holding-specific deductions.</p><p>Other net taxable capital income fills the capital-income bands first. It and the used dividend allowance are held constant across scenarios. Enter an incremental earned-income tax rate to reflect your circumstances under the rules you want to compare. The Vasemmistoliitto calculation applies the published national scale and your municipal rate to net taxable capital income separately from earned income.</p><p>Company tax illustrates the profit needed to fund the dividend. The calculator holds the gross dividend fixed across scenarios and deducts personal tax from it. Retained profit stays in the company.</p></details>
 <details><summary>Official sources <span>+</span></summary><ul class="source-links">
-<li><a href="https://vasemmisto.fi/ohjelmat/vasemmistoliiton-vaihtoehtobudjetti-2026/" target="_blank" rel="noopener noreferrer">Vasemmistoliitto · 2026 alternative budget (25 November 2025, FI) ↗</a></li>
-<li><a href="https://vasemmisto.fi/artikkelit/vasemmistoliiton-ratkaisuja-julkisen-talouden-tasapainottamiseen/" target="_blank" rel="noopener noreferrer">Vasemmistoliitto · Shared-scale and 21% company-tax proposals (27 August 2026, FI) ↗</a></li>
-
-<li><a href="https://www.vero.fi/en/individuals/property/investments/dividends/dividend-from-an-unlisted-company/" target="_blank" rel="noopener noreferrer">Vero · Unlisted-company dividends ↗</a></li>
-<li><a href="https://www.vero.fi/en/individuals/property/investments/dividends/dividends-from-a-listed-company/" target="_blank" rel="noopener noreferrer">Vero · Listed-company dividends ↗</a></li>
-<li><a href="https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/47901/osinkotulojen-verotus6/" target="_blank" rel="noopener noreferrer">Vero · Detailed dividend and valuation rules (FI) ↗</a></li>
-<li><a href="https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/limited-companies-and-cooperatives/income-tax/" target="_blank" rel="noopener noreferrer">Vero · Corporate income tax ↗</a></li>
-<li><a href="https://www.vero.fi/en/About-us/newsroom/news/uutiset/2026/the-government-proposes-to-lower-the-corporate-income-tax-rate-to-18-and-to-extend-the-deduction-period-for-business-losses/" target="_blank" rel="noopener noreferrer">Vero · Proposed 18% company tax from 2027 ↗</a></li>
+<li><a href="https://www.vero.fi/henkiloasiakkaat/omaisuus/sijoitukset/osingot/osingot-listaamattomasta-yhtiosta/" target="_blank" rel="noopener noreferrer">Vero · Unlisted-company dividends ↗</a></li>
+<li><a href="https://vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/yhteisoveroprosentti-alenee-ja-elinkeinotoiminnan-tappioiden-vahentamisaika-pitenee/" target="_blank" rel="noopener noreferrer">Vero · Company tax rates in 2026 and 2027 ↗</a></li>
+<li><a href="https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47465/kuntien-ja-seurakuntien-tuloveroprosentit-vuonna-2027/" target="_blank" rel="noopener noreferrer">Vero · Municipal income-tax rates for 2027 ↗</a></li>
+<li><a href="https://www.sdp.fi/app/uploads/sites/2/2026/11/sdp-vaihtoehtobudjetti-2027.pdf#page=8" target="_blank" rel="noopener noreferrer">SDP · 2027 alternative budget ↗</a></li>
+<li><a href="https://www.sdp.fi/app/uploads/sites/2/2026/11/laskelmia-sdp-n-vaihtoehtobudjetin-reformien-vaikutuksista.pdf#page=3" target="_blank" rel="noopener noreferrer">SDP · Budget calculations and dividend rules ↗</a></li>
+<li><a href="https://www.vihreat.fi/wp-content/uploads/2026/11/Vihreat_Vaihtoehtobudjetti_2027_WEB.pdf#page=26" target="_blank" rel="noopener noreferrer">Vihreät · 2027 alternative budget ↗</a></li>
+<li><a href="https://www.vihreat.fi/wp-content/uploads/2026/11/Tietopalveluiden-laskelma-vihreat-vaihtoehtobudjetti-2027.pdf#page=4" target="_blank" rel="noopener noreferrer">Vihreät · Budget calculations and dividend rules ↗</a></li>
+<li><a href="https://vasemmisto.fi/ohjelmat/vasemmistoliiton-vaihtoehtobudjetti-2027/" target="_blank" rel="noopener noreferrer">Vasemmistoliitto · 2027 alternative budget ↗</a></li>
+<li><a href="https://vasemmisto.fi/wp-content/uploads/2026/11/Laskelmia-vasemmistoliiton-vaihtoehtobudjetin-2027-reformien-vaikutuksista.pdf#page=4" target="_blank" rel="noopener noreferrer">Vasemmistoliitto · Dividend rules and national scale (annex 3) ↗</a></li>
+<li><a href="https://keskusta.fi/wp-content/uploads/2026/11/Keskustan-vaihtoehtobudjetti-2027.pdf" target="_blank" rel="noopener noreferrer">Keskusta · 2027 alternative budget ↗</a></li>
+<li><a href="https://www.liikenyt.fi/ajankohtaista/liike-nyt-julkaisi-tnn-oman-vaihtoehtobudjettinsa-ensi-vuodelle" target="_blank" rel="noopener noreferrer">Liike Nyt · 2027 alternative budget announcement ↗</a></li>
+<li><a href="https://liberaalipuolue.fi/ratkaisutrahapulaan/" target="_blank" rel="noopener noreferrer">Liberaalipuolue · Ratkaisut rahapulaan ↗</a></li>
 </ul></details>
 </div></section>
 
@@ -390,126 +383,79 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
 <script>
 (function(root,data){if(typeof module==='object'&&module.exports)module.exports=data;else root.DividendScenarioData=data;})(typeof globalThis!=='undefined'?globalThis:this,
 {
-  "source": "DividendCaluclations.xlsx",
-  "sheet": "Sheet1",
-  "imported": "2026-11-11",
-  "sha256": "5bb0caf5e6b9729aebe31283f929edb14950b1f0bf1b06c8ef673577d2be17d3",
-  "codeMeaning": [
-    "Asset limit (%)",
-    "Annual allowance (EUR thousands)",
-    "Taxable fraction within both limits (%)",
-    "Taxable fraction above allowance, within asset limit (%)",
-    "Taxable fraction above asset limit (%)"
-  ],
+  "budgetYear": 2027,
+  "verified": "2026-12-07",
   "capitalBand": 30000,
   "capitalLow": 0.3,
   "capitalHigh": 0.34,
+  "progressiveCapitalBands": [
+    [0, 0.1264],
+    [22700, 0.19],
+    [33600, 0.31],
+    [41400, 0.3325],
+    [53800, 0.375],
+    [85800, 0.4555]
+  ],
   "defaults": {
     "earnedRate": 40,
-    "corporateRate": 20,
-    "retainedRate": 18
+    "corporateRate": 18,
+    "municipalRate": 5.3
   },
   "scenarios": [
     {
       "id": "current",
       "title": "Current legislation",
-      "partyName": "Current",
-      "numberName": "8/150/25/85/75",
       "yieldRate": 0.08,
       "allowance": 150000,
       "taxableRate": 0.25,
       "highTaxableRate": 0.85,
       "excessType": "earned",
       "excessTaxableRate": 0.75,
-      "corporateRate": 20
+      "corporateRate": 18,
+      "policySource": "https://www.vero.fi/henkiloasiakkaat/omaisuus/sijoitukset/osingot/osingot-listaamattomasta-yhtiosta/",
+      "description": "Within 8% of your shares’ tax value, 25% of the dividend is taxable capital income up to the shared €150 000 annual allowance. The portion within 8% above the allowance is 85% taxable capital income. Above the 8% limit, 75% is taxable earned income. Company tax is 18% for 2027 and 20% for 2026."
     },
     {
-      "id": "leftSdp",
+      "id": "sdp",
       "title": "SDP",
-      "partyName": "SDP",
-      "numberName": "4/0/75/75/75",
       "yieldRate": 0.04,
       "allowance": null,
-      "taxableRate": 0.75,
-      "highTaxableRate": 0.75,
+      "taxableRate": 0.4,
+      "highTaxableRate": 0.4,
       "excessType": "earned",
       "excessTaxableRate": 0.75,
-      "corporateRate": 20
+      "corporateRate": 20,
+      "policySource": "https://www.sdp.fi/app/uploads/sites/2/2026/11/laskelmia-sdp-n-vaihtoehtobudjetin-reformien-vaikutuksista.pdf#page=3",
+      "description": "Up to 4% of your shares’ tax value, 40% of the dividend is taxable capital income with no euro cap. Above the 4% limit, 75% is taxable earned income. Company tax is 20%."
+    },
+    {
+      "id": "greens",
+      "title": "Vihreät",
+      "yieldRate": 0.04,
+      "allowance": null,
+      "taxableRate": 0.4,
+      "highTaxableRate": 0.4,
+      "excessType": "earned",
+      "excessTaxableRate": 0.75,
+      "corporateRate": 20,
+      "policySource": "https://www.vihreat.fi/wp-content/uploads/2026/11/Tietopalveluiden-laskelma-vihreat-vaihtoehtobudjetti-2027.pdf#page=4",
+      "description": "Up to 4% of your shares’ tax value, 40% of the dividend is taxable capital income with no euro cap. Above the 4% limit, 75% is taxable earned income. Company tax is 20%."
     },
     {
       "id": "left",
       "title": "Vasemmistoliitto",
-      "partyName": "Vasemmistoliitto",
-      "numberName": "0/0/85/85/85",
       "yieldRate": null,
       "allowance": null,
       "taxableRate": 0.85,
       "highTaxableRate": 0.85,
       "excessType": "capital",
       "excessTaxableRate": 0.85,
-      "corporateRate": 21,
-      "taxMode": "unifiedEstimate",
-      "policySource": "https://vasemmisto.fi/artikkelit/vasemmistoliiton-ratkaisuja-julkisen-talouden-tasapainottamiseen/",
-      "policySourceDate": "2026-08-27",
-      "policyChecked": "2026-11-11",
-      "taxableFractionAssumption": "85% taxable / 15% exempt assumes current listed-dividend treatment after equalisation. The unified progressive personal tax is approximated using the entered incremental income-tax rate, not the existing 30%/34% capital bands."
-    },
-    {
-      "id": "sdp",
-      "title": "Vasemmistoliitto + SDP",
-      "partyName": "Vasemmistoliitto + SDP",
-      "numberName": "4/150/85/100/75",
-      "yieldRate": 0.04,
-      "allowance": 150000,
-      "taxableRate": 0.85,
-      "highTaxableRate": 1,
-      "excessType": "earned",
-      "excessTaxableRate": 0.75,
-      "corporateRate": 20
-    },
-    {
-      "id": "sdpCentre",
-      "title": "SDP + Keskusta",
-      "partyName": "SDP + Keskusta",
-      "numberName": "8/50/50/85/75",
-      "yieldRate": 0.08,
-      "allowance": 50000,
-      "taxableRate": 0.5,
-      "highTaxableRate": 0.85,
-      "excessType": "earned",
-      "excessTaxableRate": 0.75,
-      "corporateRate": 20
-    },
-    {
-      "id": "triple",
-      "title": "SDP + Keskusta + Vasemmistoliitto",
-      "partyName": "SDP + Keskusta + Vasemmistoliitto",
-      "numberName": "4/50/50/85/75",
-      "yieldRate": 0.04,
-      "allowance": 50000,
-      "taxableRate": 0.5,
-      "highTaxableRate": 0.85,
-      "excessType": "earned",
-      "excessTaxableRate": 0.75,
-      "corporateRate": 20
-    },
-    {
-      "id": "sdpGreen",
-      "title": "SDP + Vihreät",
-      "partyName": "SDP + Vihreät",
-      "numberName": "4/0/50/50/100",
-      "yieldRate": 0.04,
-      "allowance": null,
-      "taxableRate": 0.5,
-      "highTaxableRate": 0.5,
-      "excessType": "capital",
-      "excessTaxableRate": 1,
-      "corporateRate": 20
+      "corporateRate": 20,
+      "taxMode": "progressiveCapital",
+      "policySource": "https://vasemmisto.fi/wp-content/uploads/2026/11/Laskelmia-vasemmistoliiton-vaihtoehtobudjetin-2027-reformien-vaikutuksista.pdf#page=4",
+      "description": "85% of the dividend is taxable capital income, regardless of share value or dividend size. Net taxable capital income uses the proposed 2027 national progressive scale plus municipal tax, separately from earned income. Company tax is 20%."
     }
-  ],
-  "policyOverrides": {
-    "left": "Updated from Vasemmistoliitto publications on 11 November 2026; overrides workbook company tax and personal tax method. Other scenarios retain workbook assumptions."
-  }
+  ]
 });
 </script>
 <script>
@@ -518,9 +464,13 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
   else root.OsinkoTax = factory(root.DividendScenarioData);
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (DATA) {
   'use strict';
-  const RULES = Object.freeze({ year: 2026, verified: '2026-11-09', capitalBand: DATA.capitalBand, capitalLow: DATA.capitalLow, capitalHigh: DATA.capitalHigh, scenarioSource: DATA.source, scenarioSheet: DATA.sheet, scenarioDataImported: DATA.imported, scenarioSourceSha256: DATA.sha256, policyOverrides: DATA.policyOverrides });
-  const defaults = Object.freeze({ companyValue: 2000000, ownership: 25, totalDividend: 160000, receiptMode: 'percent', receipt: 25, shareAdjustment: 0, otherCapital: 0, usedAllowance: 0, earnedRate: DATA.defaults.earnedRate, corporateRate: DATA.defaults.corporateRate, retentionProfit: 0, retainedRate: DATA.defaults.retainedRate });
-  // Workbook parameters with the explicitly sourced Vasemmistoliitto override. Zero means no limit.
+  const RULES = Object.freeze({
+    budgetYear: DATA.budgetYear, verified: DATA.verified,
+    capitalBand: DATA.capitalBand, capitalLow: DATA.capitalLow, capitalHigh: DATA.capitalHigh,
+    progressiveCapitalBands: Object.freeze(DATA.progressiveCapitalBands.map(band => Object.freeze(band)))
+  });
+  const defaults = Object.freeze({ companyValue: 2000000, ownership: 25, totalDividend: 160000, receiptMode: 'percent', receipt: 25, shareAdjustment: 0, otherCapital: 0, usedAllowance: 0, ...DATA.defaults, retentionProfit: 0 });
+
   const scenarios = Object.freeze(DATA.scenarios.map(row => Object.freeze({...row})));
   function validate(input = {}) {
     if (input === null || typeof input !== 'object' || Array.isArray(input)) throw new TypeError('Inputs must be an object.');
@@ -531,8 +481,8 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
     if (!['percent', 'euro'].includes(v.receiptMode)) throw new RangeError('Choose euros or percent for your dividend.');
     if (v.ownership > 100) throw new RangeError('Your ownership must be between 0% and 100%.');
     if (v.earnedRate > 100) throw new RangeError('The earned-income tax rate must be between 0% and 100%.');
-    if (![18, 20].includes(v.corporateRate)) throw new RangeError('Choose 20% or the illustrative 18% company tax rate.');
-    if (v.retainedRate >= 20) throw new RangeError('The lower retained-profit tax assumption must be below 20%.');
+    if (![18, 20].includes(v.corporateRate)) throw new RangeError('Choose the 2026 or 2027 company tax rate.');
+    if (v.municipalRate > 54.45) throw new RangeError('The municipal rate must be between 0% and 54.45%.');
     if (v.receiptMode === 'percent' && v.receipt > 100) throw new RangeError('Your share of the dividend must be between 0% and 100%.');
     if (v.receiptMode === 'euro' && v.receipt > v.totalDividend) throw new RangeError('Your dividend cannot exceed the total company dividend.');
     const gross = v.receiptMode === 'percent' ? v.totalDividend * v.receipt / 100 : v.receipt;
@@ -542,6 +492,13 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
   function capitalTax(amount) {
     if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0) throw new RangeError('Taxable capital income must be non-negative.');
     return Math.min(amount, RULES.capitalBand) * RULES.capitalLow + Math.max(0, amount - RULES.capitalBand) * RULES.capitalHigh;
+  }
+  function progressiveStateTax(base, income) {
+    return RULES.progressiveCapitalBands.reduce((tax, [floor, rate], i, bands) => {
+      const ceiling = bands[i + 1]?.[0] ?? Infinity;
+      const inBand = Math.max(0, Math.min(base + income, ceiling) - Math.max(base, floor));
+      return tax + inBand * rate;
+    }, 0);
   }
   function calculate(input, id = 'current') {
     const v = validate(input);
@@ -561,16 +518,14 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
     const exempt = Math.max(0, gross - capital - earned);
     // The allowance input is separate; otherCapital already includes all other taxable capital income.
     const capitalBase = v.otherCapital;
-    const unified = scenario.taxMode === 'unifiedEstimate';
-    const at30 = unified ? 0 : Math.min(capital, Math.max(0, RULES.capitalBand - capitalBase));
-    const at34 = unified ? 0 : capital - at30;
-    const capitalTaxAmount = at30 * RULES.capitalLow + at34 * RULES.capitalHigh;
+    const progressive = scenario.taxMode === 'progressiveCapital';
+    const at30 = progressive ? 0 : Math.min(capital, Math.max(0, RULES.capitalBand - capitalBase));
+    const at34 = progressive ? 0 : capital - at30;
+    const stateCapitalTax = progressive ? progressiveStateTax(capitalBase, capital) : 0;
+    const municipalCapitalTax = progressive ? capital * v.municipalRate / 100 : 0;
+    const capitalTaxAmount = progressive ? stateCapitalTax + municipalCapitalTax : at30 * RULES.capitalLow + at34 * RULES.capitalHigh;
     const earnedTax = earned * v.earnedRate / 100;
-    // The user-entered average incremental rate approximates the proposed shared progressive scale.
-    // It must reflect combined income and circumstances; this is not a published party rate.
-    const unifiedRate = unified ? v.earnedRate : null;
-    const unifiedTax = unified ? (capital + earned) * unifiedRate / 100 : 0;
-    const tax = capitalTaxAmount + earnedTax + unifiedTax;
+    const tax = capitalTaxAmount + earnedTax;
     const net = gross - tax;
     const corporateRate = id === 'current' ? v.corporateRate : scenario.corporateRate;
     const preTaxProfit = gross / (1 - corporateRate / 100);
@@ -578,10 +533,10 @@ dialog::backdrop{background:#001d21ba}.dialog-heading .small-label{font-size:10p
     const combinedTax = companyTax + tax;
     const totalCompanyPreTaxProfit = v.totalDividend / (1 - corporateRate / 100);
     const totalCompanyTax = totalCompanyPreTaxProfit - v.totalDividend;
-    const retainedCorporateRate = id === 'sdpCentre' ? v.retainedRate : corporateRate;
+    const retainedCorporateRate = corporateRate;
     const retentionTax = v.retentionProfit * retainedCorporateRate / 100;
     const retentionNet = v.retentionProfit - retentionTax;
-    return { ...scenario, corporateRate, gross, shareValue, limit, remainingAllowance, low, high, excess, capital, earned, exempt, capitalBase, at30, at34, capitalTax: capitalTaxAmount, earnedTax, unifiedRate, unifiedTax, tax, net, effective: gross ? tax / gross * 100 : 0, preTaxProfit, companyTax, combinedTax, combinedRate: preTaxProfit ? combinedTax / preTaxProfit * 100 : 0, totalCompanyPreTaxProfit, totalCompanyTax, retainedCorporateRate, retentionProfit: v.retentionProfit, retentionNet, retentionTax };
+    return { ...scenario, corporateRate, gross, shareValue, limit, remainingAllowance, low, high, excess, capital, earned, exempt, capitalBase, at30, at34, capitalTax: capitalTaxAmount, earnedTax, stateCapitalTax, municipalCapitalTax, tax, net, effective: gross ? tax / gross * 100 : 0, preTaxProfit, companyTax, combinedTax, combinedRate: preTaxProfit ? combinedTax / preTaxProfit * 100 : 0, totalCompanyPreTaxProfit, totalCompanyTax, retainedCorporateRate, retentionProfit: v.retentionProfit, retentionNet, retentionTax };
   }
   function compare(input) { return scenarios.map(s => calculate(input, s.id)); }
   return Object.freeze({ RULES, defaults, scenarios, validate, calculate, compare, capitalTax });
@@ -623,10 +578,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return typeof c.value==='number'?'<c'+attrs+'><v>'+c.value+'</v></c>':'<c'+attrs+' t="inlineStr"><is><t xml:space="preserve">'+xml(c.value)+'</t></is></c>';
    }).join('')+'</row>').join('')+'</sheetData><pageSetup orientation="landscape" paperSize="9"/></worksheet>';
  }
- async function build(input,outcomes,sources,descriptions,{showPartyEstimates=false}={}){
-  const partyLabel=r=>r.id==='current'?r.title:showPartyEstimates?'"'+r.title+'"':'';
-  const scenarioReference=r=>partyLabel(r)||r.numberName;
-  const disclaimer='For estimation purposes only, not tax advice. Political scenarios are rough estimates based on parties’ plans and statements by their leaders, using explicit modelling assumptions. Coalition (party-mix) estimates are generated by AI, not confirmed agreements.';
+ async function build(input,outcomes,sources,rules){
+  const disclaimer='Estimates based on 2027 alternative budgets and the current-law comparison. Earned-income tax uses the rate you enter.';
   const fields=[
    ['Company tax value (EUR)',input.companyValue,1,'Tax net assets / total mathematical share value.'],
    ['Your ownership',input.ownership/100,2,'Proportion used to allocate company tax value to your holding.'],
@@ -636,30 +589,31 @@ https://github.com/nodeca/pako/blob/main/LICENSE
    ['Share-value deductions (EUR)',input.shareAdjustment,1,'Holding-specific deductions.'],
    ['Other taxable capital income (EUR)',input.otherCapital,1,'Includes taxable portions of other dividends; held constant across scenarios.'],
    ['Dividend allowance already used (EUR)',input.usedAllowance,1,'Gross other qualifying dividends; held constant across scenarios.'],
-   ['Incremental income-tax rate',input.earnedRate/100,2,'Average additional rate on earned portions, and the Vasemmistoliitto shared-scale estimate. Choose for combined earned and capital income. 40% is a sample, not a party rate; progression is not computed automatically.'],
-   ['Current-rule company tax rate',input.corporateRate/100,2,'20% current 2026 law; 18% proposed 2027 comparison.'],
+   ['Incremental earned-income tax rate',input.earnedRate/100,2,'Average additional rate on the taxable earned-income portion of a dividend.'],
+   ['Current-law company tax rate',input.corporateRate/100,2,'18% for 2027 or 20% for 2026.'],
    ['Additional pre-tax profit to retain (EUR)',input.retentionProfit,1,'Separate whole-company profit, not included in dividends.'],
-   [scenarioReference(outcomes.find(r=>r.id==='sdpCentre'))+' retained-profit tax rate',input.retainedRate/100,2,'User assumption; 18% example is not a verified policy rate.']
+   ['Municipal income-tax rate',input.municipalRate/100,2,'Vasemmistoliitto only. The example uses Helsinki’s 2027 rate of 5.30%.']
   ];
   const inputs=[[text('Inputs and assumptions',3)],[text(disclaimer,4)],[],['Input','Value','Meaning'],...fields.map(a=>[a[0],n(a[1],a[2]),text(a[3],4)]),[],[text('Model notes',3)],
    [text('Company tax is illustrative profit funding, not an extra deduction from your gross dividend. Actual tax can differ due to reserves, losses and credits.',4)],
    [text('Other income and used allowance are held constant. Recalculate them separately if another company’s hypothetical treatment changes.',4)],
-   [text('Capital income: 30% up to EUR 30,000; 34% above, except Vasemmistoliitto: 85% taxable (assumed listed-dividend treatment), taxed using the entered incremental rate as a shared-progressive-scale approximation. Company tax 21%. Earned-income portions use the entered rate. All amounts are EUR.',4)],
+   [text('Vasemmistoliitto applies its proposed national scale and your municipal rate to net taxable capital income. The other scenarios use the current 30% and 34% capital-income bands.',4)],
    [text('Change valid numeric inputs in column B and Excel recalculates the results. The workbook has no input-validation UI; use the webpage for validated entry.',4)],
-   [],[text('Scenario assumptions — workbook, with sourced Vasemmistoliitto override',3)],
-   ...outcomes.map(r=>[r.numberName,partyLabel(r),text(descriptions[r.id],4)]),[],[text('Official sources — baseline 9 November; Vasemmistoliitto 11 November 2026',3)],
+   [],[text('Scenario rules',3)],
+   ...outcomes.map(r=>[r.title,text(r.description,4)]),[],[text('Official sources · checked 7 December 2026',3)],
    ...sources.map(s=>[s.title,text(s.url,4)])];
-  const labels={4:'Asset-return limit rate',5:'Euro allowance (blank = none)',6:'Taxable capital fraction within allowance',7:'Taxable capital fraction above allowance',8:'Taxable fraction above asset limit',9:'Company tax on distributed profit',10:'Company tax on retained profit',11:'Excess is capital income (1=yes, 0=earned)',12:'AI party estimate (optional)',13:'Your gross dividend',14:'Tax value of your shares',15:'Asset limit (whole dividend if no limit)',16:'Allowance remaining (whole dividend if uncapped)',17:'Gross within asset limit and allowance',18:'Gross above allowance, within asset limit',19:'Gross above asset limit',20:'Taxable capital income',21:'Taxable earned income',22:'Tax-exempt dividend',23:'Taxable capital at 30%',24:'Taxable capital at 34%',25:'Capital-income tax',26:'Estimated earned-income tax',27:'Personal tax',28:'Your net dividend',29:'Personal effective tax rate',30:'Pre-tax profit funding your dividend',31:'Company tax funding your dividend',32:'Combined company and personal tax',33:'Combined effective tax rate',34:'Additional pre-tax profit to retain',35:'Tax on additional retained profit',36:'Net retained in company',37:'Whole-company profit funding distribution',38:'Company tax on total distribution'};
-  labels[39]='Unified income-tax estimate';labels[40]='Unified incremental rate (user estimate)';
+  const labels={4:'Asset-return limit rate',5:'Euro allowance (blank = none)',6:'Taxable capital fraction within allowance',7:'Taxable capital fraction above allowance',8:'Taxable fraction above asset limit',9:'Company tax on distributed profit',10:'Company tax on retained profit',11:'Excess is capital income (1=yes, 0=earned)',12:'Capital-income tax schedule',13:'Your gross dividend',14:'Tax value of your shares',15:'Asset limit (whole dividend if no limit)',16:'Allowance remaining (whole dividend if uncapped)',17:'Gross within asset limit and allowance',18:'Gross above allowance, within asset limit',19:'Gross above asset limit',20:'Taxable capital income',21:'Taxable earned income',22:'Tax-exempt dividend',23:'Taxable capital at 30%',24:'Taxable capital at 34%',25:'Capital-income tax',26:'Estimated earned-income tax',27:'Personal tax',28:'Your net dividend',29:'Personal effective tax rate',30:'Pre-tax profit funding your dividend',31:'Company tax funding your dividend',32:'Combined company and personal tax',33:'Combined effective tax rate',34:'Additional pre-tax profit to retain',35:'Tax on additional retained profit',36:'Net retained in company',37:'Whole-company profit funding distribution',38:'Company tax on total distribution'};
+  labels[39]='Progressive national tax on added capital income';labels[40]='Municipal tax on added capital income';
   const calc=Array.from({length:40},(_,i)=>[labels[i+1]||'']);
-  calc[0]=[text('Calculation details',3)];calc[1]=[text(disclaimer,4)];calc[2]=['Metric',...outcomes.map(r=>text(r.numberName+(partyLabel(r)?'\n'+partyLabel(r):''),3))];
+  calc[0]=[text('Calculation details',3)];calc[1]=[text(disclaimer,4)];calc[2]=['Metric',...outcomes.map(r=>text(r.title,3))];
   outcomes.forEach((r,i)=>{
+   const progressive=r.taxMode==='progressiveCapital';
    const c=col(i+1), set=(row,v)=>{calc[row-1][i+1]=v;}, formula=(row,s,v,style=1)=>set(row,f(s,v,style));
    set(4,r.yieldRate===null?text('No asset limit'):n(r.yieldRate,2));set(5,r.allowance===null?text('No cap'):n(r.allowance));
    set(6,n(r.taxableRate,2));set(7,n(r.highTaxableRate,2));set(8,n(r.excessTaxableRate,2));
    set(9,r.id==='current'?f('Inputs!B14',r.corporateRate/100,2):n(r.corporateRate/100,2));
-   set(10,r.id==='sdpCentre'?f('Inputs!B16',r.retainedCorporateRate/100,2):f(c+'9',r.retainedCorporateRate/100,2));
-   set(11,n(r.excessType==='capital'?1:0,0));set(12,text(partyLabel(r)));
+   set(10,f(c+'9',r.retainedCorporateRate/100,2));
+   set(11,n(r.excessType==='capital'?1:0,0));set(12,text(progressive?'National scale + municipality':'30% / 34%'));
    formula(13,'IF(Inputs!B8="percent",Inputs!B7*Inputs!B9,Inputs!B9)',r.gross);
    formula(14,'MAX(0,Inputs!B5*Inputs!B6-Inputs!B10)',r.shareValue);
    formula(15,r.yieldRate===null?c+'13':c+'14*'+c+'4',r.limit===null?r.gross:r.limit);
@@ -670,11 +624,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
    formula(20,c+'17*'+c+'6+'+c+'18*'+c+'7+IF('+c+'11=1,'+c+'19*'+c+'8,0)',r.capital);
    formula(21,'IF('+c+'11=0,'+c+'19*'+c+'8,0)',r.earned);
    formula(22,'MAX(0,'+c+'13-SUM('+c+'20:'+c+'21))',r.exempt);
-   formula(23,r.taxMode==='unifiedEstimate'?'0':'MIN('+c+'20,MAX(0,30000-Inputs!B11))',r.at30);
-   formula(24,r.taxMode==='unifiedEstimate'?'0':c+'20-'+c+'23',r.at34);
-   formula(25,c+'23*0.30+'+c+'24*0.34',r.capitalTax);
+   formula(23,progressive?'0':'MIN('+c+'20,MAX(0,'+rules.capitalBand+'-Inputs!B11))',r.at30);
+   formula(24,progressive?'0':c+'20-'+c+'23',r.at34);
+   formula(25,progressive?'SUM('+c+'39:'+c+'40)':c+'23*'+rules.capitalLow+'+'+c+'24*'+rules.capitalHigh,r.capitalTax);
    formula(26,c+'21*Inputs!B13',r.earnedTax);
-   formula(27,'SUM('+c+'25:'+c+'26)+'+c+'39',r.tax);
+   formula(27,'SUM('+c+'25:'+c+'26)',r.tax);
    formula(28,c+'13-'+c+'27',r.net);
    formula(29,'IF('+c+'13=0,0,'+c+'27/'+c+'13)',r.effective/100,2);
    formula(30,c+'13/(1-'+c+'9)',r.preTaxProfit);
@@ -686,14 +640,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
    formula(36,c+'34-'+c+'35',r.retentionNet);
    formula(37,'Inputs!B7/(1-'+c+'9)',r.totalCompanyPreTaxProfit);
    formula(38,c+'37-Inputs!B7',r.totalCompanyTax);
-   formula(39,r.taxMode==='unifiedEstimate'?'SUM('+c+'20:'+c+'21)*'+c+'40':'0',r.unifiedTax);
-   set(40,r.taxMode==='unifiedEstimate'?f('Inputs!B13',r.unifiedRate/100,2):n(0,2));
+   const stateTaxFormula=progressive?rules.progressiveCapitalBands.map(([floor, rate],index,bands)=>{
+    const total='Inputs!B11+'+c+'20';
+    const ceiling=bands[index+1]?.[0];
+    const end=ceiling===undefined?total:'MIN('+total+','+ceiling+')';
+    return 'MAX(0,'+end+'-MAX(Inputs!B11,'+floor+'))*'+rate;
+   }).join('+'):'0';
+   formula(39,stateTaxFormula,r.stateCapitalTax);
+   formula(40,progressive?c+'20*Inputs!B16':'0',r.municipalCapitalTax);
   });
-  const summary=[[text('Dividend tax comparison — 2026 baseline',3)],[text(disclaimer,4)],['Scenario','Personal tax %','You get (EUR)','Personal tax (EUR)','Gross dividend (EUR)','Company tax (EUR)','Combined tax %','Retained in company (EUR)','AI party estimate (optional)'],
-   ...outcomes.map((r,i)=>{const c=col(i+1);return [r.numberName,f('Calculations!'+c+'29',r.effective/100,2),f('Calculations!'+c+'28',r.net),f('Calculations!'+c+'27',r.tax),f('Calculations!'+c+'13',r.gross),f('Calculations!'+c+'31',r.companyTax),f('Calculations!'+c+'33',r.combinedRate/100,2),f('Calculations!'+c+'36',r.retentionNet),partyLabel(r)];}),
+  const summary=[[text('Dividend tax comparison · 2027 alternative budgets',3)],[text(disclaimer,4)],['Scenario','Personal tax %','You get (EUR)','Personal tax (EUR)','Gross dividend (EUR)','Company tax (EUR)','Combined tax %','Retained in company (EUR)'],
+   ...outcomes.map((r,i)=>{const c=col(i+1);return [r.title,f('Calculations!'+c+'29',r.effective/100,2),f('Calculations!'+c+'28',r.net),f('Calculations!'+c+'27',r.tax),f('Calculations!'+c+'13',r.gross),f('Calculations!'+c+'31',r.companyTax),f('Calculations!'+c+'33',r.combinedRate/100,2),f('Calculations!'+c+'36',r.retentionNet)];}),
    [],[text('Company tax is the illustrative company-tax layer funding your dividend. Combined tax % uses that underlying pre-tax profit as its denominator.',4)],
    [text('Retained in company is the whole-company balance from the separate additional pre-tax profit input. It is not personal take-home cash.',4)],
-   [text('Political scenarios use hypothetical assumptions. Vasemmistoliitto is updated from published plans: 21% company tax and shared progressive taxation, approximated with the entered incremental income-tax rate; the 85% taxable fraction remains an explicit assumption. Other scenarios retain the workbook rules.',4)]];
+   [text('The Inputs sheet includes the policy sources and assumptions.',4)]];
   const names=['Comparison','Calculations','Inputs'],sheets=[summary,calc,inputs],zip=new JSZip();
   const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
   zip.file('[Content_Types].xml','<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+names.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>');
@@ -701,7 +661,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   zip.file('xl/workbook.xml','<?xml version="1.0"?><workbook xmlns="'+ns+'" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+names.map((name,i)=>'<sheet name="'+name+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>');
   zip.file('xl/_rels/workbook.xml.rels','<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+names.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
   zip.file('xl/styles.xml','<?xml version="1.0"?><styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;€&quot;#,##0.00"/><numFmt numFmtId="165" formatCode="0.00%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE6E9ED"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
-  sheets.forEach((rows,i)=>zip.file('xl/worksheets/sheet'+(i+1)+'.xml',sheet(rows,i===2?[46,60,80]:i===1?[47,...outcomes.map(()=>24)]:[44,19,22,22,24,24,23,28,25])));
+  sheets.forEach((rows,i)=>zip.file('xl/worksheets/sheet'+(i+1)+'.xml',sheet(rows,i===2?[46,100,80]:i===1?[47,...outcomes.map(()=>24)]:[35,19,22,22,24,24,23,28])));
   return zip.generateAsync({type:'uint8array',compression:'DEFLATE'});
  }
  return {build};
@@ -798,24 +758,20 @@ const euro = n => new Intl.NumberFormat('en-US', { style:'currency', currency:'E
 const pct = n => n.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }).replace(/,/g, ' ') + '%';
 const compactPct = n => +(n * 100).toFixed(8) + '%';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let showPartyEstimates = false;
-const partyLabel = x => x.id === 'current' ? x.title : showPartyEstimates ? '"' + x.title + '"' : '';
-const scenarioReference = x => partyLabel(x) || x.numberName;
-const scenarioName = x => x.numberName + (partyLabel(x) ? ' · ' + partyLabel(x) : '');
-const scenarioLabelHtml = x => '<code class="scenario-primary">'+esc(x.numberName)+'</code>'+(partyLabel(x)?'<span class="scenario-party">'+esc(partyLabel(x))+'</span>':'');
+const scenarioLabelHtml = x => '<strong class="scenario-primary">'+esc(x.title)+'</strong>';
 let state = {...T.defaults};
 let selected = 'current', valid = true;
 let all = [], explanations = {};
 let graphMode = 'split';
-const descriptions = {
- current:"Within 8%, up to €150 000 per shareholder per year: 25% is taxable capital income; 75% is tax-exempt. Within 8%, above €150 000: 85% is taxable capital income; 15% is tax-exempt. Above 8%: 75% is taxable earned income; 25% is tax-exempt. Earned income is taxed progressively. The €150 000 limit is shared across all unlisted companies in that tax year, not just one company.",
- sdp:"4% asset limit. Within 4%, up to the shared €150 000 annual allowance, 85% is taxable capital income and 15% is tax-exempt. Above €150 000, the portion within 4% is fully taxable capital income. Assumption: above 4%, 75% is taxable earned income and 25% is tax-exempt. Company tax assumed at 20%.",
- left:'Published direction: remove unlisted-dividend relief, align listed and unlisted dividends, apply a shared progressive scale to earned and capital income, and use 21% company tax. Model assumptions: retain the current listed-dividend 85% taxable / 15% exempt split, with no asset limit or euro allowance; approximate the shared scale with your entered incremental income-tax rate (40% sample, not a party rate). Exact future brackets, deductions and contributions are not modelled.',
- leftSdp:'4% asset limit; 75% taxable capital income within it, without a euro cap. Above 4%, 75% is taxable earned income. Company tax 20%.',
- sdpCentre:'8% asset limit; 50% taxable capital income up to €50 000, then 85%. Above 8%, 75% is taxable earned income. Distributed-profit tax 20%; retained-profit rate is adjustable.',
- triple:'4% asset limit; 50% taxable capital income up to €50 000, then 85%. Above 4%, 75% is taxable earned income. Company tax 20%.',
- sdpGreen:'4% asset limit; 50% taxable capital income within it. Above 4%, the entire excess is taxable capital income. No euro cap. Company tax 20%.'
-};
+$('scenario-methods').innerHTML = T.scenarios.map(scenario =>
+ '<li><strong>'+esc(scenario.title)+'</strong> '+esc(scenario.description)+'</li>'
+).join('');
+function capitalTaxFormula(result) {
+ if (result.taxMode === 'progressiveCapital') {
+  return euro(result.stateCapitalTax) + ' national + ' + euro(result.municipalCapitalTax) + ' municipal';
+ }
+ return euro(result.at30) + ' × 30% + ' + euro(result.at34) + ' × 34%';
+}
 function mathButton(key, label) {
  return '<button type="button" class="math-button" data-explain="' + key + '" aria-label="Explain ' + esc(label) + '">Math</button>';
 }
@@ -890,70 +846,69 @@ function renderGraphs() {
   if(graphMode==='split'){bars='<span class="graph-track graph-stacked"><span class="graph-net" style="width:'+netWidth+'%"></span><span class="graph-tax" style="width:'+taxWidth+'%"></span></span>';value='<span class="graph-value"><strong>'+euro(x.net)+'</strong><small>'+euro(x.tax)+' tax</small></span>';description='net '+euro(x.net)+', personal tax '+euro(x.tax);}
   else if(graphMode==='rate'){bars='<span class="graph-track"><span class="graph-rate" style="width:'+x.effective+'%"></span></span>';value='<span class="graph-value"><strong>'+pct(x.effective)+'</strong></span>';description='personal tax rate '+pct(x.effective);}
   else {const width=maxDelta?Math.abs(delta)/maxDelta*50:0;bars='<span class="graph-track graph-diverging"><span class="graph-zero"></span><span class="'+(delta<0?'graph-loss':'graph-gain')+'" style="left:'+(delta<0?50-width:50)+'%;width:'+width+'%"></span></span>';value='<span class="graph-value"><strong>'+(delta>0?'+':delta<0?'−':'')+euro(Math.abs(delta))+'</strong></span>';description=(delta<0?'less ':delta>0?'more ':'same net dividend: ')+euro(Math.abs(delta))+' compared with current legislation';}
-  return '<button type="button" class="graph-row'+(x.id===selected?' graph-selected':'')+'" data-scenario="'+x.id+'" data-chart-scenario="'+x.id+'" aria-pressed="'+(x.id===selected)+'" aria-label="'+esc(scenarioName(x)+': '+description)+'" title="'+esc(scenarioName(x)+': '+description)+'"><span class="graph-name">'+scenarioLabelHtml(x)+'</span>'+bars+value+'</button>';
+  return '<button type="button" class="graph-row'+(x.id===selected?' graph-selected':'')+'" data-scenario="'+x.id+'" data-chart-scenario="'+x.id+'" aria-pressed="'+(x.id===selected)+'" aria-label="'+esc(x.title+': '+description)+'" title="'+esc(x.title+': '+description)+'"><span class="graph-name">'+scenarioLabelHtml(x)+'</span>'+bars+value+'</button>';
  }).join('')+'</div>';
 }
 function render() {
  explanations = {}; all = T.compare(state);
- document.documentElement.dataset.partyEstimates = showPartyEstimates ? 'shown' : 'hidden';
- document.querySelectorAll('[data-scenario-reference]').forEach(node => {
-  const scenario = all.find(x=>x.id===node.dataset.scenarioReference);
-  if (scenario) node.textContent = scenarioReference(scenario);
- });
  const r = all.find(x => x.id === selected), base = all.find(x => x.id === 'current');
  renderGraphs();
  $('gross-hint').textContent = euro(r.gross); $('shares-hint').textContent = euro(r.shareValue);
- $('result-heading').textContent = r.numberName;
- $('scenario-party').textContent = partyLabel(r) + (r.id === 'current' && state.corporateRate === 18 ? ' · 18% company-tax comparison' : '');
- $('scenario-party').hidden = !partyLabel(r);
+ $('result-heading').textContent = r.title;
+ $('scenario-source').href = r.policySource;
  $('net').textContent = euro(r.net); $('tax').textContent = euro(r.tax); $('effective').textContent = pct(r.effective);
  $('net-context').textContent = 'From your ' + euro(r.gross) + ' gross annual dividend';
  $('net-bar').style.width = (r.gross ? 100 - r.effective : 0) + '%'; $('tax-bar').style.width = r.effective + '%';
- $('scenario-note').textContent = descriptions[selected];
- $('earned-note').textContent = r.taxMode === 'unifiedEstimate' ? 'Unified-tax estimate: ' + pct(state.earnedRate) + ' on the taxable 85%. Adjust Incremental income-tax rate in Personal tax settings for your combined earned and capital income. This approximates progression; 40% is a sample, not a party proposal.' : r.earned > 0 ? 'Earned-income tax estimate: ' + pct(state.earnedRate) + '.' : '';
+ $('scenario-note').textContent = r.description;
+ $('earned-note').textContent = r.taxMode === 'progressiveCapital' ? 'Municipal capital-income tax uses ' + pct(state.municipalRate) + '. You can change this in Personal tax settings.' : r.earned > 0 ? 'Earned-income tax estimate: ' + pct(state.earnedRate) + '.' : '';
  const difference = r.net - base.net;
  $('difference').textContent = selected === 'current' ? '' : (Math.abs(difference) < .005 ? 'Same net dividend as the current-rule baseline.' : euro(Math.abs(difference)) + (difference > 0 ? ' more' : ' less') + ' for you than under the current-rule baseline.');
  $('comparison').innerHTML = all.map(x => {
-  const subtitle = x.taxMode === 'unifiedEstimate' ? '85% taxable assumption · unified income tax · company 21%' : compactPct(x.yieldRate) + ' limit · ' + compactPct(x.taxableRate) + ' taxable · ' + (x.allowance === null ? 'no € cap' : euro(x.allowance).replace('.00','') + ' cap');
-  return '<tr class="' + (x.id === selected ? 'selected' : '') + '"><td><button type="button" class="scenario-button" data-scenario="' + x.id + '" aria-pressed="' + (x.id === selected) + '"><span class="radio" aria-hidden="true"></span><span>' + scenarioLabelHtml(x) + '<small>' + subtitle + '</small></span></button></td><td>' + pct(x.effective) + '</td><td><strong>' + euro(x.net) + '</strong></td><td>' + euro(x.tax) + '</td><td>' + mathButton('scenario-' + x.id,scenarioName(x)) + '</td></tr>';
+  const subtitle = x.taxMode === 'progressiveCapital' ? '85% taxable · progressive capital tax' : compactPct(x.yieldRate) + ' limit · ' + compactPct(x.taxableRate) + ' taxable · ' + (x.allowance === null ? 'no euro cap' : euro(x.allowance).replace('.00','') + ' cap');
+  return '<tr class="' + (x.id === selected ? 'selected' : '') + '"><td><button type="button" class="scenario-button" data-scenario="' + x.id + '" aria-pressed="' + (x.id === selected) + '"><span class="radio" aria-hidden="true"></span><span>' + scenarioLabelHtml(x) + '<small>' + subtitle + '</small></span></button></td><td>' + pct(x.effective) + '</td><td><strong>' + euro(x.net) + '</strong></td><td>' + euro(x.tax) + '</td><td>' + mathButton('scenario-' + x.id,x.title) + '</td></tr>';
  }).join('');
- $('breakdown-type').textContent = scenarioName(r);
+ $('breakdown-type').textContent = r.title;
  setExplanation('gross','Your gross dividend','The dividend paid to you before personal tax. It is already after company tax.',state.receiptMode === 'percent' ? euro(state.totalDividend) + ' total dividend × ' + pct(state.receipt) + ' = ' + euro(r.gross) : 'Your entered dividend = ' + euro(r.gross),'Your dividend entitlement is independent of the ownership percentage used to calculate share value.');
  setExplanation('shares','Tax value of your shares','Your ownership percentage allocates the company tax value to your holding. Applicable holding-specific deductions reduce it; the result cannot be negative.',euro(state.companyValue) + ' × ' + pct(state.ownership) + ' − ' + euro(state.shareAdjustment) + ' deductions → ' + euro(r.shareValue),'Use mathematical tax value, not market value. The percentage assumes the total tax value is allocable proportionately to your shares.');
  setExplanation('net','What you get','Subtract the estimated personal tax from your gross dividend.',euro(r.gross) + ' − ' + euro(r.tax) + ' = ' + euro(r.net),'Company tax is not subtracted again. This is after estimated final tax, rather than the amount paid after withholding.');
  setExplanation('effective','Your personal tax percentage','Effective personal tax rate = tax on this dividend divided by the gross dividend.',r.gross ? euro(r.tax) + ' ÷ ' + euro(r.gross) + ' × 100 = ' + pct(r.effective) : 'No dividend → €0.00 tax; the displayed rate is 0.00%.','It is not the taxable fraction or your tax-card rate.');
- setExplanation('tax','Total personal tax','Capital-income tax plus estimated earned-income tax attributable to this dividend.',euro(r.capitalTax) + ' + ' + euro(r.earnedTax) + ' = ' + euro(r.tax),'Capital tax uses 30% / 34%. Earned-income tax uses your entered average incremental rate.');
- if (r.taxMode === 'unifiedEstimate') setExplanation('tax','Unified income-tax estimate','The proposal puts earned and capital income on a shared progressive scale. This calculator approximates the additional tax using your entered average incremental income-tax rate.',euro(r.capital + r.earned) + ' × ' + pct(r.unifiedRate) + ' = ' + euro(r.tax),'The 85% taxable fraction is an assumption based on current listed-dividend treatment. Choose the rate for your combined income and circumstances; 40% is only a sample. The current 30% / 34% capital bands are not used here.');
+ setExplanation('tax','Total personal tax','Capital-income tax plus estimated earned-income tax attributable to this dividend.',euro(r.capitalTax) + ' + ' + euro(r.earnedTax) + ' = ' + euro(r.tax));
  const assetText = r.limit === null ? 'No asset-return limit applies.' : euro(r.shareValue) + ' × ' + compactPct(r.yieldRate) + ' = ' + euro(r.limit);
  setExplanation('limit','The asset-return limit','This splits the dividend into the portion within the asset-return limit and the excess.',assetText,'The limit applies annually to your own shares. The dividend within it can also be subject to a separate euro allowance.');
  let rows = '';
  if (r.limit !== null) rows += calculationRow('limit',compactPct(r.yieldRate) + ' of your shares’ tax value',euro(r.shareValue) + ' × ' + compactPct(r.yieldRate),euro(r.limit),false);
  const lowTitle = r.yieldRate === null ? 'Taxable capital dividend' : 'Within the asset limit' + (r.allowance === null ? '' : ' & allowance');
  const remaining = r.allowance === null ? 'No euro allowance cap applies.' : 'Remaining allowance: max(€0, ' + euro(r.allowance) + ' − ' + euro(state.usedAllowance) + ') = ' + euro(r.remainingAllowance) + '.';
- setExplanation('low',lowTitle,remaining,euro(r.low) + ' gross × ' + compactPct(r.taxableRate) + ' taxable = ' + euro(r.low*r.taxableRate),r.taxMode === 'unifiedEstimate' ? 'Assumed listed-dividend taxable fraction. Your entered incremental rate approximates the proposed shared progressive scale below.' : 'This is taxable income, not the tax itself. Capital-income rates are applied below.');
+ setExplanation('low',lowTitle,remaining,euro(r.low) + ' gross × ' + compactPct(r.taxableRate) + ' taxable = ' + euro(r.low*r.taxableRate),'The capital-income tax calculation applies to this taxable amount.');
  rows += calculationRow('low',lowTitle,euro(r.low) + ' × ' + compactPct(r.taxableRate) + ' → taxable capital income',euro(r.low*r.taxableRate),false);
  if (r.allowance !== null) {
   setExplanation('high','Above the euro allowance, within the asset limit','Any remaining dividend within the asset-return limit, after the allowance portion, uses the higher taxable fraction.',euro(r.high) + ' × ' + compactPct(r.highTaxableRate) + ' = ' + euro(r.high*r.highTaxableRate),'This becomes capital income. It does not become earned income merely because it exceeds the euro allowance.');
   rows += calculationRow('high','Above the euro allowance',euro(r.high) + ' × ' + compactPct(r.highTaxableRate) + ' → taxable capital income',euro(r.high*r.highTaxableRate),false);
  }
  if (r.limit !== null) {
-  setExplanation('excess','Above the asset-return limit','Gross dividend minus the portion within the ' + compactPct(r.yieldRate) + ' limit becomes the excess.',euro(r.excess) + ' × ' + compactPct(r.excessTaxableRate) + ' = ' + euro(r.excess*r.excessTaxableRate) + ' taxable ' + r.excessType + ' income',r.id === 'sdpGreen' ? 'Under the ' + scenarioReference(r) + ' assumption the excess is fully taxable capital income.' : 'For this scenario, the current 75% taxable earned-income treatment applies to the excess.');
+  setExplanation('excess','Above the asset-return limit','Gross dividend minus the portion within the ' + compactPct(r.yieldRate) + ' limit becomes the excess.',euro(r.excess) + ' × ' + compactPct(r.excessTaxableRate) + ' = ' + euro(r.excess*r.excessTaxableRate) + ' taxable ' + r.excessType + ' income','The 75% taxable earned-income treatment applies to the excess.');
   rows += calculationRow('excess','Above the ' + compactPct(r.yieldRate) + ' asset limit',euro(r.excess) + ' × ' + compactPct(r.excessTaxableRate) + ' → taxable ' + r.excessType + ' income',euro(r.excess*r.excessTaxableRate),false);
  }
  setExplanation('exempt','Tax-exempt dividend','Subtract all taxable capital and earned income from the gross dividend.',euro(r.gross) + ' − ' + euro(r.capital) + ' − ' + euro(r.earned) + ' = ' + euro(r.exempt),'Taxable fractions and exempt fractions always sum to the gross dividend.');
  rows += calculationRow('exempt','Tax-exempt portion','The parts of the dividend excluded from personal taxable income',euro(r.exempt),false);
- if (r.taxMode === 'unifiedEstimate') {
-  setExplanation('unifiedTax','Unified income-tax estimate','Taxable dividend multiplied by your estimated incremental rate for the shared earned/capital income scale.',euro(r.capital + r.earned) + ' × ' + pct(r.unifiedRate) + ' = ' + euro(r.unifiedTax),'This approximates progression; it is not a full tax assessment or a published flat party rate. Include the effects of other income, deductions and relevant personal taxes when choosing the rate. These effects are not computed automatically.');
-  rows += calculationRow('unifiedTax','Unified income-tax estimate',euro(r.capital + r.earned) + ' × ' + pct(r.unifiedRate) + ' entered incremental rate',euro(r.unifiedTax),false);
-  rows += calculationRow('tax','Your personal tax','Unified income-tax estimate on taxable dividend',euro(r.tax),true);
+ const capitalFormula = capitalTaxFormula(r);
+ if (r.taxMode === 'progressiveCapital') {
+  const scale = T.RULES.progressiveCapitalBands.map(([floor, rate]) => euro(floor) + ' at ' + compactPct(rate)).join(', ');
+  explanations.capitalTax = {title:'Capital-income tax',html:
+   paragraph('The national scale applies to other net taxable capital income first. Each marginal rate starts at these amounts: ' + scale + '.') +
+   formula('Added national tax: ' + euro(r.stateCapitalTax)) +
+   formula('Added municipal tax: ' + euro(r.capital) + ' × ' + pct(state.municipalRate) + ' = ' + euro(r.municipalCapitalTax)) +
+   formula(capitalFormula + ' = ' + euro(r.capitalTax))};
  } else {
- setExplanation('capitalTax','Capital-income tax','Other net taxable capital income of ' + euro(state.otherCapital) + ' fills the €30 000 band first. The remaining band is max(€0, €30 000 − other income).',euro(r.at30) + ' × 30% + ' + euro(r.at34) + ' × 34% = ' + euro(r.capitalTax),'Only the added tax on this dividend is included. Total taxable capital income from this dividend: ' + euro(r.capital) + '.');
- rows += calculationRow('capitalTax','Capital-income tax',euro(r.at30) + ' × 30% + ' + euro(r.at34) + ' × 34%',euro(r.capitalTax),false);
- setExplanation('earnedTax','Estimated earned-income tax','The taxable earned-income part is multiplied by your assumed average incremental tax rate.',euro(r.earned) + ' × ' + pct(state.earnedRate) + ' = ' + euro(r.earnedTax),'Actual progressive tax depends on your other earnings, deductions and circumstances. Change this assumption in Personal tax settings.');
- rows += calculationRow('earnedTax','Estimated earned-income tax',euro(r.earned) + ' × ' + pct(state.earnedRate) + ' entered rate',euro(r.earnedTax),false);
- rows += calculationRow('tax','Your personal tax','Capital tax + estimated earned-income tax',euro(r.tax),true);
+  setExplanation('capitalTax','Capital-income tax','Other net taxable capital income of ' + euro(state.otherCapital) + ' fills the €30 000 band first.',capitalFormula + ' = ' + euro(r.capitalTax));
  }
- $('breakdown').innerHTML = calculationSheet(rows,scenarioName(r));
+ rows += calculationRow('capitalTax','Capital-income tax',capitalFormula,euro(r.capitalTax),false);
+ if (r.excessType === 'earned') {
+  setExplanation('earnedTax','Estimated earned-income tax','The taxable earned-income part is multiplied by your assumed average incremental tax rate.',euro(r.earned) + ' × ' + pct(state.earnedRate) + ' = ' + euro(r.earnedTax),'Actual progressive tax depends on other earnings, deductions and circumstances. Change this estimate in Personal tax settings.');
+  rows += calculationRow('earnedTax','Estimated earned-income tax',euro(r.earned) + ' × ' + pct(state.earnedRate) + ' entered rate',euro(r.earnedTax),false);
+ }
+ rows += calculationRow('tax','Your personal tax','Capital tax + estimated earned-income tax',euro(r.tax),true);
+ $('breakdown').innerHTML = calculationSheet(rows,r.title);
  setExplanation('profit','Profit funding your dividend','Because a dividend is paid after company tax, gross up the dividend to illustrate the original taxable profit.',euro(r.gross) + ' ÷ (1 − ' + pct(r.corporateRate) + ') = ' + euro(r.preTaxProfit),'This is the profit slice funding your dividend, not necessarily your ownership share of company profit or the company’s historical tax bill.');
  setExplanation('companyTax','Company tax behind your dividend','The difference between illustrative pre-tax profit and the dividend is the company-tax layer.',euro(r.preTaxProfit) + ' − ' + euro(r.gross) + ' = ' + euro(r.companyTax),'Your personal net dividend does not change when this rate changes while the gross dividend is held fixed.');
  setExplanation('combined','Combined company and personal burden','Add company tax and personal tax, then divide by the illustrative pre-tax profit.',euro(r.companyTax) + ' + ' + euro(r.tax) + ' = ' + euro(r.combinedTax) + '; ' + (r.preTaxProfit ? euro(r.combinedTax) + ' ÷ ' + euro(r.preTaxProfit) : '€0 ÷ no profit → 0') + ' = ' + pct(r.combinedRate),'This combined percentage uses pre-tax profit as its denominator. The personal tax percentage above uses your gross dividend.');
@@ -966,24 +921,17 @@ function render() {
   line('totalCompany','Company tax on the total distribution','Illustrative profit ' + euro(r.totalCompanyPreTaxProfit) + ' funds ' + euro(state.totalDividend),euro(r.totalCompanyTax)) + '</div>';
  for (const x of all) {
   const capDetail = euro(x.low) + ' × ' + compactPct(x.taxableRate) + ' + ' + euro(x.high) + ' × ' + compactPct(x.highTaxableRate) + (x.excessType === 'capital' ? ' + ' + euro(x.excess) + ' × ' + compactPct(x.excessTaxableRate) : '') + ' = ' + euro(x.capital);
-  explanations['scenario-'+x.id] = {title:scenarioName(x),html:paragraph('Scenario number name: ' + x.numberName) + paragraph(descriptions[x.id]) +
+  explanations['scenario-'+x.id] = {title:x.title,html:paragraph(x.description) +
    formula('Taxable capital income: ' + capDetail) +
-   formula('Capital tax: ' + euro(x.at30) + ' × 30% + ' + euro(x.at34) + ' × 34% = ' + euro(x.capitalTax)) +
+   formula('Capital tax: ' + capitalTaxFormula(x) + ' = ' + euro(x.capitalTax)) +
    formula('Earned-income tax: ' + euro(x.earned) + ' × ' + pct(state.earnedRate) + ' = ' + euro(x.earnedTax)) +
    formula('Personal tax: ' + euro(x.capitalTax) + ' + ' + euro(x.earnedTax) + ' = ' + euro(x.tax)) +
    formula('You get: ' + euro(x.gross) + ' − ' + euro(x.tax) + ' = ' + euro(x.net)) +
    formula('Personal tax rate: ' + (x.gross ? euro(x.tax) + ' ÷ ' + euro(x.gross) + ' × 100' : 'No dividend') + ' = ' + pct(x.effective)) +
    paragraph('Company tax: ' + pct(x.corporateRate) + '; illustrative combined company + personal burden: ' + pct(x.combinedRate) + '. Other taxable capital income is held at ' + euro(state.otherCapital) + '.')};
-  if (x.taxMode === 'unifiedEstimate') explanations['scenario-'+x.id] = {title:scenarioName(x),html:paragraph(descriptions[x.id]) +
-   formula('Taxable dividend: ' + euro(x.gross) + ' × 85% = ' + euro(x.capital)) +
-   formula('Tax-exempt (assumed): ' + euro(x.gross) + ' × 15% = ' + euro(x.exempt)) +
-   formula('Unified income-tax estimate: ' + euro(x.capital + x.earned) + ' × ' + pct(x.unifiedRate) + ' entered rate = ' + euro(x.unifiedTax)) +
-   formula('You get: ' + euro(x.gross) + ' − ' + euro(x.tax) + ' = ' + euro(x.net)) +
-   formula('Personal tax rate: ' + (x.gross ? euro(x.tax) + ' ÷ ' + euro(x.gross) + ' × 100' : 'No dividend') + ' = ' + pct(x.effective)) +
-   paragraph('The entered rate approximates progression using combined earned and capital income. Other capital income does not automatically change this rate. Company tax: 21%; illustrative combined burden: ' + pct(x.combinedRate) + '.')};
-  setExplanation('retention-'+x.id,scenarioName(x) + ' · retained profit','This is additional profit kept in the company, separate from your dividend.',euro(state.retentionProfit) + ' × ' + pct(x.retainedCorporateRate) + ' = ' + euro(x.retentionTax) + ' company tax; ' + euro(state.retentionProfit) + ' − ' + euro(x.retentionTax) + ' = ' + euro(x.retentionNet) + ' retained','No personal dividend tax is triggered in this illustration because that profit is not distributed. Future distribution taxes are not modelled.');
+  setExplanation('retention-'+x.id,x.title + ' · retained profit','This is additional profit kept in the company, separate from your dividend.',euro(state.retentionProfit) + ' × ' + pct(x.retainedCorporateRate) + ' = ' + euro(x.retentionTax) + ' company tax; ' + euro(state.retentionProfit) + ' − ' + euro(x.retentionTax) + ' = ' + euro(x.retentionNet) + ' retained','No personal dividend tax is triggered in this illustration because that profit is not distributed. Future distribution taxes are not modelled.');
  }
- $('retention').innerHTML = state.retentionProfit > 0 ? '<div class="cashflow"><h3>Additional profit kept in the company</h3><p>Whole-company retained profit; not personal cash. The ' + esc(scenarioReference(all.find(x=>x.id==='sdpCentre'))) + ' rate is your ' + pct(state.retainedRate) + ' assumption.</p><div class="retention-grid">' + all.map(x => '<div class="retention-item"><span>' + scenarioLabelHtml(x) + ' ' + mathButton('retention-'+x.id,scenarioName(x)+' retained profit') + '</span><strong>' + euro(x.retentionNet) + '</strong><small>' + euro(x.retentionTax) + ' company tax at ' + pct(x.retainedCorporateRate) + '</small></div>').join('') + '</div></div>' : '<p class="section-help">To compare retained profits, enter an additional profit amount under Company tax & retained profits.</p>';
+ $('retention').innerHTML = state.retentionProfit > 0 ? '<div class="cashflow"><h3>Additional profit kept in the company</h3><p>Whole-company retained profit after company tax.</p><div class="retention-grid">' + all.map(x => '<div class="retention-item"><span>' + scenarioLabelHtml(x) + ' ' + mathButton('retention-'+x.id,x.title+' retained profit') + '</span><strong>' + euro(x.retentionNet) + '</strong><small>' + euro(x.retentionTax) + ' company tax at ' + pct(x.retainedCorporateRate) + '</small></div>').join('') + '</div></div>' : '<p class="section-help">To compare retained profits, enter an additional profit amount under Company tax & retained profits.</p>';
  document.querySelectorAll('[data-explain]').forEach(b => { b.disabled = false; });
 }
 function showExplanation(key) {
@@ -992,13 +940,6 @@ function showExplanation(key) {
  $('math-dialog').showModal();
 }
 form.addEventListener('submit',e => e.preventDefault());
-$('show-party-estimates').checked = false;
-$('show-party-estimates').addEventListener('change',() => {
- showPartyEstimates = $('show-party-estimates').checked;
- document.documentElement.dataset.partyEstimates = showPartyEstimates ? 'shown' : 'hidden';
- if ($('math-dialog').open) $('math-dialog').close();
- if (valid) render();
-});
 form.addEventListener('input',e => { if (e.target.id !== 'receiptMode' && !e.target.matches('input[inputmode="decimal"]')) readForm(); });
 $('receiptMode').addEventListener('change',() => {
  const mode = $('receiptMode').value, total = N.parse($('totalDividend').value), old = N.parse($('receipt').value);
@@ -1031,10 +972,10 @@ const presets = {
 document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click',() => { state={...T.defaults,...presets[b.dataset.preset]}; selected='current'; fillForm(); render(); $('notice').textContent='Example loaded. All numbers remain editable.'; }));
 $('export').addEventListener('click',() => {
  if (!valid) return;
- const report = {title:'Dividend tax scenario comparison',exportedAt:new Date().toISOString(),rules:T.RULES,selectedScenario:selected,showPartyEstimates,scenarioLabels:all.map(x=>({name:x.numberName,partyLabel:partyLabel(x)})),inputs:state,outcomes:all.map(x=>({...x,title:x.id==='current'||showPartyEstimates?x.title:x.numberName,partyName:x.id==='current'||showPartyEstimates?x.partyName:undefined})),scenarioAssumptions:descriptions,coalitionEstimateNote:"Coalition (party-mix) estimates are generated by AI from party plans and leaders’ statements, with modelling assumptions. They are not confirmed coalition agreements.",notes:[...document.querySelectorAll('.method-content p,.method-content li')].map(n=>n.textContent.trim()),sources:[...document.querySelectorAll('.source-links a')].map(a=>({title:a.textContent,url:a.href}))};
+ const report = {title:'Dividend tax scenario comparison',exportedAt:new Date().toISOString(),rules:T.RULES,selectedScenario:selected,inputs:state,outcomes:all,notes:[...document.querySelectorAll('.method-content p')].map(n=>n.textContent.trim()),sources:[...document.querySelectorAll('.source-links a')].map(a=>({title:a.textContent,url:a.href}))};
  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
  const a=document.createElement('a'); a.href=url; a.download='osinko-dividend-comparison.json'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
- $('notice').textContent='Report downloaded with all seven outcomes and calculation assumptions.';
+ $('notice').textContent='Report downloaded with all outcomes and calculation assumptions.';
 });
 let detailStates=[];
 window.addEventListener('beforeprint',() => { detailStates=[...document.querySelectorAll('details')].map(d=>[d,d.open]); detailStates.forEach(([d])=>{d.open=true;}); });
@@ -1050,10 +991,10 @@ $('excel-export').addEventListener('click',async()=>{
  try{
  const inputs={...state};
  const sources=[...document.querySelectorAll('.source-links a')].map(a=>({title:a.textContent,url:a.href}));
- const bytes=await window.OsinkoExcel.build(inputs,T.compare(inputs),sources,descriptions,{showPartyEstimates});
+ const bytes=await window.OsinkoExcel.build(inputs,T.compare(inputs),sources,T.RULES);
  const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
  const a=document.createElement('a');a.href=url;a.download='dividend-tax-scenarios.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
- $('notice').textContent='Excel workbook downloaded with all seven scenarios, formulas and assumptions.';
+ $('notice').textContent='Excel workbook downloaded with all scenarios, formulas and assumptions.';
  }catch(error){$('notice').textContent='Excel export failed. Please try again. '+error.message;}finally{button.disabled=!valid;}
 });
 </script>
