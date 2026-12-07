@@ -1,40 +1,33 @@
 # Dividend tax calculator
 
-A browser-based calculator comparing Finnish unlisted-company dividend taxation across seven scenarios. Includes scenario graphs, light and dark themes, calculation explanations, and Excel (.xlsx), JSON and print/PDF exports.
-
-<img width="1901" height="903" alt="image" src="https://github.com/user-attachments/assets/497e0362-6abf-4b46-bc21-56f113bb0f18" />
+A browser-based calculator comparing Finnish unlisted-company dividend taxation under current law, the 2027 government budget and parties’ alternative budgets. The calculator includes graphs, calculation details, light and dark themes, and Excel, JSON and print/PDF exports.
 
 ## Open locally
 
-Open index.html in your browser. Everything is included in this single HTML file. No installation, build step, server or API key is required.
+Open `index.html` in your browser. The single HTML file includes the calculator, styles and scenario data. No installation, build step, server or API key is required. Select **Suomeksi** or **English** in the header to change the language of the calculator and exports.
 
-## Files
+## Scenarios
 
-- index.html — complete calculator with embedded styles, scripts and scenario data.
-- JSZip-LICENSE.md — license for the bundled Excel export dependency.
-- THIRD_PARTY_NOTICES.md — dependency attribution.
-- .nojekyll — serves the site as plain static files.
+| Scenario | Shareholder dividend rules | Company tax |
+| --- | --- | --- |
+| Current legislation | Within 8% of the shares’ mathematical value, 25% of the dividend is taxable capital income up to a shared €150,000 annual allowance. Within that 8% limit, 85% of the portion above the allowance is taxable capital income. Above the 8% limit, 75% is taxable earned income. [Finnish Tax Administration](https://www.vero.fi/henkiloasiakkaat/omaisuus/sijoitukset/osingot/osingot-listaamattomasta-yhtiosta/) | 18% for 2027 by default. Choose 20% for 2026 in Company tax & retained profits. [Finnish Tax Administration](https://vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/yhteisoveroprosentti-alenee-ja-elinkeinotoiminnan-tappioiden-vahentamisaika-pitenee/) |
+| SDP | Within 4% of the shares’ mathematical value, 40% is taxable capital income with no euro cap. Above 4%, 75% is taxable earned income. [Budget calculations](https://www.sdp.fi/app/uploads/sites/2/2026/11/laskelmia-sdp-n-vaihtoehtobudjetin-reformien-vaikutuksista.pdf#page=3) | 20%. [Alternative budget, pp. 8–9](https://www.sdp.fi/app/uploads/sites/2/2026/11/sdp-vaihtoehtobudjetti-2027.pdf#page=8) |
+| Vihreät | Same dividend parameters as SDP. [Budget calculations](https://www.vihreat.fi/wp-content/uploads/2026/11/Tietopalveluiden-laskelma-vihreat-vaihtoehtobudjetti-2027.pdf#page=4) | 20%. [Alternative budget, p. 26](https://www.vihreat.fi/wp-content/uploads/2026/11/Vihreat_Vaihtoehtobudjetti_2027_WEB.pdf#page=26) |
+| Vasemmistoliitto | 85% of the whole dividend is taxable capital income. The party’s proposed progressive national scale and municipal tax are applied to net taxable capital income separately from earned income. [Budget calculations, pp. 3 and 47](https://vasemmisto.fi/wp-content/uploads/2026/11/Laskelmia-vasemmistoliiton-vaihtoehtobudjetin-2027-reformien-vaikutuksista.pdf#page=4) | 20%. [Alternative budget](https://vasemmisto.fi/ohjelmat/vasemmistoliiton-vaihtoehtobudjetti-2027/) |
+| Kokoomus | Current-law dividend rules in the shared government budget. | 18%. [Government budget](https://valtioneuvosto.fi/-/orpon-hallitus-talous-kasvaa-ja-hallitus-vauhdittaa-kasvua-tasmatoimilla?languageId=fi_FI) |
+| Keskusta | Current-law dividend rules for comparison. The budget gives no replacement shareholder formula. | 20%. [Alternative budget, p. 8](https://keskusta.fi/wp-content/uploads/2026/11/Keskustan-vaihtoehtobudjetti-2027.pdf#page=8) |
+| PS | Current-law dividend rules in the shared government budget. | 18%. [Government budget](https://valtioneuvosto.fi/-/orpon-hallitus-talous-kasvaa-ja-hallitus-vauhdittaa-kasvua-tasmatoimilla?languageId=fi_FI) |
+
+Kokoomus and PS use the shared government budget. Finnwatch’s November 2026 survey describes distinct policy positions for Kokoomus, PS and Keskusta without a replacement shareholder formula. [Orpo cabinet](https://valtioneuvosto.fi/hallitukset) · [Finnwatch survey, statement 6](https://finnwatch.org/fi/tutkimukset/verokannat-valokeilaan)
+
+Liberaalipuolue proposes removing the unlisted-dividend tax preference and lowering general capital-income tax. Its published budget gives revenue estimates but leaves individual tax rates and treatment unspecified, so the calculator documents the proposal without assigning a numerical outcome. [Liberaalipuolue budget](https://liberaalipuolue.fi/ratkaisutrahapulaan/)
+
+## Calculation scope
+
+The calculator estimates the added personal tax from a dividend paid to an individual. Other net taxable capital income fills the bands first. The calculator uses your entered incremental rate for taxable earned-income portions. For Vasemmistoliitto, enter your municipal rate in Personal tax settings. The example uses Helsinki’s 2027 rate of 5.30%. [Finnish Tax Administration](https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47465/kuntien-ja-seurakuntien-tuloveroprosentit-vuonna-2027/)
+
+The same gross dividend is used for each scenario. The company tax calculation illustrates the pre-tax profit needed to fund it. These are estimates for comparison. Published rules were checked on 7 December 2026.
 
 ## Data and privacy
 
-Calculations and exports run in the browser. No financial input is sent to a server. The light/dark theme preference is stored locally in the browser.
-
-Scenario parameters and numeric names were imported from DividendCaluclations.xlsx, Sheet1, on 11 November 2026. The single-party Vasemmistoliitto option was subsequently updated from published party plans: 21% company tax and shared progressive taxation, estimated with your entered incremental income-tax rate. It retains an explicit assumption of 85% taxable / 15% exempt listed-dividend treatment. The 40% sample rate is not a party proposal, and the calculator does not derive a complete progressive assessment. Set the rate to reflect combined earned and capital income and personal circumstances. The original spreadsheet is not needed to use this version. Further spreadsheet changes do not automatically update the calculator.
-
-## Disclaimer
-
-For estimation purposes only, not tax advice.
-
-Political scenarios are rough estimates made by AI based on parties' plans and leaders' statements. Coalition (party-mix) estimates are generated by AI, not confirmed agreements. The scenarios may contain unintentional errors or misinformation. Use them for informal comparison only, not as official party proposals or reliable predictions. Verify original sources before drawing conclusions.
-
-The current-law baseline uses 2026 assumptions, last checked on 9 November 2026. The calculator does not automatically retrieve later changes in legislation.
-
-
-Numeric scenario codes are the primary labels. Smaller quoted party names are illustrative labels, not official proposals. This hierarchy is also used in graphs and exports.
-
-Sources for that update: [2026 alternative budget](https://vasemmisto.fi/ohjelmat/vasemmistoliiton-vaihtoehtobudjetti-2026/) and [27 August 2026 proposals](https://vasemmisto.fi/artikkelit/vasemmistoliiton-ratkaisuja-julkisen-talouden-tasapainottamiseen/), checked 11 November 2026. Coalition estimates retain their previous assumptions.
-
-
-“Show AI party estimates” is unchecked by default. Numeric scenario codes remain visible; checking the box shows the illustrative party labels in the results, graphs and exports. Calculations are unchanged. The first four scenarios are Current legislation, SDP, Vasemmistoliitto, and Vasemmistoliitto + SDP.
-
-GitHub’s official setup guide: [Configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+Calculations and exports run in your browser. Language and light/dark theme preferences are stored locally. JSZip’s license and attribution are in `JSZip-LICENSE.md` and `THIRD_PARTY_NOTICES.md`.
